@@ -290,30 +290,45 @@ export const BuildSentence: React.FC<{ video: BuildVideo }> = ({ video }) => {
   let runStart = bi;
   while (runStart > 0 && resolved[runStart - 1].scene === r.scene) runStart--;
   const runT = t - (beats[runStart].start ?? 0);
-  const fade = pr.scene !== r.scene ? Math.min(1, beatFrame / 8) : 1;
+  const fade = pr.scene !== r.scene ? Math.min(1, beatFrame / 10) : 1;
   const shakeLeft = (beat.shake ?? 0) - beatFrame / fps;
   const shake = shakeLeft > 0 ? Math.min(1, shakeLeft * 3) * 22 : 0;
   const sx = shake * Math.sin(frame * 2.1), sy = shake * Math.cos(frame * 2.7);
   const sceneArt = (key: string) => video.scenes[key];
-  const SceneImg: React.FC<{ k: string; z: number; o: number }> = ({ k, z, o }) => {
+  // a slow drift that changes direction every beat, so the picture never sits still
+  const drift = (i: number) => {
+    const b = beats[i];
+    const p = Math.min(1, Math.max(0, (t - (b.start ?? 0)) / Math.max(1, b.duration ?? 1)));
+    return (i % 2 ? 1 : -1) * (p - 0.5) * 50;
+  };
+  const SceneImg: React.FC<{ k: string; z: number; o: number; dx?: number }> = ({ k, z, o, dx = 0 }) => {
     const art = sceneArt(k);
     if (!art?.image) return null;
     const pos = art.focus ?? (art.shape === 'wide' ? '50% 50%' : r.split ? '50% 30%' : '50% 50%');
-    return <Img src={staticFile(art.image)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, opacity: o, transform: `scale(${z})` }} />;
+    return <Img src={staticFile(art.image)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, opacity: o, transform: `scale(${z}) translateX(${dx}px)` }} />;
   };
-  const zoom = 1.04 + Math.min(runT, 12) * 0.006;
+  const zoom = 1.08 + Math.min(runT, 12) * 0.008;
 
   const finalBeat = beats.find(b => b.final);
   const showBoard = steps.length > 0 && splitNow > 0.001 && loaded;
   const hookP = bi === 0 ? ease(frame, fps, 4, 10) : 0;
+  // music sits under the narration: full level in the gaps, ducked while someone is talking
+  const speech = useMemo(() => beats.filter(b => b.words?.length).map(b => [(b.start ?? 0) + b.words![0].start - 0.15, (b.start ?? 0) + b.words![b.words!.length - 1].end + 0.2]), [beats]);
+  const musicVolume = (f: number) => {
+    const ft = f / fps;
+    const near = speech.reduce((m, [a, b]) => Math.min(m, ft < a ? a - ft : ft > b ? ft - b : 0), 9);
+    const duck = Math.min(1, near / 0.25); // 0 while talking, 1 a quarter second away
+    const base = video.musicVolume ?? 0.07;
+    return base * (0.35 + 0.65 * duck) * Math.min(1, (durationInFrames - f) / 20) * Math.min(1, f / 10);
+  };
   const endT = finalBeat ? t - ((finalBeat.start ?? 0) + (finalBeat.duration ?? 0)) : -1;
 
   return (
     <AbsoluteFill style={{ background: INK }}>
       {/* scene */}
       <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: panelH, overflow: 'hidden', transform: `translate(${sx}px, ${sy}px)` }}>
-        {pr.scene !== r.scene && fade < 1 && <SceneImg k={pr.scene} z={zoom} o={1} />}
-        <SceneImg k={r.scene} z={zoom} o={fade} />
+        {pr.scene !== r.scene && fade < 1 && <SceneImg k={pr.scene} z={zoom} o={1} dx={drift(Math.max(0, bi - 1))} />}
+        <SceneImg k={r.scene} z={zoom} o={fade} dx={drift(bi)} />
       </div>
       {/* board slides up under the scene */}
       {showBoard && (
@@ -328,20 +343,13 @@ export const BuildSentence: React.FC<{ video: BuildVideo }> = ({ video }) => {
       </div>
       {/* hook */}
       {bi === 0 && loaded && (
-        <div style={{ position: 'absolute', top: 150, left: 50, right: 50, textAlign: 'center', transform: `scale(${hookP}) rotate(-2deg)` }}>
+        <div style={{ position: 'absolute', top: 1430, left: 50, right: 50, textAlign: 'center', transform: `scale(${hookP}) rotate(-2deg)` }}>
           <span style={{ fontFamily: 'LilitaOne', fontSize: 96, lineHeight: 1.05, color: '#fff', WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill' }}>{video.hook}</span>
         </div>
       )}
       {/* captions */}
       {loaded && beat.words && (
         <Captions beat={beat} t={t - (beat.start ?? 0)} y={r.split && splitNow > 0.5 ? PANEL_H - 150 : 1240} />
-      )}
-      {/* Kkachi cheers at the end */}
-      {finalBeat && t >= (finalBeat.start ?? 0) && (
-        <Img src={staticFile('cast/kkachi/celebrate.png')} style={{
-          position: 'absolute', right: 40, top: PANEL_H - 300, width: 230,
-          transform: `translateY(${(1 - ease(frame - Math.round((finalBeat.start ?? 0) * fps), fps, 6, 9)) * 400}px) rotate(${Math.sin(frame / 4) * 4}deg)`
-        }} />
       )}
       {endT > 0 && (
         <AbsoluteFill style={{ background: `rgba(29,36,51,${Math.min(0.8, endT * 2)})`, alignItems: 'center', justifyContent: 'center' }}>
@@ -359,7 +367,7 @@ export const BuildSentence: React.FC<{ video: BuildVideo }> = ({ video }) => {
       {(video.sfx ?? []).map((s, i) => (
         <Sequence key={`sfx-${i}`} from={Math.max(0, Math.round(s.start * fps))}><Audio src={staticFile(`sfx/${s.name}.mp3`)} volume={s.volume ?? 0.6} /></Sequence>
       ))}
-      {video.music && <Audio src={staticFile(video.music)} volume={(f) => (video.musicVolume ?? 0.07) * Math.min(1, (durationInFrames - f) / 20)} loop />}
+      {video.music && <Audio src={staticFile(video.music)} volume={(f) => musicVolume(f)} loop />}
     </AbsoluteFill>
   );
 };

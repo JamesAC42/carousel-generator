@@ -31,10 +31,25 @@ const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2';
 const ELEVEN = { 'xi-api-key': process.env.ELEVENLABS_API_KEY || 'proxy' };
 const OPENAI = { Authorization: `Bearer ${process.env.OPENAI_API_KEY || 'proxy'}` };
 
-const STYLE = 'Match the first reference image exactly: the same cute flat-vector chibi style, thick soft dark outlines, flat colors, ' +
-  'simple shapes, big heads, rosy cheeks, clean sticker look, flat pastel background with minimal simple shapes and lots of clean empty space. ' +
-  'The girl is the same character (short black bob with bangs, cream jeogori with a slate-blue collar and bow, slate-blue chima) unless the scene says otherwise. ' +
-  'Comedic and expressive. No text, no letters, no logos anywhere.';
+const STYLES = {
+  // flat chibi stickers (the first two samples)
+  sticker: {
+    refs: ['build/style-ref.jpg'],
+    text: 'Match the first reference image exactly: the same cute flat-vector chibi style, thick soft dark outlines, flat colors, ' +
+      'simple shapes, big heads, rosy cheeks, clean sticker look, flat pastel background with minimal simple shapes and lots of clean empty space. ' +
+      'The girl is the same character (short black bob with bangs, cream jeogori with a slate-blue collar and bow, slate-blue chima) unless the scene says otherwise. ' +
+      'Comedic and expressive. No text, no letters, no logos anywhere.'
+  },
+  // painted anime: clean cel-shaded characters over softly painted backgrounds
+  anime: {
+    refs: ['build/refs/sora-neutral.png'],
+    text: 'The girl is the character in the first reference image: keep her exact look (short black bob with bangs, cream jeogori with a slate-blue collar and bow, ' +
+      'slate-blue chima) unless the scene says otherwise. Draw a polished anime illustration in the same clean cel-shaded style, over a softly painted, ' +
+      'detailed background with warm natural light, like a frame from a slice-of-life anime film. Expressive face and body language. ' +
+      'Any other reference images show characters or objects that must look exactly the same. No text, no letters, no captions, no speech bubbles, no logos anywhere.'
+  }
+};
+const STYLE = STYLES[video.style || 'sticker'];
 
 async function ok(res) {
   if (!res.ok) throw new Error(`${res.url}: ${res.status} ${(await res.text()).slice(0, 400)}`);
@@ -42,17 +57,21 @@ async function ok(res) {
 }
 
 // ---------- 1. scene art ----------
-for (const [key, art] of Object.entries(video.scenes)) {
+// Scenes that use another scene as a reference wait for it; the rest are drawn in parallel.
+async function draw(key, art) {
   const file = path.join(PUB, art.image);
-  if (fs.existsSync(file) && !redraw.has(key)) continue;
   if (!art.prompt) throw new Error(`Scene "${key}" has no image at ${art.image} and no prompt to draw it from`);
   console.log(`Drawing scene "${key}"...`);
   const form = new FormData();
   form.append('model', IMAGE_MODEL);
-  form.append('prompt', `${STYLE} ${art.prompt}`);
+  form.append('prompt', `${STYLE.text} ${art.prompt}`);
   form.append('size', art.shape === 'wide' ? '1536x1024' : '1024x1536');
   form.append('quality', 'medium');
-  form.append('image[]', new Blob([fs.readFileSync(path.join(PUB, 'build/style-ref.jpg'))], { type: 'image/jpeg' }), 'style-ref.jpg');
+  // art.refs: extra references, e.g. an earlier scene so a creature or room stays the same
+  for (const ref of [...(art.sora ? [`build/refs/sora-${art.sora}.png`] : STYLE.refs), ...(art.refs ?? [])]) {
+    const ext = path.extname(ref).slice(1).replace('jpg', 'jpeg');
+    form.append('image[]', new Blob([fs.readFileSync(path.join(PUB, ref))], { type: `image/${ext}` }), path.basename(ref));
+  }
   const res = await ok(await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: OPENAI, body: form }));
   const png = path.join(dir, `${key}.png`);
   fs.writeFileSync(png, Buffer.from((await res.json()).data[0].b64_json, 'base64'));
@@ -60,6 +79,12 @@ for (const [key, art] of Object.entries(video.scenes)) {
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', png, '-q:v', '3', file]);
   fs.rmSync(png);
 }
+const todo = Object.entries(video.scenes).filter(([key, art]) => redraw.has(key) || !fs.existsSync(path.join(PUB, art.image)));
+const drawnLater = new Set(todo.map(([, art]) => art.image));
+const first = todo.filter(([, art]) => !(art.refs ?? []).some(r => drawnLater.has(r)));
+const second = todo.filter(x => !first.includes(x));
+await Promise.all(first.map(([k, a]) => draw(k, a)));
+await Promise.all(second.map(([k, a]) => draw(k, a)));
 
 // ---------- 2. narration ----------
 const PAD = 0.3;
@@ -125,23 +150,23 @@ for (const beat of video.beats) {
 
   // automatic sound effects
   const scene = beat.scene ?? prevScene;
-  if (prevScene && scene !== prevScene) sfx.push({ name: 'whoosh', start: t, volume: 0.45 });
+  if (prevScene && scene !== prevScene) sfx.push({ name: 'whoosh', start: t, volume: 0.18 });
   if (beat.tokens) {
     const before = new Map(prevTokens.map(x => [x.id, x]));
     const ids = beat.tokens.map(x => x.id);
     const added = beat.tokens.filter(x => !before.has(x.id));
     const flipped = beat.tokens.filter(x => before.has(x.id) && before.get(x.id).ko !== x.ko);
     const at = t + beat.change;
-    if (added.length) added.forEach((_, i) => sfx.push({ name: 'pop', start: at + i * 0.09, volume: 0.55 }));
-    if (flipped.length) sfx.push({ name: 'flip', start: at, volume: 0.5 });
+    if (added.length) sfx.push({ name: 'pop', start: at, volume: 0.22 });
+    if (flipped.length) sfx.push({ name: 'flip', start: at, volume: 0.22 });
     const kept = prevTokens.map(x => x.id).filter(id => ids.includes(id));
-    if (!added.length && !flipped.length && kept.join() !== ids.filter(id => before.has(id)).join()) sfx.push({ name: 'swoosh', start: at, volume: 0.5 });
-    if (beat.merge) sfx.push({ name: 'squish', start: at, volume: 0.5 });
+    if (!added.length && !flipped.length && kept.join() !== ids.filter(id => before.has(id)).join()) sfx.push({ name: 'swoosh', start: at, volume: 0.2 });
+    if (beat.merge) sfx.push({ name: 'squish', start: at, volume: 0.22 });
     prevTokens = beat.tokens;
   }
   for (const s of beat.sfx ?? []) {
     const at = s.at === 'change' ? beat.change : s.at === 'end' ? speechEnd : s.at;
-    sfx.push({ name: s.name, start: Number((t + at).toFixed(3)), volume: s.volume });
+    sfx.push({ name: s.name, start: Number((t + at).toFixed(3)), volume: s.volume ?? 0.3 });
   }
   prevScene = scene;
   t += beat.duration;
