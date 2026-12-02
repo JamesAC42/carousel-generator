@@ -1,0 +1,177 @@
+// Makes a "build the sentence" video from a script: node scripts/make-build.mjs build/<slug>.json
+//
+// 1. Scene art: any scene whose image file is missing is drawn with the OpenAI image API from its
+//    prompt, in the flat sticker style of public/build/style-ref.jpg (Sora's look comes from there too).
+// 2. Narration: one ElevenLabs take per beat, with character timestamps (cached by text, so only
+//    beats you edit are re-voiced). The timestamps drive the captions and when the board changes.
+// 3. Sound effects: added automatically (pop, flip, swoosh, whoosh, chime) plus any the script asks
+//    for; a missing effect named in sfx-prompts.json is generated with ElevenLabs sound generation.
+// 4. Renders BuildSentence to out/build/<slug>.mp4 (and a cover, out/build/<slug>.jpg).
+//
+// Flags: --no-render (stop after the timed JSON), --redraw <scene> (draw that scene again).
+// Env: BUILD_VOICE (ElevenLabs voice id), BUILD_TTS_MODEL, OPENAI_IMAGE_MODEL.
+import './env.mjs';
+import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
+import { execFileSync } from 'child_process';
+
+const args = process.argv.slice(2);
+const scriptFile = args.find(a => a.endsWith('.json'));
+if (!scriptFile) { console.error('Usage: node scripts/make-build.mjs build/<slug>.json [--no-render] [--redraw <scene>]'); process.exit(1); }
+const redraw = new Set(args.flatMap((a, i) => a === '--redraw' ? [args[i + 1]] : []));
+const video = JSON.parse(fs.readFileSync(scriptFile, 'utf8'));
+const PUB = path.resolve('public');
+const dir = path.join(PUB, 'build', video.slug);
+fs.mkdirSync(dir, { recursive: true });
+
+const VOICE = process.env.BUILD_VOICE || video.voice || 'iP95p4xoKVk53GoZ742B'; // "Chris": calm, dry narrator
+const TTS_MODEL = process.env.BUILD_TTS_MODEL || 'eleven_v4';
+const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2';
+const ELEVEN = { 'xi-api-key': process.env.ELEVENLABS_API_KEY || 'proxy' };
+const OPENAI = { Authorization: `Bearer ${process.env.OPENAI_API_KEY || 'proxy'}` };
+
+const STYLE = 'Match the first reference image exactly: the same cute flat-vector chibi style, thick soft dark outlines, flat colors, ' +
+  'simple shapes, big heads, rosy cheeks, clean sticker look, flat pastel background with minimal simple shapes and lots of clean empty space. ' +
+  'The girl is the same character (short black bob with bangs, cream jeogori with a slate-blue collar and bow, slate-blue chima) unless the scene says otherwise. ' +
+  'Comedic and expressive. No text, no letters, no logos anywhere.';
+
+async function ok(res) {
+  if (!res.ok) throw new Error(`${res.url}: ${res.status} ${(await res.text()).slice(0, 400)}`);
+  return res;
+}
+
+// ---------- 1. scene art ----------
+for (const [key, art] of Object.entries(video.scenes)) {
+  const file = path.join(PUB, art.image);
+  if (fs.existsSync(file) && !redraw.has(key)) continue;
+  if (!art.prompt) throw new Error(`Scene "${key}" has no image at ${art.image} and no prompt to draw it from`);
+  console.log(`Drawing scene "${key}"...`);
+  const form = new FormData();
+  form.append('model', IMAGE_MODEL);
+  form.append('prompt', `${STYLE} ${art.prompt}`);
+  form.append('size', art.shape === 'wide' ? '1536x1024' : '1024x1536');
+  form.append('quality', 'medium');
+  form.append('image[]', new Blob([fs.readFileSync(path.join(PUB, 'build/style-ref.jpg'))], { type: 'image/jpeg' }), 'style-ref.jpg');
+  const res = await ok(await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: OPENAI, body: form }));
+  const png = path.join(dir, `${key}.png`);
+  fs.writeFileSync(png, Buffer.from((await res.json()).data[0].b64_json, 'base64'));
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', png, '-q:v', '3', file]);
+  fs.rmSync(png);
+}
+
+// ---------- 2. narration ----------
+const PAD = 0.3;
+// ElevenLabs caps speed at 1.2; ffmpeg speeds the take up a little more (pitch kept), to the pace these videos need.
+const TEMPO = Number(process.env.BUILD_TEMPO || 1.1);
+const clean = s => s.replace(/\|/g, '').replace(/\s+/g, ' ').trim();
+
+async function narrate(text) {
+  const hash = crypto.createHash('sha1').update(`${VOICE}|${TTS_MODEL}|${TEMPO}|${text}`).digest('hex').slice(0, 10);
+  const base = path.join(dir, `vo-${hash}`);
+  if (!fs.existsSync(`${base}.json`)) {
+    console.log(`Voicing: ${text}`);
+    const res = await ok(await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}/with-timestamps?output_format=mp3_44100_128`, {
+      method: 'POST', headers: { ...ELEVEN, 'content-type': 'application/json' },
+      body: JSON.stringify({ text, model_id: TTS_MODEL, voice_settings: { stability: 0.5, similarity_boost: 0.75, speed: 1.2 } })
+    }));
+    const out = await res.json();
+    fs.writeFileSync(`${base}.raw.mp3`, Buffer.from(out.audio_base64, 'base64'));
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.raw.mp3`, '-filter:a', `atempo=${TEMPO}`, '-b:a', '160k', `${base}.mp3`]);
+    fs.rmSync(`${base}.raw.mp3`);
+    const scale = x => x / TEMPO;
+    const a = out.alignment;
+    fs.writeFileSync(`${base}.json`, JSON.stringify({ ...a,
+      character_start_times_seconds: a.character_start_times_seconds.map(scale),
+      character_end_times_seconds: a.character_end_times_seconds.map(scale) }));
+  }
+  const a = JSON.parse(fs.readFileSync(`${base}.json`, 'utf8'));
+  const length = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', `${base}.mp3`]).toString());
+  return { audio: path.relative(PUB, `${base}.mp3`), alignment: a, length };
+}
+
+function words(text, a) {
+  // the alignment is per character of the text we sent; group characters into words
+  const out = [];
+  const re = /\S+/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const s = m.index, e = m.index + m[0].length - 1;
+    out.push({ text: m[0], start: a.character_start_times_seconds[s] ?? 0, end: a.character_end_times_seconds[e] ?? 0 });
+  }
+  return out;
+}
+
+let t = 0.15;
+const sfx = [];
+let prevTokens = [];
+let prevScene = null;
+for (const beat of video.beats) {
+  const text = clean(beat.say);
+  const { audio, alignment, length } = await narrate(text);
+  beat.audio = audio;
+  beat.words = words(text, alignment);
+  beat.start = Number(t.toFixed(3));
+  // the "|" marker: the board changes as the narrator reaches it
+  const mark = beat.say.indexOf('|');
+  if (mark >= 0) {
+    const before = clean(beat.say.slice(0, mark));
+    const idx = Math.min(text.length - 1, before.length + (before.length ? 1 : 0));
+    beat.change = Number((alignment.character_start_times_seconds[idx] ?? 0).toFixed(3));
+  } else beat.change = 0.15;
+  const speechEnd = alignment.character_end_times_seconds.at(-1) ?? length;
+  beat.duration = Number((Math.max(speechEnd, length - 0.1) + (beat.final ? 0.9 : PAD)).toFixed(3));
+
+  // automatic sound effects
+  const scene = beat.scene ?? prevScene;
+  if (prevScene && scene !== prevScene) sfx.push({ name: 'whoosh', start: t, volume: 0.45 });
+  if (beat.tokens) {
+    const before = new Map(prevTokens.map(x => [x.id, x]));
+    const ids = beat.tokens.map(x => x.id);
+    const added = beat.tokens.filter(x => !before.has(x.id));
+    const flipped = beat.tokens.filter(x => before.has(x.id) && before.get(x.id).ko !== x.ko);
+    const at = t + beat.change;
+    if (added.length) added.forEach((_, i) => sfx.push({ name: 'pop', start: at + i * 0.09, volume: 0.55 }));
+    if (flipped.length) sfx.push({ name: 'flip', start: at, volume: 0.5 });
+    const kept = prevTokens.map(x => x.id).filter(id => ids.includes(id));
+    if (!added.length && !flipped.length && kept.join() !== ids.filter(id => before.has(id)).join()) sfx.push({ name: 'swoosh', start: at, volume: 0.5 });
+    if (beat.merge) sfx.push({ name: 'squish', start: at, volume: 0.5 });
+    prevTokens = beat.tokens;
+  }
+  for (const s of beat.sfx ?? []) {
+    const at = s.at === 'change' ? beat.change : s.at === 'end' ? speechEnd : s.at;
+    sfx.push({ name: s.name, start: Number((t + at).toFixed(3)), volume: s.volume });
+  }
+  prevScene = scene;
+  t += beat.duration;
+}
+const END_CARD = 2.2;
+video.duration = Number((t + END_CARD).toFixed(3));
+video.sfx = sfx.map(s => ({ ...s, start: Number(s.start.toFixed(3)) }));
+video.music ??= `music/bed-${1 + (crypto.createHash('md5').update(video.slug).digest()[0] % 5)}.mp3`;
+
+// ---------- 3. sound effects ----------
+const prompts = JSON.parse(fs.readFileSync(path.join(PUB, 'sfx/sfx-prompts.json'), 'utf8'));
+for (const name of new Set(sfx.map(s => s.name))) {
+  const file = path.join(PUB, 'sfx', `${name}.mp3`);
+  if (fs.existsSync(file)) continue;
+  const p = prompts[name];
+  if (!p) throw new Error(`No sound effect "${name}": add public/sfx/${name}.mp3 or a prompt for it in public/sfx/sfx-prompts.json`);
+  console.log(`Making sound effect "${name}"...`);
+  const res = await ok(await fetch('https://api.elevenlabs.io/v1/sound-generation', {
+    method: 'POST', headers: { ...ELEVEN, 'content-type': 'application/json' },
+    body: JSON.stringify({ text: p.text, duration_seconds: p.seconds, prompt_influence: 0.6 })
+  }));
+  fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+}
+
+const timed = path.join(dir, 'video.json');
+fs.writeFileSync(timed, JSON.stringify(video, null, 2));
+console.log(`Wrote ${path.relative('.', timed)} (${video.duration.toFixed(1)}s)`);
+
+// ---------- 4. render ----------
+if (!args.includes('--no-render')) {
+  const out = `out/build/${video.slug}.mp4`;
+  execFileSync('node', ['render.mjs', timed, out], { stdio: 'inherit', env: { ...process.env, RENDER_COMPOSITION: 'BuildSentence' } });
+}

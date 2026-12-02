@@ -4,3 +4,5 @@ public/scenes/
 public/clips/
 public/gameplay/
 clips/
+public/build/*/vo-*
+public/build/*/video.json

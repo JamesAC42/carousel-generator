@@ -1,0 +1,48 @@
+// "Build the sentence" videos: a silly scene, then a Korean sentence built one fix at a time.
+// The author writes a script (build/<slug>.json, see BUILD.md); scripts/make-build.mjs adds the
+// timings, audio and art paths and passes the result to the BuildSentence composition.
+
+export type TokenKind = 'noun' | 'verb' | 'particle' | 'ending' | 'adverb' | 'number' | 'counter' | 'pronoun';
+
+export type Token = {
+  id: string;        // the same id across steps = the same tile (it moves, or flips when its text changes)
+  ko: string;
+  en?: string;       // small gloss under the tile
+  kind: TokenKind;
+  join?: boolean;    // stuck to the tile before it (particles, endings): no space
+};
+
+export type Sfx = { name: string; at: number | 'change'; volume?: number };
+
+export type Beat = {
+  scene?: string;          // key in video.scenes; omitted = keep the previous scene
+  layout?: 'full' | 'split'; // default: split once the board has tokens, full before
+  say: string;             // narration. A "|" marks when the board changes (default: right away)
+  tokens?: Token[];        // the sentence after this beat's fix; omitted = unchanged
+  hi?: string[];           // tile ids to highlight (default: new and changed tiles)
+  merge?: Record<string, string>; // removed tile id -> tile id it slides into
+  note?: string;           // short sticky note under the board
+  shake?: number;          // seconds of camera shake at the start of the beat
+  sfx?: Sfx[];
+  final?: boolean;         // the "and now you've said..." beat
+  // added by make-build.mjs
+  start?: number;          // seconds from the start of the video
+  duration?: number;
+  change?: number;         // seconds into the beat when the board changes
+  audio?: string;          // public/ path of the narration
+  words?: { text: string; start: number; end: number }[]; // relative to the beat start
+};
+
+export type SceneArt = { prompt?: string; shape?: 'tall' | 'wide'; image?: string; focus?: string };
+
+export type BuildVideo = {
+  slug: string;
+  hook: string;            // big text over the first beat
+  target: { ko: string; en: string };
+  scenes: Record<string, SceneArt>;
+  beats: Beat[];
+  music?: string;          // public/ path
+  musicVolume?: number;
+  sfx?: { name: string; start: number; volume?: number }[]; // added by make-build.mjs, absolute
+  duration?: number;
+};

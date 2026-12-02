@@ -4,6 +4,9 @@ import { LessonVideo } from './LessonVideo';
 import { Thumbnail } from './Thumbnail';
 import { Scene, dialogueStart, estimateTimings, sceneDuration } from './scene';
 import sample from './sample-scene.json';
+import { BuildSentence } from './build/BuildSentence';
+import type { BuildVideo } from './build/types';
+import buildSample from '../build/seagull.json';
 
 const FPS = 30;
 
@@ -27,4 +30,14 @@ export const Root: React.FC = () => (<>
   />
   <Composition id="Thumbnail" component={Thumbnail} width={1080} height={1920} fps={FPS} durationInFrames={1}
     defaultProps={{ scene: sample as unknown as Scene }} />
+  <Composition
+    id="BuildSentence"
+    component={BuildSentence}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={FPS * 10}
+    defaultProps={{ video: buildSample as unknown as BuildVideo }}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props.video.duration ?? 10) * FPS) })}
+  />
 </>);

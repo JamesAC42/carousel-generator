@@ -15,7 +15,10 @@ import os from 'os';
 import path from 'path';
 
 const [sceneFile, outFile = 'out/lesson.mp4'] = process.argv.slice(2);
-const inputProps = sceneFile ? { scene: JSON.parse(fs.readFileSync(sceneFile, 'utf8')) } : undefined;
+// RENDER_COMPOSITION=BuildSentence renders a "build the sentence" video (scripts/make-build.mjs sets it).
+const compositionId = process.env.RENDER_COMPOSITION || 'LessonVideo';
+const propName = compositionId === 'BuildSentence' ? 'video' : 'scene';
+const inputProps = sceneFile ? { [propName]: JSON.parse(fs.readFileSync(sceneFile, 'utf8')) } : undefined;
 const browserExecutable = process.env.CHROME_PATH || null;
 
 const GB = 1024 ** 3;
@@ -29,7 +32,7 @@ const options = {
 };
 
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts') });
-const composition = await selectComposition({ serveUrl, id: 'LessonVideo', inputProps, browserExecutable });
+const composition = await selectComposition({ serveUrl, id: compositionId, inputProps, browserExecutable });
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 const total = composition.durationInFrames;
 const chunk = Math.round(chunkSeconds * composition.fps);
@@ -66,7 +69,7 @@ if (!(chunk > 0 && chunk < total)) {
 }
 console.log(`\nWrote ${outFile}`);
 
-if (inputProps?.scene.clip) {
+if (inputProps?.scene?.clip) {
   const thumb = await selectComposition({ serveUrl, id: 'Thumbnail', inputProps, browserExecutable });
   const thumbFile = path.join(path.dirname(outFile), 'thumbnail.jpg');
   await renderStill({ composition: thumb, serveUrl, output: thumbFile, inputProps, browserExecutable, imageFormat: 'jpeg', jpegQuality: 90 });

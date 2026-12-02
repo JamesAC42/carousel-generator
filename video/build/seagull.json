@@ -1,0 +1,448 @@
+{
+  "slug": "seagull",
+  "hook": "a seagull stole my lunch",
+  "target": {
+    "ko": "갈매기가 제 샌드위치를 다 먹어 버렸어요!",
+    "en": "A seagull ate my whole sandwich!"
+  },
+  "scenes": {
+    "grab": {
+      "shape": "tall",
+      "image": "build/seagull/grab.jpg",
+      "prompt": "Vertical scene on a sunny Busan beach: the girl holds a sandwich up toward a phone on a selfie stick, filming a vlog, while a chubby seagull swoops down and bites the sandwich. Her face: shocked, huge round eyes, open mouth, little shock lines. Flat sky-blue background, flat sand strip, a few flat waves."
+    },
+    "tower": {
+      "shape": "wide",
+      "image": "build/seagull/tower.jpg",
+      "prompt": "Wide scene on a Busan beach: a smug chubby seagull sits on top of a white lifeguard tower, happily eating the stolen sandwich. The girl stands below on the sand, furious, pointing up at it, cheeks puffed, little anger marks."
+    },
+    "lifeguard": {
+      "shape": "tall",
+      "image": "build/seagull/lifeguard.jpg",
+      "focus": "50% 45%",
+      "prompt": "Vertical scene on the beach: the girl, hands cupped around her mouth, yells dramatically at a tall lifeguard in a red swimsuit and sunglasses who nods very seriously with arms crossed, while the same chubby seagull sits on top of the lifeguard's head calmly finishing the sandwich, crumbs falling."
+    }
+  },
+  "beats": [
+    {
+      "scene": "grab",
+      "say": "You're filming a cute vlog on a beach in Busan, and a seagull steals your sandwich.",
+      "shake": 0.6,
+      "sfx": [
+        {
+          "name": "seagull",
+          "at": 1.6
+        }
+      ]
+    },
+    {
+      "scene": "tower",
+      "say": "You want to tell everyone, so you grab the words| 갈매기, seagull, 먹다, eat, and 샌드위치, sandwich.",
+      "tokens": [
+        {
+          "id": "gull",
+          "ko": "갈매기",
+          "en": "seagull",
+          "kind": "noun"
+        },
+        {
+          "id": "eat",
+          "ko": "먹다",
+          "en": "to eat",
+          "kind": "verb"
+        },
+        {
+          "id": "sand",
+          "ko": "샌드위치",
+          "en": "sandwich",
+          "kind": "noun"
+        }
+      ]
+    },
+    {
+      "say": "But in Korean, the verb goes last.| So 먹다 moves to the back.",
+      "hi": [
+        "eat"
+      ],
+      "note": "The verb always goes last",
+      "tokens": [
+        {
+          "id": "gull",
+          "ko": "갈매기",
+          "en": "seagull",
+          "kind": "noun"
+        },
+        {
+          "id": "sand",
+          "ko": "샌드위치",
+          "en": "sandwich",
+          "kind": "noun"
+        },
+        {
+          "id": "eat",
+          "ko": "먹다",
+          "en": "to eat",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "say": "Who did the eating? The seagull. So it gets| 가.",
+      "note": "가 = who did it",
+      "tokens": [
+        {
+          "id": "gull",
+          "ko": "갈매기",
+          "en": "seagull",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "sand",
+          "ko": "샌드위치",
+          "en": "sandwich",
+          "kind": "noun"
+        },
+        {
+          "id": "eat",
+          "ko": "먹다",
+          "en": "to eat",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "say": "What got eaten? The sandwich. That gets| 를.",
+      "note": "를 = what got eaten",
+      "tokens": [
+        {
+          "id": "gull",
+          "ko": "갈매기",
+          "en": "seagull",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "sand",
+          "ko": "샌드위치",
+          "en": "sandwich",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "eat",
+          "ko": "먹다",
+          "en": "to eat",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "say": "But it wasn't just any sandwich. It was yours. So you add| 제, my.",
+      "note": "제 = my (polite)",
+      "tokens": [
+        {
+          "id": "gull",
+          "ko": "갈매기",
+          "en": "seagull",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "sand",
+          "ko": "샌드위치",
+          "en": "sandwich",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "eat",
+          "ko": "먹다",
+          "en": "to eat",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "say": "You're talking to strangers, so you make 먹다 polite.| 먹어요.",
+      "note": "어요 = polite ending",
+      "tokens": [
+        {
+          "id": "gull",
+          "ko": "갈매기",
+          "en": "seagull",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "sand",
+          "ko": "샌드위치",
+          "en": "sandwich",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "eat",
+          "ko": "먹",
+          "en": "eat",
+          "kind": "verb"
+        },
+        {
+          "id": "end",
+          "ko": "어요",
+          "en": "polite",
+          "kind": "ending",
+          "join": true
+        }
+      ]
+    },
+    {
+      "say": "But it already happened, so it goes in the past.| 먹었어요.",
+      "note": "었 = it already happened",
+      "tokens": [
+        {
+          "id": "gull",
+          "ko": "갈매기",
+          "en": "seagull",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "sand",
+          "ko": "샌드위치",
+          "en": "sandwich",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "eat",
+          "ko": "먹",
+          "en": "eat",
+          "kind": "verb"
+        },
+        {
+          "id": "end",
+          "ko": "었어요",
+          "en": "did (polite)",
+          "kind": "ending",
+          "join": true
+        }
+      ]
+    },
+    {
+      "say": "It ate the whole thing, so you add| 다, all of it.",
+      "note": "다 = all of it",
+      "tokens": [
+        {
+          "id": "gull",
+          "ko": "갈매기",
+          "en": "seagull",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "sand",
+          "ko": "샌드위치",
+          "en": "sandwich",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "all",
+          "ko": "다",
+          "en": "all",
+          "kind": "adverb"
+        },
+        {
+          "id": "eat",
+          "ko": "먹",
+          "en": "eat",
+          "kind": "verb"
+        },
+        {
+          "id": "end",
+          "ko": "었어요",
+          "en": "did (polite)",
+          "kind": "ending",
+          "join": true
+        }
+      ]
+    },
+    {
+      "say": "And it's gone forever, and you're not okay. So you add 버리다, for when something's gone and you're upset about it.| 먹어 버렸어요.",
+      "note": "버리다 = gone for good, sadly",
+      "sfx": [
+        {
+          "name": "sad-trombone",
+          "at": "change",
+          "volume": 0.35
+        }
+      ],
+      "tokens": [
+        {
+          "id": "gull",
+          "ko": "갈매기",
+          "en": "seagull",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "sand",
+          "ko": "샌드위치",
+          "en": "sandwich",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "all",
+          "ko": "다",
+          "en": "all",
+          "kind": "adverb"
+        },
+        {
+          "id": "eat",
+          "ko": "먹어",
+          "en": "eat",
+          "kind": "verb"
+        },
+        {
+          "id": "end",
+          "ko": "버렸어요",
+          "en": "for good (sadly)",
+          "kind": "ending"
+        }
+      ]
+    },
+    {
+      "scene": "lifeguard",
+      "layout": "full",
+      "say": "You tell the lifeguard. He nods very seriously. The seagull finishes your sandwich on his head.",
+      "sfx": [
+        {
+          "name": "seagull",
+          "at": 3.6,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "say": "And now you've said, 갈매기가 제 샌드위치를 다 먹어 버렸어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end"
+        }
+      ]
+    }
+  ]
+}

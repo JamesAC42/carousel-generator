@@ -1,0 +1,12 @@
+{
+  "pop": { "text": "single short cartoon bubble pop, bright and clean, UI sound", "seconds": 0.5 },
+  "flip": { "text": "quick paper card flip, crisp snap, single", "seconds": 0.5 },
+  "swoosh": { "text": "fast short cartoon swoosh, an object sliding past", "seconds": 0.6 },
+  "whoosh": { "text": "soft airy transition whoosh, short", "seconds": 0.8 },
+  "squish": { "text": "short cute cartoon squish, two soft things pressed together", "seconds": 0.6 },
+  "chime": { "text": "happy sparkly success chime, short magical twinkle", "seconds": 1.5 },
+  "seagull": { "text": "single loud seagull squawk, close up, beach", "seconds": 1.2 },
+  "sad-trombone": { "text": "short comedic sad trombone, wah wah wah", "seconds": 2 },
+  "doorbell": { "text": "apartment doorbell ding dong, two tones", "seconds": 1.5 },
+  "munch": { "text": "cartoon crunchy munching on fried chicken, a few bites", "seconds": 1.5 }
+}
