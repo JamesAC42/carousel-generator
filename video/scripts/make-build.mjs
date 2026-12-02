@@ -174,4 +174,9 @@ console.log(`Wrote ${path.relative('.', timed)} (${video.duration.toFixed(1)}s)`
 if (!args.includes('--no-render')) {
   const out = `out/build/${video.slug}.mp4`;
   execFileSync('node', ['render.mjs', timed, out], { stdio: 'inherit', env: { ...process.env, RENDER_COMPOSITION: 'BuildSentence' } });
+  // TikTok-ish loudness (about -14 LUFS); the picture is copied untouched
+  const tmp = out.replace(/\.mp4$/, '.tmp.mp4');
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp]);
+  fs.renameSync(tmp, out);
+  console.log(`Wrote ${out}`);
 }
