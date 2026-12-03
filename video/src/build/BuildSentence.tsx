@@ -364,9 +364,21 @@ export const BuildSentence: React.FC<{ video: BuildVideo }> = ({ video }) => {
         </div>
       )}
       {/* captions */}
-      {loaded && beat.words && (
+      {loaded && beat.words && !beat.ask && (
         <Captions beat={beat} t={t - (beat.start ?? 0)} y={r.split && splitNow > 0.5 ? PANEL_H - 150 : 1240} />
       )}
+      {beat.ask && loaded && (() => {
+        const p = ease(beatFrame, fps, 2, 11);
+        return (
+          <div style={{ position: 'absolute', left: 60, right: 60, top: 560, display: 'flex', justifyContent: 'center', transform: `scale(${p}) rotate(-1.5deg)` }}>
+            <div style={{ background: '#fff', border: `7px solid ${INK}`, borderRadius: 36, boxShadow: `0 14px 0 ${INK}`, padding: '34px 44px', textAlign: 'center' }}>
+              <div style={{ fontFamily: 'LilitaOne', fontSize: 56, color: '#E0531F' }}>How do you say</div>
+              <div style={{ fontFamily: 'LilitaOne', fontSize: 74, color: INK, lineHeight: 1.08, margin: '10px 0' }}>"{video.target.en}"</div>
+              <div style={{ fontFamily: 'LilitaOne', fontSize: 56, color: '#E0531F' }}>in Korean?</div>
+            </div>
+          </div>
+        );
+      })()}
       {endT > 0 && (
         <AbsoluteFill style={{ background: `rgba(29,36,51,${Math.min(0.8, endT * 2)})`, alignItems: 'center', justifyContent: 'center' }}>
           <div style={{ transform: `scale(${ease(Math.round(endT * fps), fps, 0, 10)})`, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24 }}>

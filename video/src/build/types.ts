@@ -28,6 +28,7 @@ export type Beat = {
   panels?: string[];       // manga mode: scene keys shown as panels, appearing one by one
   page?: string;           // panel layout, see PAGES in MangaPage.tsx (1, 2h, 2v, 3L, 3T, 3v)
   panelAt?: number[];      // seconds into the beat each panel appears (default: spread out)
+  ask?: boolean;           // shows the "How do you say ... in Korean?" card over the picture
   final?: boolean;         // the "and now you've said..." beat
   // added by make-build.mjs
   start?: number;          // seconds from the start of the video
@@ -37,7 +38,7 @@ export type Beat = {
   words?: { text: string; start: number; end: number }[]; // relative to the beat start
 };
 
-export type SceneArt = { prompt?: string; shape?: 'tall' | 'wide' | 'square'; image?: string; focus?: string; sora?: string; refs?: string[] };
+export type SceneArt = { prompt?: string; shape?: 'tall' | 'wide' | 'square'; image?: string; focus?: string; sora?: string; kkachi?: boolean; refs?: string[] };
 
 export type BuildVideo = {
   slug: string;

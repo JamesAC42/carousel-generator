@@ -57,7 +57,7 @@ STYLES.manga = {
     'Reaction shots and close-ups use deformed comedic faces (dot eyes, blank stares, tiny or huge mouths, sweat drops, speed lines); in normal shots faces are drawn normally. ' +
     'Not glossy, not painterly, no airbrushed gradients, no 3D look, not generic digital art. ' +
     'The girl is the character in the first reference (short black bob with bangs, cream jeogori with a slate-blue collar and bow, slate-blue chima) drawn in this manga style; ' +
-    'she is spacey, airheaded, sweet and deadpan. If a round black-and-white magpie with a striped scarf appears, it looks like the bird reference, drawn in this manga style; it never talks and is the exasperated straight man. ' +
+    'she is spacey, airheaded, sweet and deadpan. ' +
     'Other reference images show characters that must look the same. No text, no letters, no speech bubbles, no sound-effect lettering, no panel borders or frames.'
 };
 const STYLE = STYLES[video.style || 'sticker'];
@@ -75,11 +75,16 @@ async function draw(key, art) {
   console.log(`Drawing scene "${key}"...`);
   const form = new FormData();
   form.append('model', IMAGE_MODEL);
-  form.append('prompt', `${STYLE.text} ${art.prompt}`);
+  // Kkachi, the magpie, only where a scene asks for it, locked to its manga sheet; elsewhere no mascot birds
+  // (the image model otherwise invents look-alike birds).
+  const kkachi = art.kkachi
+    ? ' Kkachi, the magpie, is in this panel, drawn exactly like the magpie on the character sheet reference: very round body, round black head with a small feather tuft, white face and belly, small grey beak, pink cheeks, NO long tail, a short scarf striped red, yellow and blue. Only one magpie. It never talks; it is the exasperated straight man.'
+    : ' No magpie, no penguin, no mascot bird in this panel.';
+  form.append('prompt', `${STYLE.text}${video.style === 'manga' ? kkachi : ''} ${art.prompt}`);
   form.append('size', art.shape === 'wide' ? '1536x1024' : art.shape === 'square' ? '1024x1024' : '1024x1536');
   form.append('quality', 'medium');
   // art.refs: extra references, e.g. an earlier scene so a creature or room stays the same
-  for (const ref of [...(art.sora ? [`build/refs/sora-${art.sora}.png`] : STYLE.refs), ...(art.refs ?? [])]) {
+  for (const ref of [...(art.sora ? [`build/refs/sora-${art.sora}.png`] : STYLE.refs), ...(art.kkachi ? ['build/refs/kkachi-manga.jpg'] : []), ...(art.refs ?? [])]) {
     const ext = path.extname(ref).slice(1).replace('jpg', 'jpeg');
     form.append('image[]', new Blob([fs.readFileSync(path.join(PUB, ref))], { type: `image/${ext}` }), path.basename(ref));
   }
