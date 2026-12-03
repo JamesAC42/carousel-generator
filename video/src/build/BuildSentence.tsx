@@ -99,7 +99,8 @@ function boardSteps(video: BuildVideo, fps: number): BoardStep[] {
     if (!b.tokens) return;
     const prev = steps[steps.length - 1]?.tokens ?? [];
     const prevById = new Map(prev.map(t => [t.id, t]));
-    const hi = new Set(b.hi ?? b.tokens.filter(t => {
+    // the first step brings in every tile at once; there the narration pops each tile instead
+    const hi = new Set(b.hi ?? (prev.length === 0 ? [] : b.tokens).filter(t => {
       const p = prevById.get(t.id);
       return !p || p.ko !== t.ko || p.kind !== t.kind;
     }).map(t => t.id));
@@ -125,7 +126,7 @@ const Tile: React.FC<{ token: Token; box: Box; flip?: number; oldToken?: Token; 
       <div style={{ position: 'absolute', left: box.x, top: box.y + dy, width: box.w, opacity: opacity * dim, transform: `scale(${scale}) rotate(${rot}deg)`, transformOrigin: '50% 60%' }}>
         <div style={{
           height: box.h, borderRadius: box.fs * 0.28, background: KIND_COLOR[face.kind], border: `5px solid ${INK}`,
-          boxShadow: `0 ${box.fs * 0.1}px 0 ${INK}${glow > 0 ? `, 0 0 0 ${10 * glow}px rgba(255,214,0,${0.85 * glow})` : ''}`,
+          boxShadow: `0 ${box.fs * 0.1}px 0 ${INK}${glow > 0 ? `, 0 0 0 ${14 * glow}px rgba(255,200,0,${glow}), 0 0 ${40 * glow}px ${12 * glow}px rgba(255,190,0,${0.55 * glow})` : ''}`,
           display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box',
           transform: `perspective(800px) rotateX(${angle}deg)`
         }}>
@@ -136,7 +137,7 @@ const Tile: React.FC<{ token: Token; box: Box; flip?: number; oldToken?: Token; 
     );
   };
 
-const Board: React.FC<{ video: BuildVideo; steps: BoardStep[]; frame: number; fps: number; finalBeat?: Beat }> = ({ video, steps, frame, fps, finalBeat }) => {
+const Board: React.FC<{ video: BuildVideo; steps: BoardStep[]; frame: number; fps: number; finalBeat?: Beat; beat: Beat }> = ({ video, steps, frame, fps, finalBeat, beat }) => {
   const twoLinesPill = tw(video.target.en, 'LilitaOne', 46) > 940;
   const layouts = useMemo(() => steps.map(s => layoutTokens(s.tokens, twoLinesPill ? 600 : 680)), [steps, twoLinesPill]);
   let k = -1;
@@ -155,16 +156,30 @@ const Board: React.FC<{ video: BuildVideo; steps: BoardStep[]; frame: number; fp
   const prevById = new Map((prev?.tokens ?? []).map(t => [t.id, t]));
   const curIds = new Set(cur.tokens.map(t => t.id));
 
-  // final beat: tiles light up one by one while the narrator reads the sentence
-  let finalLit = -1;
-  if (finalBeat?.words?.length && finalBeat.start !== undefined) {
-    const ko = finalBeat.words.filter(w => HANGUL.test(w.text));
-    if (ko.length) {
-      const t = frame / fps - finalBeat.start;
-      const a = ko[0].start, b = ko[ko.length - 1].end;
-      finalLit = t < a ? -1 : Math.floor(((t - a) / Math.max(0.1, b - a)) * cur.tokens.length);
+  // Tiles follow the narration: when the narrator says a tile's Korean (or a whole word made of a tile
+  // and the tiles joined to it, like 지하철에서), that tile jumps forward for a moment.
+  const tNow = frame / fps - (beat.start ?? 0);
+  const said = new Map<string, number>(); // tile id -> seconds since the narrator said it (most recent)
+  const bare = (x: string) => x.replace(/[^\u3131-\u318E\uAC00-\uD7A3]/g, '');
+  const groups: string[][] = [];
+  cur.tokens.forEach(t => { if (t.join && groups.length) groups[groups.length - 1].push(t.id); else groups.push([t.id]); });
+  const byId = new Map(cur.tokens.map(t => [t.id, t]));
+  const used = new Set<string>();
+  for (const w of beat.words ?? []) {
+    const ww = bare(w.text);
+    if (!ww || w.start > tNow) continue;
+    // prefer a tile not yet matched in this beat, so a repeated word lights the next tile
+    const cand: string[][] = [];
+    for (const g of groups) {
+      const whole = g.map(id => byId.get(id)!.ko).join('');
+      if (bare(whole) === ww) cand.push(g);
+      else for (const id of g) if (bare(byId.get(id)!.ko) === ww) cand.push([id]);
     }
+    const pick = cand.find(g => !g.some(id => used.has(id))) ?? cand[0];
+    if (!pick) continue;
+    pick.forEach(id => { used.add(id); said.set(id, tNow - w.start); });
   }
+  const inFinalBeat = !!beat.final;
   const inFinal = finalBeat && finalBeat.start !== undefined && frame / fps >= finalBeat.start;
 
   const tiles: React.ReactNode[] = [];
@@ -179,17 +194,27 @@ const Board: React.FC<{ video: BuildVideo; steps: BoardStep[]; frame: number; fp
       ? { x: lerp(ob.x, nb.x), y: lerp(ob.y + prevTop, nb.y + curTop), w: lerp(ob.w, nb.w), h: lerp(ob.h, nb.h), fs: lerp(ob.fs, nb.fs), glossFs: lerp(ob.glossFs, nb.glossFs) }
       : { ...nb, y: nb.y + curTop };
     const highlighted = cur.hi.has(t.id) && since >= 0;
-    let glow = highlighted && !inFinal ? 0.6 + 0.4 * Math.sin(since / 5) : 0;
+    let glow = highlighted && !inFinal ? 0.75 + 0.25 * Math.sin(since / 5) : 0;
     let scale = isNew ? (since < 0 ? 0 : ease(since, fps, 0, 9)) : 1;
     if (highlighted && !isNew && !inFinal) scale *= 1 + 0.08 * Math.sin(Math.min(1, since / 9) * Math.PI);
     let dim = 1;
-    if (inFinal) {
-      const lit = i <= finalLit;
-      dim = finalLit < 0 ? 1 : lit ? 1 : 0.55;
-      if (lit) glow = 0.7;
-      if (i === finalLit) scale *= 1.06;
+    let lift = 0;
+    const ago = said.get(t.id);
+    if (inFinal && inFinalBeat) {
+      // the finished sentence: each tile lights as it's read and stays lit
+      const anySaid = said.size > 0;
+      dim = !anySaid || ago !== undefined ? 1 : 0.5;
+      if (ago !== undefined) glow = 1;
     } else if (since >= 0 && cur.hi.size && !highlighted && k > 0) dim = 0.7;
-    tiles.push(<Tile key={t.id} token={t} box={box} oldToken={changed ? old : undefined} flip={changed ? flipP : 1} glow={glow} dim={dim} scale={scale} opacity={1} />);
+    if (ago !== undefined && ago < 0.9) {
+      // a quick pop: up, then settle
+      const pop = Math.sin(Math.min(1, ago / 0.9) * Math.PI);
+      scale *= 1 + 0.16 * pop;
+      lift = -18 * pop;
+      glow = Math.max(glow, 1);
+      dim = 1;
+    }
+    tiles.push(<Tile key={t.id} token={t} box={box} oldToken={changed ? old : undefined} flip={changed ? flipP : 1} glow={glow} dim={dim} scale={scale} opacity={1} dy={lift} />);
   });
   // tiles that left: slide into their merge target or drop off
   (prev?.tokens ?? []).filter(t => !curIds.has(t.id)).forEach(t => {
@@ -349,7 +374,7 @@ export const BuildSentence: React.FC<{ video: BuildVideo }> = ({ video }) => {
       {/* board slides up under the scene */}
       {showBoard && (
         <div style={{ position: 'absolute', left: 0, top: panelH, width: W, height: H - PANEL_H, borderTop: `8px solid ${INK}` }}>
-          <Board video={video} steps={steps} frame={frame} fps={fps} finalBeat={finalBeat} />
+          <Board video={video} steps={steps} frame={frame} fps={fps} finalBeat={finalBeat} beat={beat} />
         </div>
       )}
       {/* small brand tag */}
