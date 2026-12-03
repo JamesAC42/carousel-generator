@@ -58,5 +58,9 @@
   "street": {
     "text": "distant city street ambience with a car horn honk",
     "seconds": 1.5
+  },
+  "door": {
+    "text": "apartment door opening with a soft click, quiet",
+    "seconds": 1
   }
 }

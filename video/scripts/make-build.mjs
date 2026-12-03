@@ -49,6 +49,17 @@ const STYLES = {
       'Any other reference images show characters or objects that must look exactly the same. No text, no letters, no captions, no speech bubbles, no logos anywhere.'
   }
 };
+  // color gag manga: ink lines, flat colors, screentone, deformed reaction faces
+STYLES.manga = {
+  refs: ['build/refs/sora-neutral.png'],
+  text: 'A single Japanese comedy manga panel in full color, in an original style: clean confident brush-pen ink outlines with varied line weight, ' +
+    'flat cel colors with a light halftone screentone dot texture, simple loose backgrounds, soft pastel palette on off-white paper. Goofy, cute slice-of-life gag comedy. ' +
+    'Reaction shots and close-ups use deformed comedic faces (dot eyes, blank stares, tiny or huge mouths, sweat drops, speed lines); in normal shots faces are drawn normally. ' +
+    'Not glossy, not painterly, no airbrushed gradients, no 3D look, not generic digital art. ' +
+    'The girl is the character in the first reference (short black bob with bangs, cream jeogori with a slate-blue collar and bow, slate-blue chima) drawn in this manga style; ' +
+    'she is spacey, airheaded, sweet and deadpan. If a round black-and-white magpie with a striped scarf appears, it looks like the bird reference, drawn in this manga style; it never talks and is the exasperated straight man. ' +
+    'Other reference images show characters that must look the same. No text, no letters, no speech bubbles, no sound-effect lettering, no panel borders or frames.'
+};
 const STYLE = STYLES[video.style || 'sticker'];
 
 async function ok(res) {
@@ -65,7 +76,7 @@ async function draw(key, art) {
   const form = new FormData();
   form.append('model', IMAGE_MODEL);
   form.append('prompt', `${STYLE.text} ${art.prompt}`);
-  form.append('size', art.shape === 'wide' ? '1536x1024' : '1024x1536');
+  form.append('size', art.shape === 'wide' ? '1536x1024' : art.shape === 'square' ? '1024x1024' : '1024x1536');
   form.append('quality', 'medium');
   // art.refs: extra references, e.g. an earlier scene so a creature or room stays the same
   for (const ref of [...(art.sora ? [`build/refs/sora-${art.sora}.png`] : STYLE.refs), ...(art.refs ?? [])]) {
@@ -89,17 +100,22 @@ await Promise.all(second.map(([k, a]) => draw(k, a)));
 // ---------- 2. narration ----------
 const PAD = 0.3;
 // ElevenLabs caps speed at 1.2; ffmpeg speeds the take up a little more (pitch kept), to the pace these videos need.
-const TEMPO = Number(process.env.BUILD_TEMPO || 1.1);
+const TEMPO = Number(process.env.BUILD_TEMPO || video.tempo || 1.1);
+// video.voiceSettings: lower stability and a little style make the read more natural and expressive.
+// Audio tags like [deadpan] or [amused] in a line steer the delivery; they aren't spoken or captioned.
+const VOICE_SETTINGS = { stability: 0.5, similarity_boost: 0.75, speed: 1.2, ...(video.voiceSettings ?? {}) };
+// video.sfxScale turns every sound effect down (or up) together
+const SFX_SCALE = video.sfxScale ?? 1;
 const clean = s => s.replace(/\|/g, '').replace(/\s+/g, ' ').trim();
 
 async function narrate(text) {
-  const hash = crypto.createHash('sha1').update(`${VOICE}|${TTS_MODEL}|${TEMPO}|${text}`).digest('hex').slice(0, 10);
+  const hash = crypto.createHash('sha1').update(`${VOICE}|${TTS_MODEL}|${TEMPO}|${JSON.stringify(VOICE_SETTINGS)}|${text}`).digest('hex').slice(0, 10);
   const base = path.join(dir, `vo-${hash}`);
   if (!fs.existsSync(`${base}.json`)) {
     console.log(`Voicing: ${text}`);
     const res = await ok(await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}/with-timestamps?output_format=mp3_44100_128`, {
       method: 'POST', headers: { ...ELEVEN, 'content-type': 'application/json' },
-      body: JSON.stringify({ text, model_id: TTS_MODEL, voice_settings: { stability: 0.5, similarity_boost: 0.75, speed: 1.2 } })
+      body: JSON.stringify({ text, model_id: TTS_MODEL, voice_settings: VOICE_SETTINGS })
     }));
     const out = await res.json();
     fs.writeFileSync(`${base}.raw.mp3`, Buffer.from(out.audio_base64, 'base64'));
@@ -123,6 +139,7 @@ function words(text, a) {
   let m;
   while ((m = re.exec(text))) {
     const s = m.index, e = m.index + m[0].length - 1;
+    if (/^\[[^\]]*\]$/.test(m[0])) continue; // audio tag, not spoken
     out.push({ text: m[0], start: a.character_start_times_seconds[s] ?? 0, end: a.character_end_times_seconds[e] ?? 0 });
   }
   return out;
@@ -191,6 +208,7 @@ for (const name of new Set(sfx.map(s => s.name))) {
   fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
 }
 
+video.sfx = video.sfx.map(x => ({ ...x, volume: Number(((x.volume ?? 0.3) * SFX_SCALE).toFixed(3)) }));
 const timed = path.join(dir, 'video.json');
 fs.writeFileSync(timed, JSON.stringify(video, null, 2));
 console.log(`Wrote ${path.relative('.', timed)} (${video.duration.toFixed(1)}s)`);

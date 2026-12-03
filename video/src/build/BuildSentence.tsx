@@ -5,6 +5,7 @@ import {
 } from 'remotion';
 import { measureText } from '@remotion/layout-utils';
 import type { Beat, BuildVideo, Token, TokenKind } from './types';
+import { MangaPage } from './MangaPage';
 
 const W = 1080;
 const H = 1920;
@@ -49,7 +50,7 @@ const BOARD_W = 960;
 const tw = (text: string, fontFamily: string, fontSize: number, fontWeight = 'normal') =>
   measureText({ text, fontFamily, fontSize, fontWeight }).width;
 
-function layoutTokens(tokens: Token[]): Layout {
+function layoutTokens(tokens: Token[], maxH = 700): Layout {
   for (let fs = 128; ; fs -= 4) {
     const glossFs = Math.max(30, Math.round(fs * 0.3));
     const padX = fs * 0.3, tileH = fs * 1.3, wordGap = fs * 0.34, joinGap = 6;
@@ -57,8 +58,9 @@ function layoutTokens(tokens: Token[]): Layout {
     const widths = tokens.map(t => Math.max(tw(t.ko, 'Jua', fs) + padX * 2, t.en ? tw(t.en, 'TikTokSans', glossFs, '800') + 16 : 0, fs * 1.1));
     // words: a tile plus the tiles joined to it stay on one line
     const words: number[][] = [];
-    tokens.forEach((t, i) => { if (t.join && words.length) words[words.length - 1].push(i); else words.push([i]); });
-    const wordW = words.map(ws => ws.reduce((s, i, k) => s + widths[i] + (k ? joinGap : 0), 0));
+    tokens.forEach((t, i) => { if ((t.join || t.keep) && words.length) words[words.length - 1].push(i); else words.push([i]); });
+    const gapBefore = (i: number) => tokens[i].join ? joinGap : wordGap;
+    const wordW = words.map(ws => ws.reduce((s, i, k) => s + widths[i] + (k ? gapBefore(i) : 0), 0));
     const lines: number[][] = [[]];
     let lineW = 0;
     words.forEach((_, wi) => {
@@ -66,14 +68,14 @@ function layoutTokens(tokens: Token[]): Layout {
       if (lineW + add > BOARD_W && lines[lines.length - 1].length) { lines.push([wi]); lineW = wordW[wi]; }
       else { lines[lines.length - 1].push(wi); lineW += add; }
     });
-    if (lines.length > 3 && fs > 56) continue;
+    if ((lines.length > 3 || lines.length * lineH - 40 > maxH) && fs > 56) continue;
     const boxes: Record<string, Box> = {};
     lines.forEach((line, li) => {
       const total = line.reduce((s, wi, k) => s + wordW[wi] + (k ? wordGap : 0), 0);
       let x = (W - total) / 2;
       line.forEach(wi => {
         words[wi].forEach((ti, k) => {
-          if (k) x += joinGap;
+          if (k) x += gapBefore(ti);
           boxes[tokens[ti].id] = { x, y: li * lineH, w: widths[ti], h: tileH, fs, glossFs };
           x += widths[ti];
         });
@@ -135,7 +137,8 @@ const Tile: React.FC<{ token: Token; box: Box; flip?: number; oldToken?: Token; 
   };
 
 const Board: React.FC<{ video: BuildVideo; steps: BoardStep[]; frame: number; fps: number; finalBeat?: Beat }> = ({ video, steps, frame, fps, finalBeat }) => {
-  const layouts = useMemo(() => steps.map(s => layoutTokens(s.tokens)), [steps]);
+  const twoLinesPill = tw(video.target.en, 'LilitaOne', 46) > 940;
+  const layouts = useMemo(() => steps.map(s => layoutTokens(s.tokens, twoLinesPill ? 600 : 680)), [steps, twoLinesPill]);
   let k = -1;
   steps.forEach((s, i) => { if (frame >= s.changeAt) k = i; });
   if (k < 0) k = 0;
@@ -144,7 +147,9 @@ const Board: React.FC<{ video: BuildVideo; steps: BoardStep[]; frame: number; fp
   const since = frame - cur.changeAt;
   const p = since < 0 ? 0 : ease(since, fps, 0, 15);
   const flipP = since < 0 ? 0 : Math.min(1, since / 10);
-  const AREA_TOP = 230, AREA_H = 700;
+  // a long English line wraps onto two lines in the pill, and the tiles move down to make room
+  const twoLines = tw(video.target.en, 'LilitaOne', 46) > 940;
+  const AREA_TOP = twoLines ? 290 : 230, AREA_H = twoLines ? 650 : 700;
   const top = (lay: Layout) => AREA_TOP + (AREA_H - lay.height) / 2;
   const curTop = top(L), prevTop = P ? top(P) : curTop;
   const prevById = new Map((prev?.tokens ?? []).map(t => [t.id, t]));
@@ -197,17 +202,17 @@ const Board: React.FC<{ video: BuildVideo; steps: BoardStep[]; frame: number; fp
     tiles.push(<Tile key={`gone-${t.id}`} token={t} box={box} glow={0} dim={1} scale={into ? 1 - 0.5 * p : 1} opacity={1 - p} dy={into ? 0 : 260 * p * p} rot={into ? 0 : 25 * p} />);
   });
 
-  const pillFs = Math.min(54, Math.floor(54 * 940 / tw(video.target.en, 'LilitaOne', 54)));
+  const pillFs = twoLines ? 46 : Math.min(54, Math.floor(54 * 940 / tw(video.target.en, 'LilitaOne', 54)));
   const noteP = cur.note && since >= 0 ? ease(since, fps, 4, 11) : 0;
   return (
     <AbsoluteFill style={{ background: PAPER, backgroundImage: `radial-gradient(${INK}14 2.5px, transparent 2.5px)`, backgroundSize: '36px 36px' }}>
       <div style={{ position: 'absolute', top: 54, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
         <div style={{ fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 30, color: '#5B6275', letterSpacing: 2, textTransform: 'uppercase' }}>You want to say</div>
-        <div style={{ background: INK, color: '#fff', fontFamily: 'LilitaOne', fontSize: pillFs, padding: '14px 34px', borderRadius: 999, whiteSpace: 'nowrap', lineHeight: 1.1 }}>{video.target.en}</div>
+        <div style={{ background: INK, color: '#fff', fontFamily: 'LilitaOne', fontSize: pillFs, padding: twoLines ? '12px 40px' : '14px 34px', borderRadius: twoLines ? 40 : 999, whiteSpace: twoLines ? 'normal' : 'nowrap', maxWidth: 960, textAlign: 'center', lineHeight: 1.1 }}>{video.target.en}</div>
       </div>
       {tiles}
       {cur.note && noteP > 0 && !inFinal && (
-        <div style={{ position: 'absolute', top: AREA_TOP + AREA_H + 20, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ position: 'absolute', top: Math.max(AREA_TOP + AREA_H + 20, curTop + L.height + 40), left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
           <div style={{ transform: `scale(${noteP}) rotate(-1.5deg)`, background: '#fff', border: `5px solid ${INK}`, borderRadius: 26, padding: '18px 34px', boxShadow: `0 8px 0 ${INK}`, fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 50, color: INK, maxWidth: 940, textAlign: 'center', lineHeight: 1.2 }}>
             <KoText text={cur.note} ko={{ color: '#E0531F', fontSize: 58 }} />
           </div>
@@ -271,12 +276,14 @@ export const BuildSentence: React.FC<{ video: BuildVideo }> = ({ video }) => {
 
   // which scene and layout each beat uses (both carry over from the beat before)
   const resolved = useMemo(() => {
-    let scene = beats[0].scene!;
+    let scene = beats[0].scene ?? '';
     let hasBoard = false;
-    return beats.map(b => {
+    let pageBeat = -1;
+    return beats.map((b, i) => {
       if (b.scene) scene = b.scene;
       if (b.tokens) hasBoard = true;
-      return { scene, split: (b.layout ?? (hasBoard ? 'split' : 'full')) === 'split' };
+      if (b.panels) pageBeat = i;
+      return { scene: pageBeat >= 0 ? `page-${pageBeat}` : scene, pageBeat, split: (b.layout ?? (hasBoard ? 'split' : 'full')) === 'split' };
     });
   }, [beats]);
   const r = resolved[bi];
@@ -327,8 +334,17 @@ export const BuildSentence: React.FC<{ video: BuildVideo }> = ({ video }) => {
     <AbsoluteFill style={{ background: INK }}>
       {/* scene */}
       <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: panelH, overflow: 'hidden', transform: `translate(${sx}px, ${sy}px)` }}>
-        {pr.scene !== r.scene && fade < 1 && <SceneImg k={pr.scene} z={zoom} o={1} dx={drift(Math.max(0, bi - 1))} />}
-        <SceneImg k={r.scene} z={zoom} o={fade} dx={drift(bi)} />
+        {r.pageBeat >= 0 ? (() => {
+          const pb = beats[r.pageBeat];
+          const n = pb.panels!.length;
+          const gap = Math.min(1.6, ((pb.duration ?? 3) * 0.75) / n);
+          const appearAt = pb.panels!.map((_, i) => Math.round((pb.panelAt?.[i] ?? i * gap) * fps));
+          return <MangaPage width={W} height={panelH} page={pb.page ?? '1'} panels={pb.panels!} scenes={video.scenes}
+            frame={frame - Math.round((pb.start ?? 0) * fps)} fps={fps} appearAt={appearAt} />;
+        })() : <>
+          {pr.scene !== r.scene && fade < 1 && <SceneImg k={pr.scene} z={zoom} o={1} dx={drift(Math.max(0, bi - 1))} />}
+          <SceneImg k={r.scene} z={zoom} o={fade} dx={drift(bi)} />
+        </>}
       </div>
       {/* board slides up under the scene */}
       {showBoard && (

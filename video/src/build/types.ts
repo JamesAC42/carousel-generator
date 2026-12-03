@@ -10,6 +10,7 @@ export type Token = {
   en?: string;       // small gloss under the tile
   kind: TokenKind;
   join?: boolean;    // stuck to the tile before it (particles, endings): no space
+  keep?: boolean;    // a space before it, but never on a new line (e.g. 사 오다)
 };
 
 export type Sfx = { name: string; at: number | 'change'; volume?: number };
@@ -24,6 +25,9 @@ export type Beat = {
   note?: string;           // short sticky note under the board
   shake?: number;          // seconds of camera shake at the start of the beat
   sfx?: Sfx[];
+  panels?: string[];       // manga mode: scene keys shown as panels, appearing one by one
+  page?: string;           // panel layout, see PAGES in MangaPage.tsx (1, 2h, 2v, 3L, 3T, 3v)
+  panelAt?: number[];      // seconds into the beat each panel appears (default: spread out)
   final?: boolean;         // the "and now you've said..." beat
   // added by make-build.mjs
   start?: number;          // seconds from the start of the video
@@ -33,7 +37,7 @@ export type Beat = {
   words?: { text: string; start: number; end: number }[]; // relative to the beat start
 };
 
-export type SceneArt = { prompt?: string; shape?: 'tall' | 'wide'; image?: string; focus?: string };
+export type SceneArt = { prompt?: string; shape?: 'tall' | 'wide' | 'square'; image?: string; focus?: string; sora?: string; refs?: string[] };
 
 export type BuildVideo = {
   slug: string;
