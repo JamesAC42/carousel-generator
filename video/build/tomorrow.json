@@ -27,7 +27,7 @@
     "gear": {
       "shape": "wide",
       "image": "build/tomorrow/gear.jpg",
-      "prompt": "At home, the girl poses in a full workout outfit with a sweatband and tiny dumbbells, flexing proudly.",
+      "prompt": "At home, the girl poses in a loose oversized t-shirt, baggy track pants and a sweatband, holding tiny dumbbells, flexing proudly.",
       "sora": "determined"
     },
     "couch": {
@@ -93,7 +93,7 @@
     "day2": {
       "shape": "wide",
       "image": "build/tomorrow/day2.jpg",
-      "prompt": "The girl lies on the sofa in workout clothes surrounded by even more snack bags, perfectly content.",
+      "prompt": "The girl lies on the sofa in a loose oversized grey t-shirt and baggy track pants, surrounded by even more snack bags, perfectly content.",
       "sora": "happy"
     },
     "day3": {

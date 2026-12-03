@@ -51,6 +51,28 @@ See `build/seagull.json` and `build/cat-chicken.json`.
 Sound effects live in `public/sfx/`. A name that isn't there yet is generated from its prompt in
 `public/sfx/sfx-prompts.json`, so add a prompt there for a new one.
 
+### Manga mode (the current look)
+
+See `build/subway.json` and the batch scripts (`bangs`, `microwave`, `popular`, `tomorrow`, `spicy`).
+
+- Top-level `style: "manga"` draws every scene as a color gag-manga panel. Other styles: `sticker`
+  (flat chibi) and `anime` (painted).
+- `voice` (ElevenLabs voice id; James picked Jessica `cgSgspJ2msm6clMCkdW9`), `voiceSettings`
+  (merged into the TTS settings, e.g. `{ "stability": 0.35, "style": 0.3, "speed": 1.12 }`),
+  `tempo` (ffmpeg speed-up after TTS, 1.0 = none), `sfxScale` (multiplies every sound effect,
+  0.35 is about right), `music` + `musicVolume` (the music ducks under the narration on its own).
+  Audio tags like `[deadpan]` in `say` steer the voice and aren't spoken.
+- A scene can set `sora: "<expr>"` to use `public/build/refs/sora-<expr>.png` as the reference, and
+  `kkachi: true` to add Kkachi's reference sheet. Scenes without `kkachi` are told to draw no bird.
+  For a Kkachi-only panel, say in the prompt that the girl is not in it.
+- A beat can show `panels` (scene keys) on a manga `page` (`1`, `2h`, `2v`, `3L`, `3T`, `3v`, see
+  `src/build/MangaPage.tsx`). Panels appear one by one; `panelAt` sets when, in seconds.
+- Order: show the whole situation first (no Korean), then an `"ask": true` beat that shows the
+  "How do you say ... in Korean?" card, then the build. Panels during the build are aftermath gags.
+- A tile with `keep: true` gets a space before it but never starts a new line (사 오다).
+- Tiles pop as the narrator says them (matched by the Hangul in `say`), so name each word in the
+  narration when it first appears.
+
 ## Rules for the content
 
 - One silly situation that reads with no cultural context, then a sentence a learner would
