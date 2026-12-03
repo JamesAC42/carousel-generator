@@ -1,0 +1,66 @@
+{
+  "pop": {
+    "text": "very soft muted bubble pop, gentle and warm, single, close, no reverb",
+    "seconds": 0.5
+  },
+  "flip": {
+    "text": "soft quiet paper card turning over, gentle, single",
+    "seconds": 0.5
+  },
+  "swoosh": {
+    "text": "gentle soft air swish, short and subtle",
+    "seconds": 0.5
+  },
+  "whoosh": {
+    "text": "subtle soft breezy transition whoosh, gentle and short",
+    "seconds": 0.7
+  },
+  "squish": {
+    "text": "short cute cartoon squish, two soft things pressed together",
+    "seconds": 0.6
+  },
+  "chime": {
+    "text": "happy sparkly success chime, short magical twinkle",
+    "seconds": 1.5
+  },
+  "seagull": {
+    "text": "single loud seagull squawk, close up, beach",
+    "seconds": 1.2
+  },
+  "sad-trombone": {
+    "text": "short comedic sad trombone, wah wah wah",
+    "seconds": 2
+  },
+  "doorbell": {
+    "text": "apartment doorbell ding dong, two tones",
+    "seconds": 1.5
+  },
+  "munch": {
+    "text": "cartoon crunchy munching on fried chicken, a few bites",
+    "seconds": 1.5
+  },
+  "grow": {
+    "text": "cartoon rubbery stretching and inflating sound rising in pitch, playful, short",
+    "seconds": 1.2
+  },
+  "thud": {
+    "text": "heavy soft cartoon thud, something big and fluffy landing on a wooden floor",
+    "seconds": 0.8
+  },
+  "slurp": {
+    "text": "cartoon noodle slurp, one long slurp",
+    "seconds": 1.2
+  },
+  "squeak": {
+    "text": "single tiny cute hamster squeak",
+    "seconds": 0.6
+  },
+  "street": {
+    "text": "distant city street ambience with a car horn honk",
+    "seconds": 1.5
+  },
+  "door": {
+    "text": "apartment door opening with a soft click, quiet",
+    "seconds": 1
+  }
+}

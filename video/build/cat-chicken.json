@@ -1,0 +1,467 @@
+{
+  "slug": "cat-chicken",
+  "hook": "my cat used my phone",
+  "target": {
+    "ko": "고양이가 제 카드로 치킨을 열 마리나 시켰어요!",
+    "en": "My cat ordered TEN chickens on my card!"
+  },
+  "scenes": {
+    "door": {
+      "shape": "tall",
+      "image": "build/cat-chicken/door.jpg",
+      "prompt": "Vertical scene in a small cozy Seoul apartment: the front door is open and a delivery rider in a helmet holds a ridiculously tall wobbling tower of fried chicken boxes. The girl, in light-blue pajamas instead of the hanbok and with messy bed hair, has just woken up and stares in shock. On the sofa an orange tabby cat sits proudly holding a smartphone in its paws. Flat pastel cream and peach background."
+    },
+    "phone": {
+      "shape": "wide",
+      "image": "build/cat-chicken/phone.jpg",
+      "prompt": "Wide scene in a cozy apartment living room: the girl, in light-blue pajamas, holds up her phone toward an orange tabby cat, showing it the screen, with an annoyed squint. The cat looks away innocently, eyes closed, whistling, next to a tall stack of fried chicken boxes."
+    },
+    "feast": {
+      "shape": "tall",
+      "image": "build/cat-chicken/feast.jpg",
+      "focus": "50% 40%",
+      "prompt": "Vertical scene: the girl, in light-blue pajamas, and an orange tabby cat wearing a little bib sit happily on the living-room floor surrounded by many open fried chicken boxes, both eating drumsticks with big satisfied smiles and closed eyes, little sparkles around."
+    }
+  },
+  "beats": [
+    {
+      "scene": "door",
+      "say": "You wake up from a nap. There's a delivery guy at your door with a tower of fried chicken. Your cat is holding your phone.",
+      "shake": 0.4,
+      "sfx": [
+        {
+          "name": "doorbell",
+          "at": 0.2
+        }
+      ]
+    },
+    {
+      "scene": "phone",
+      "say": "You want to tell your friend, so you take| 고양이, cat, 치킨, fried chicken, and 시키다, to order. The verb goes last.",
+      "tokens": [
+        {
+          "id": "cat",
+          "ko": "고양이",
+          "en": "cat",
+          "kind": "noun"
+        },
+        {
+          "id": "chk",
+          "ko": "치킨",
+          "en": "fried chicken",
+          "kind": "noun"
+        },
+        {
+          "id": "order",
+          "ko": "시키다",
+          "en": "to order",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "say": "The cat did it, so it gets| 가.",
+      "note": "가 = who did it",
+      "tokens": [
+        {
+          "id": "cat",
+          "ko": "고양이",
+          "en": "cat",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "chk",
+          "ko": "치킨",
+          "en": "fried chicken",
+          "kind": "noun"
+        },
+        {
+          "id": "order",
+          "ko": "시키다",
+          "en": "to order",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "say": "The chicken got ordered, so it gets| 을. Not 를, because 치킨 ends in a consonant.",
+      "note": "을 after a consonant, 를 after a vowel",
+      "tokens": [
+        {
+          "id": "cat",
+          "ko": "고양이",
+          "en": "cat",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "chk",
+          "ko": "치킨",
+          "en": "fried chicken",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "order",
+          "ko": "시키다",
+          "en": "to order",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "say": "How many? Ten. Korean counts animals with 마리, and yes, that includes fried chicken.| 열 마리.",
+      "note": "마리 = counter for animals (and chicken)",
+      "tokens": [
+        {
+          "id": "cat",
+          "ko": "고양이",
+          "en": "cat",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "chk",
+          "ko": "치킨",
+          "en": "fried chicken",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "ten",
+          "ko": "열",
+          "en": "ten",
+          "kind": "number"
+        },
+        {
+          "id": "mari",
+          "ko": "마리",
+          "en": "(animals)",
+          "kind": "counter",
+          "join": true
+        },
+        {
+          "id": "order",
+          "ko": "시키다",
+          "en": "to order",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "say": "Ten is way too many, so you add| 나. Like, that many?!",
+      "note": "나 = that many?!",
+      "tokens": [
+        {
+          "id": "cat",
+          "ko": "고양이",
+          "en": "cat",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "chk",
+          "ko": "치킨",
+          "en": "fried chicken",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "ten",
+          "ko": "열",
+          "en": "ten",
+          "kind": "number"
+        },
+        {
+          "id": "mari",
+          "ko": "마리",
+          "en": "(animals)",
+          "kind": "counter",
+          "join": true
+        },
+        {
+          "id": "na",
+          "ko": "나",
+          "en": "that many?!",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "order",
+          "ko": "시키다",
+          "en": "to order",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "say": "It already happened, so 시키 gets the polite past ending.| 었어요.",
+      "note": "었어요 = did it (polite)",
+      "tokens": [
+        {
+          "id": "cat",
+          "ko": "고양이",
+          "en": "cat",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "chk",
+          "ko": "치킨",
+          "en": "fried chicken",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "ten",
+          "ko": "열",
+          "en": "ten",
+          "kind": "number"
+        },
+        {
+          "id": "mari",
+          "ko": "마리",
+          "en": "(animals)",
+          "kind": "counter",
+          "join": true
+        },
+        {
+          "id": "na",
+          "ko": "나",
+          "en": "that many?!",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "order",
+          "ko": "시키",
+          "en": "order",
+          "kind": "verb"
+        },
+        {
+          "id": "past",
+          "ko": "었어요",
+          "en": "did (polite)",
+          "kind": "ending",
+          "join": true
+        }
+      ]
+    },
+    {
+      "say": "And they squish together.| 시켰어요.",
+      "note": "시키 + 었어요 = 시켰어요",
+      "merge": {
+        "past": "order"
+      },
+      "tokens": [
+        {
+          "id": "cat",
+          "ko": "고양이",
+          "en": "cat",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "chk",
+          "ko": "치킨",
+          "en": "fried chicken",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "ten",
+          "ko": "열",
+          "en": "ten",
+          "kind": "number"
+        },
+        {
+          "id": "mari",
+          "ko": "마리",
+          "en": "(animals)",
+          "kind": "counter",
+          "join": true
+        },
+        {
+          "id": "na",
+          "ko": "나",
+          "en": "that many?!",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "order",
+          "ko": "시켰어요",
+          "en": "ordered",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "say": "Oh, and it used your card. 제 카드, my card, plus| 로, using.",
+      "note": "로 = using, by means of",
+      "tokens": [
+        {
+          "id": "cat",
+          "ko": "고양이",
+          "en": "cat",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "card",
+          "ko": "카드",
+          "en": "card",
+          "kind": "noun"
+        },
+        {
+          "id": "ro",
+          "ko": "로",
+          "en": "using",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "chk",
+          "ko": "치킨",
+          "en": "fried chicken",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "ten",
+          "ko": "열",
+          "en": "ten",
+          "kind": "number"
+        },
+        {
+          "id": "mari",
+          "ko": "마리",
+          "en": "(animals)",
+          "kind": "counter",
+          "join": true
+        },
+        {
+          "id": "na",
+          "ko": "나",
+          "en": "that many?!",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "order",
+          "ko": "시켰어요",
+          "en": "ordered",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "scene": "feast",
+      "layout": "full",
+      "say": "You can't send back ten chickens. So you eat them with your cat. Honestly, fair.",
+      "sfx": [
+        {
+          "name": "munch",
+          "at": 1.5,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "say": "And now you've said, 고양이가 제 카드로 치킨을 열 마리나 시켰어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end"
+        }
+      ]
+    }
+  ]
+}

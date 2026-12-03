@@ -1,0 +1,585 @@
+{
+  "slug": "octopus",
+  "style": "manga",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.15
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "hook": "she went out for one onion",
+  "target": {
+    "ko": "양파를 사러 갔는데 문어를 사 왔어요.",
+    "en": "I went to buy an onion, but came back with an octopus."
+  },
+  "scenes": {
+    "kitchen": {
+      "shape": "wide",
+      "image": "build/octopus/kitchen.jpg",
+      "prompt": "A small apartment kitchen. The round magpie stands on the counter and hands the girl a shopping note with a drawing of ONE onion on it. She holds the note and stares at it with a blank, faraway face.",
+      "sora": "neutral",
+      "refs": [
+        "build/refs/kkachi.png"
+      ]
+    },
+    "salute": {
+      "shape": "wide",
+      "image": "build/octopus/salute.jpg",
+      "prompt": "Comedic close-up: the girl salutes with a serious, determined, completely empty-headed face, dot eyes, tiny mouth, a sparkle behind her.",
+      "sora": "determined"
+    },
+    "door": {
+      "shape": "wide",
+      "image": "build/octopus/door.jpg",
+      "prompt": "Wide shot of an apartment hallway: the girl walks out of the door, already distracted, staring up at a butterfly floating past, while the magpie watches from the doorway with a worried sweat drop.",
+      "sora": "happy",
+      "refs": [
+        "build/refs/kkachi.png"
+      ]
+    },
+    "market": {
+      "shape": "tall",
+      "image": "build/octopus/market.jpg",
+      "prompt": "A busy, colorful Korean traditional market alley (sijang) with stalls of vegetables and fish, people bustling. The girl wanders through, small in the frame, looking around in wonder.",
+      "sora": "neutral"
+    },
+    "onions": {
+      "shape": "tall",
+      "image": "build/octopus/onions.jpg",
+      "prompt": "Close-up: the girl leans over a big pile of onions at a vegetable stall, staring at them with huge blank dot eyes, mouth slightly open, completely zoned out.",
+      "sora": "neutral"
+    },
+    "tank": {
+      "shape": "wide",
+      "image": "build/octopus/tank.jpg",
+      "prompt": "At a fish stall across the market aisle, a small round pink octopus sits in a glass tank, looking straight out at the viewer with big shiny cute eyes, one tentacle pressed to the glass. In the foreground, the girl holds up one onion proudly.",
+      "sora": "happy"
+    },
+    "wave": {
+      "shape": "tall",
+      "image": "build/octopus/wave.jpg",
+      "prompt": "Close-up of the same small pink octopus from the second reference in its glass tank, gently waving one tentacle, sparkles around it, irresistibly cute.",
+      "sora": "neutral",
+      "refs": [
+        "build/octopus/tank.jpg"
+      ]
+    },
+    "sparkle": {
+      "shape": "square",
+      "image": "build/octopus/sparkle.jpg",
+      "prompt": "Comedic close-up of the girl's face: her eyes turn into huge sparkling stars, cheeks pink, flowers and sparkles bursting behind her, love at first sight.",
+      "sora": "happy"
+    },
+    "stare": {
+      "shape": "square",
+      "image": "build/octopus/stare.jpg",
+      "prompt": "The girl and the small pink octopus from the second reference stare at each other through the tank glass, both perfectly still, dramatic speed lines behind them.",
+      "sora": "neutral",
+      "refs": [
+        "build/octopus/tank.jpg"
+      ]
+    },
+    "ajumma": {
+      "shape": "tall",
+      "image": "build/octopus/ajumma.jpg",
+      "prompt": "ONE single image, not a comic page, not a grid: a medium shot of one middle-aged Korean market vendor lady in an apron and sun visor behind her fish stall, holding a black plastic bag, giving a flat, deadpan, unimpressed look with half-closed eyes. No magpie, no girl."
+    },
+    "point": {
+      "shape": "tall",
+      "image": "build/octopus/point.jpg",
+      "prompt": "The girl points at the octopus tank with a serious, determined face, like a detective making a big decision; the small pink octopus from the second reference is in the tank.",
+      "sora": "determined",
+      "refs": [
+        "build/octopus/tank.jpg"
+      ]
+    },
+    "walkhome": {
+      "shape": "wide",
+      "image": "build/octopus/walkhome.jpg",
+      "prompt": "Wide shot of a sunny Seoul side street: the girl walks home happily, skipping, carrying a red plastic bucket with the small pink octopus from the second reference peeking out of it. Far behind her on the market stall, one onion sits forgotten.",
+      "sora": "happy",
+      "refs": [
+        "build/octopus/tank.jpg"
+      ]
+    },
+    "lonely": {
+      "shape": "square",
+      "image": "build/octopus/lonely.jpg",
+      "prompt": "A single onion sitting alone on an empty market stall table, a lonely spotlight on it, a tiny drop of dew like a tear, comedic melancholy."
+    },
+    "smug": {
+      "shape": "square",
+      "image": "build/octopus/smug.jpg",
+      "prompt": "Close-up: the small pink octopus from the second reference peeks out of a red bucket with a smug, satisfied little face.",
+      "refs": [
+        "build/octopus/tank.jpg"
+      ]
+    },
+    "shock": {
+      "shape": "wide",
+      "image": "build/octopus/shock.jpg",
+      "prompt": "An apartment doorway: the round magpie (bird reference) opens the door and freezes in total shock, beak dropped wide open, eyes white and blank, feathers puffed, comedic shock lines.",
+      "refs": [
+        "build/refs/kkachi.png"
+      ]
+    },
+    "present": {
+      "shape": "wide",
+      "image": "build/octopus/present.jpg",
+      "prompt": "The girl proudly holds up a red bucket with the small pink octopus from the second reference in it, presenting it with both hands, beaming, sparkles around her.",
+      "sora": "happy",
+      "refs": [
+        "build/octopus/tank.jpg"
+      ]
+    },
+    "bath": {
+      "shape": "tall",
+      "image": "build/octopus/bath.jpg",
+      "prompt": "A small bathroom: the small pink octopus from the second reference relaxes in a bathtub full of bubbles with a tiny folded towel on its head, eyes closed, blissful.",
+      "refs": [
+        "build/octopus/tank.jpg"
+      ]
+    },
+    "scrub": {
+      "shape": "square",
+      "image": "build/octopus/scrub.jpg",
+      "prompt": "The girl kneels by the bathtub gently scrubbing the small pink octopus from the second reference with a sponge, humming, perfectly content.",
+      "sora": "happy",
+      "refs": [
+        "build/octopus/tank.jpg"
+      ]
+    },
+    "facepalm": {
+      "shape": "square",
+      "image": "build/octopus/facepalm.jpg",
+      "prompt": "The round magpie (bird reference) covers its face with one wing in exasperation, a big sweat drop, a gloomy shadow over its head.",
+      "refs": [
+        "build/refs/kkachi.png"
+      ]
+    },
+    "sleep": {
+      "shape": "tall",
+      "image": "build/octopus/sleep.jpg",
+      "prompt": "Night, a cozy bedroom in moonlight: the girl sleeps peacefully in bed, and the small pink octopus from the second reference sleeps on top of her head like a hat, tentacles draped over her bangs.",
+      "sora": "neutral",
+      "refs": [
+        "build/octopus/tank.jpg"
+      ]
+    },
+    "awake": {
+      "shape": "tall",
+      "image": "build/octopus/awake.jpg",
+      "prompt": "Night: the round magpie (bird reference) lies wide awake in its tiny bird bed, staring at the ceiling with blank, haunted eyes, dark circles.",
+      "refs": [
+        "build/refs/kkachi.png"
+      ]
+    },
+    "chop": {
+      "shape": "wide",
+      "image": "build/octopus/chop.jpg",
+      "prompt": "The next morning in the kitchen: the small pink octopus from the second reference stands on a stool chopping onions with four little knives at once, crying huge comedic waterfall tears from the onions, but still working hard.",
+      "refs": [
+        "build/octopus/tank.jpg"
+      ]
+    },
+    "tear": {
+      "shape": "wide",
+      "image": "build/octopus/tear.jpg",
+      "prompt": "The round magpie (bird reference) sits at the kitchen table eating a bowl of soup, a single tear rolling down, deeply moved.",
+      "refs": [
+        "build/refs/kkachi.png"
+      ]
+    },
+    "thumbs": {
+      "shape": "wide",
+      "image": "build/octopus/thumbs.jpg",
+      "prompt": "Comedic close-up: the girl gives a calm thumbs up with a blank, satisfied deadpan face, dot eyes, a tiny sparkle.",
+      "sora": "happy"
+    }
+  },
+  "beats": [
+    {
+      "page": "3v",
+      "panels": [
+        "kitchen",
+        "salute",
+        "door"
+      ],
+      "say": "Your roommate needs one onion for dinner. [deadpan] You say you'll handle it."
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "market",
+        "onions"
+      ],
+      "say": "Later, you want to explain what happened. So you take the words| 양파, onion, and 사다, to buy.",
+      "tokens": [
+        {
+          "id": "onion",
+          "ko": "양파",
+          "en": "onion",
+          "kind": "noun"
+        },
+        {
+          "id": "buy",
+          "ko": "사다",
+          "en": "to buy",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "tank",
+        "wave"
+      ],
+      "say": "The onion is the thing you're buying, so it gets| 를.",
+      "note": "를 = what you buy",
+      "tokens": [
+        {
+          "id": "onion",
+          "ko": "양파",
+          "en": "onion",
+          "kind": "noun"
+        },
+        {
+          "id": "r1",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "buy",
+          "ko": "사다",
+          "en": "to buy",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3L",
+      "panels": [
+        "stare",
+        "sparkle",
+        "point"
+      ],
+      "say": "You didn't just buy it, you went out to buy it. So 사다 becomes| 사러, to buy, and you add 가다, to go.",
+      "note": "-러 가다 = go out to do something",
+      "tokens": [
+        {
+          "id": "onion",
+          "ko": "양파",
+          "en": "onion",
+          "kind": "noun"
+        },
+        {
+          "id": "r1",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "buy",
+          "ko": "사러",
+          "en": "to buy",
+          "kind": "verb"
+        },
+        {
+          "id": "go",
+          "ko": "가다",
+          "en": "to go",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "ajumma",
+        "point"
+      ],
+      "say": "That already happened, so| 갔어요, went.",
+      "note": "갔어요 = went (polite)",
+      "tokens": [
+        {
+          "id": "onion",
+          "ko": "양파",
+          "en": "onion",
+          "kind": "noun"
+        },
+        {
+          "id": "r1",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "buy",
+          "ko": "사러",
+          "en": "to buy",
+          "kind": "verb"
+        },
+        {
+          "id": "go",
+          "ko": "갔어요",
+          "en": "went",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3T",
+      "panels": [
+        "walkhome",
+        "lonely",
+        "smug"
+      ],
+      "say": "[deadpan] But it didn't go to plan. So instead of ending the sentence there, you say| 갔는데. I went, but.",
+      "note": "-는데 = ..., but",
+      "tokens": [
+        {
+          "id": "onion",
+          "ko": "양파",
+          "en": "onion",
+          "kind": "noun"
+        },
+        {
+          "id": "r1",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "buy",
+          "ko": "사러",
+          "en": "to buy",
+          "kind": "verb"
+        },
+        {
+          "id": "go",
+          "ko": "갔는데",
+          "en": "went, but",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "shock",
+        "present"
+      ],
+      "say": "And what did you come back with? An octopus.| 문어를.",
+      "sfx": [
+        {
+          "name": "door",
+          "at": 0.1,
+          "volume": 0.4
+        }
+      ],
+      "tokens": [
+        {
+          "id": "onion",
+          "ko": "양파",
+          "en": "onion",
+          "kind": "noun"
+        },
+        {
+          "id": "r1",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "buy",
+          "ko": "사러",
+          "en": "to buy",
+          "kind": "verb"
+        },
+        {
+          "id": "go",
+          "ko": "갔는데",
+          "en": "went, but",
+          "kind": "verb"
+        },
+        {
+          "id": "oct",
+          "ko": "문어",
+          "en": "octopus",
+          "kind": "noun"
+        },
+        {
+          "id": "r2",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        }
+      ]
+    },
+    {
+      "page": "3L",
+      "panels": [
+        "bath",
+        "scrub",
+        "facepalm"
+      ],
+      "say": "You bought it and brought it home, so you put 사다 and 오다 together.| 사 오다, buy and bring back.",
+      "note": "사 오다 = buy and bring back",
+      "tokens": [
+        {
+          "id": "onion",
+          "ko": "양파",
+          "en": "onion",
+          "kind": "noun"
+        },
+        {
+          "id": "r1",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "buy",
+          "ko": "사러",
+          "en": "to buy",
+          "kind": "verb"
+        },
+        {
+          "id": "go",
+          "ko": "갔는데",
+          "en": "went, but",
+          "kind": "verb"
+        },
+        {
+          "id": "oct",
+          "ko": "문어",
+          "en": "octopus",
+          "kind": "noun"
+        },
+        {
+          "id": "r2",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "buy2",
+          "ko": "사",
+          "en": "buy",
+          "kind": "verb"
+        },
+        {
+          "id": "come",
+          "ko": "오다",
+          "en": "come back",
+          "kind": "verb",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "sleep",
+        "awake"
+      ],
+      "say": "And it already happened.| 사 왔어요.",
+      "note": "왔어요 = came back (polite)",
+      "tokens": [
+        {
+          "id": "onion",
+          "ko": "양파",
+          "en": "onion",
+          "kind": "noun"
+        },
+        {
+          "id": "r1",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "buy",
+          "ko": "사러",
+          "en": "to buy",
+          "kind": "verb"
+        },
+        {
+          "id": "go",
+          "ko": "갔는데",
+          "en": "went, but",
+          "kind": "verb"
+        },
+        {
+          "id": "oct",
+          "ko": "문어",
+          "en": "octopus",
+          "kind": "noun"
+        },
+        {
+          "id": "r2",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "buy2",
+          "ko": "사",
+          "en": "buy",
+          "kind": "verb"
+        },
+        {
+          "id": "come",
+          "ko": "왔어요",
+          "en": "came back",
+          "kind": "verb",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "page": "3v",
+      "layout": "full",
+      "panels": [
+        "chop",
+        "tear",
+        "thumbs"
+      ],
+      "say": "The next morning, the octopus makes dinner. With onions. [amused] It cries the whole time."
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "chop",
+        "thumbs"
+      ],
+      "say": "And now you've said, 양파를 사러 갔는데 문어를 사 왔어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

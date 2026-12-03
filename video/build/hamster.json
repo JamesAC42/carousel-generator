@@ -1,0 +1,411 @@
+{
+  "slug": "hamster",
+  "style": "anime",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.16,
+  "hook": "got a hamster. slight problem",
+  "target": {
+    "ko": "제 햄스터가 갑자기 너무 커진 것 같아요.",
+    "en": "I think my hamster suddenly got too big."
+  },
+  "scenes": {
+    "tiny": {
+      "shape": "tall",
+      "sora": "happy",
+      "image": "build/hamster/tiny.jpg",
+      "prompt": "Vertical shot in her small cozy Seoul studio apartment in the evening, warm lamp light. She holds a tiny round fluffy golden-and-white hamster in her cupped hands close to her face, eyes sparkling, completely in love. A small empty hamster cage sits on the desk behind her. Sweet, cute, soft."
+    },
+    "cat": {
+      "shape": "wide",
+      "sora": "surprised",
+      "image": "build/hamster/cat.jpg",
+      "refs": [
+        "build/hamster/tiny.jpg"
+      ],
+      "prompt": "Wide shot, the next morning, soft daylight in the same studio apartment. The same golden-and-white hamster from the second reference is now the size of a cat, sitting on her bed, chewing on her pillow. She stands in the doorway in her hanbok, holding a coffee mug, frozen mid-sip, staring, one sweat drop."
+    },
+    "ramen": {
+      "shape": "wide",
+      "sora": "worried",
+      "image": "build/hamster/ramen.jpg",
+      "refs": [
+        "build/hamster/tiny.jpg"
+      ],
+      "prompt": "Wide shot at her small kitchen table. The same golden-and-white hamster from the second reference is now as big as a large dog, sitting at the table with its face in her big bowl of ramen, noodles hanging from its cheeks. She sits across from it holding empty chopsticks, staring blankly."
+    },
+    "fridge": {
+      "shape": "wide",
+      "sora": "surprised",
+      "image": "build/hamster/fridge.jpg",
+      "refs": [
+        "build/hamster/tiny.jpg"
+      ],
+      "prompt": "Wide shot of her small kitchen. The same golden-and-white hamster from the second reference is now as tall as the fridge, cheeks stuffed huge with food, standing next to the open, empty fridge. She peeks out from behind the fridge door, tiny next to it, eyes wide."
+    },
+    "brush": {
+      "shape": "wide",
+      "sora": "neutral",
+      "image": "build/hamster/brush.jpg",
+      "refs": [
+        "build/hamster/tiny.jpg"
+      ],
+      "prompt": "Wide shot of the studio apartment. The same golden-and-white hamster from the second reference now fills half the room, lying down like a huge fluffy hill, eyes closed and blissful. She sits calmly on top of its head, gently brushing its fur with a tiny brush, completely serene, as if this is normal."
+    },
+    "squish": {
+      "shape": "wide",
+      "sora": "determined",
+      "image": "build/hamster/squish.jpg",
+      "refs": [
+        "build/hamster/tiny.jpg"
+      ],
+      "prompt": "Wide shot of the studio apartment. The same golden-and-white hamster from the second reference now fills the entire room wall to wall, its fur pressing against the ceiling and furniture. She is squished flat against the wall by the fur, only her face and one arm visible, giving a calm, polite thumbs up."
+    },
+    "window": {
+      "shape": "wide",
+      "sora": "surprised",
+      "image": "build/hamster/window.jpg",
+      "refs": [
+        "build/hamster/tiny.jpg"
+      ],
+      "prompt": "Wide exterior shot of a small Seoul apartment building (villa) on a quiet street on a sunny afternoon. The giant face of the same golden-and-white hamster from the second reference pokes out of a third-floor window, cheeks squeezed by the frame. On the street below, a delivery rider has dropped his package and two neighbors stare up, mouths open. The girl leans out of the neighboring window, smiling awkwardly and waving."
+    },
+    "call": {
+      "shape": "wide",
+      "sora": "neutral",
+      "image": "build/hamster/call.jpg",
+      "refs": [
+        "build/hamster/tiny.jpg"
+      ],
+      "prompt": "Wide shot on the flat rooftop of the apartment building at golden hour. She sits cross-legged on the back of the enormous, peaceful golden-and-white hamster from the second reference, phone to her ear, a cup of tea in her other hand, calm and polite as if calling about a leaky faucet. Seoul rooftops and laundry lines around."
+    },
+    "ride": {
+      "shape": "tall",
+      "sora": "happy",
+      "image": "build/hamster/ride.jpg",
+      "refs": [
+        "build/hamster/tiny.jpg"
+      ],
+      "focus": "50% 40%",
+      "prompt": "Vertical shot down a Seoul street lined with shops at sunset. She rides on the back of the enormous golden-and-white hamster from the second reference like a mount, holding her school bag up, hair blowing, smiling brightly. Pedestrians stop to take photos with their phones, a bus driver stares. Joyful and absurd."
+    }
+  },
+  "beats": [
+    {
+      "scene": "tiny",
+      "say": "You get a tiny hamster. It's perfect. You love it.",
+      "sfx": [
+        {
+          "name": "squeak",
+          "at": 1.2,
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "scene": "cat",
+      "say": "Then it starts growing, and you need to explain this to your landlord. So you take the words| 햄스터, hamster, and 크다, to be big.",
+      "sfx": [
+        {
+          "name": "grow",
+          "at": 0.2,
+          "volume": 0.3
+        }
+      ],
+      "tokens": [
+        {
+          "id": "ham",
+          "ko": "햄스터",
+          "en": "hamster",
+          "kind": "noun"
+        },
+        {
+          "id": "big",
+          "ko": "크다",
+          "en": "to be big",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "scene": "ramen",
+      "say": "It's your hamster, so you add| 제, my. And the hamster's the one being big, so it gets 가.",
+      "sfx": [
+        {
+          "name": "slurp",
+          "at": 0.5,
+          "volume": 0.3
+        }
+      ],
+      "note": "제 = my   가 = who it's about",
+      "tokens": [
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "ham",
+          "ko": "햄스터",
+          "en": "hamster",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "big",
+          "ko": "크다",
+          "en": "to be big",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "scene": "fridge",
+      "say": "But it wasn't always big. It got big. So 크다 turns into| 커지다, to get bigger.",
+      "note": "크다 + 어지다 = to become big",
+      "sfx": [
+        {
+          "name": "grow",
+          "at": 0.1,
+          "volume": 0.3
+        }
+      ],
+      "tokens": [
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "ham",
+          "ko": "햄스터",
+          "en": "hamster",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "big",
+          "ko": "커지다",
+          "en": "to get big",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "scene": "brush",
+      "say": "That already happened, so| 커졌어요.",
+      "note": "었어요 = it already happened (polite)",
+      "tokens": [
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "ham",
+          "ko": "햄스터",
+          "en": "hamster",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "big",
+          "ko": "커졌어요",
+          "en": "got big",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "scene": "squish",
+      "say": "And it's not just big. It's too big. So you add| 너무, too.",
+      "note": "너무 = too",
+      "sfx": [
+        {
+          "name": "thud",
+          "at": 0.1,
+          "volume": 0.35
+        }
+      ],
+      "tokens": [
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "ham",
+          "ko": "햄스터",
+          "en": "hamster",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "too",
+          "ko": "너무",
+          "en": "too",
+          "kind": "adverb"
+        },
+        {
+          "id": "big",
+          "ko": "커졌어요",
+          "en": "got big",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "scene": "window",
+      "say": "And this all happened overnight. So,| 갑자기, suddenly.",
+      "note": "갑자기 = suddenly",
+      "sfx": [
+        {
+          "name": "street",
+          "at": 0.3,
+          "volume": 0.25
+        }
+      ],
+      "tokens": [
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "ham",
+          "ko": "햄스터",
+          "en": "hamster",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "sud",
+          "ko": "갑자기",
+          "en": "suddenly",
+          "kind": "adverb"
+        },
+        {
+          "id": "too",
+          "ko": "너무",
+          "en": "too",
+          "kind": "adverb"
+        },
+        {
+          "id": "big",
+          "ko": "커졌어요",
+          "en": "got big",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "scene": "call",
+      "say": "But you don't want your landlord to panic, so you play it cool and say you think so. 커졌어요 becomes| 커진 것 같아요.",
+      "note": "-ㄴ 것 같아요 = I think it...",
+      "tokens": [
+        {
+          "id": "my",
+          "ko": "제",
+          "en": "my",
+          "kind": "pronoun"
+        },
+        {
+          "id": "ham",
+          "ko": "햄스터",
+          "en": "hamster",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "sud",
+          "ko": "갑자기",
+          "en": "suddenly",
+          "kind": "adverb"
+        },
+        {
+          "id": "too",
+          "ko": "너무",
+          "en": "too",
+          "kind": "adverb"
+        },
+        {
+          "id": "big",
+          "ko": "커진",
+          "en": "got big",
+          "kind": "verb"
+        },
+        {
+          "id": "seems",
+          "ko": "것 같아요",
+          "en": "I think",
+          "kind": "ending"
+        }
+      ]
+    },
+    {
+      "scene": "ride",
+      "layout": "full",
+      "say": "Your landlord says it's fine. So now your hamster takes you to class.",
+      "sfx": [
+        {
+          "name": "thud",
+          "at": 1.6,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "say": "And now you've said, 제 햄스터가 갑자기 너무 커진 것 같아요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.3
+        }
+      ]
+    }
+  ]
+}

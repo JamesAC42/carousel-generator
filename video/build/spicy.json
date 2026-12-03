@@ -1,0 +1,406 @@
+{
+  "slug": "spicy",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.12
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "hook": "the spiciest tteokbokki in seoul",
+  "target": {
+    "ko": "저는 매운 음식을 못 먹어요.",
+    "en": "I can't eat spicy food."
+  },
+  "scenes": {
+    "table": {
+      "shape": "wide",
+      "image": "build/spicy/table.jpg",
+      "prompt": "A small Korean tteokbokki restaurant: the girl sits at a table in front of a bubbling bright red pot of tteokbokki, giving a confident thumbs up; Kkachi sits beside her looking worried.",
+      "sora": "happy",
+      "kkachi": true
+    },
+    "bite": {
+      "shape": "wide",
+      "image": "build/spicy/bite.jpg",
+      "prompt": "Close-up: the girl calmly takes one bite of a red rice cake with chopsticks, totally relaxed.",
+      "sora": "neutral"
+    },
+    "fire": {
+      "shape": "wide",
+      "image": "build/spicy/fire.jpg",
+      "prompt": "Comedic: the girl breathes a huge blast of fire like a dragon, hair standing straight up, steam shooting from her ears, a sprinkler going off above.",
+      "sora": "surprised"
+    },
+    "milk": {
+      "shape": "wide",
+      "image": "build/spicy/milk.jpg",
+      "prompt": "The girl chugs a giant carton of milk, tears streaming comically.",
+      "sora": "worried"
+    },
+    "fan": {
+      "shape": "wide",
+      "image": "build/spicy/fan.jpg",
+      "prompt": "Kkachi frantically fans the girl with a menu, sweat drops flying; she sits limp in her chair.",
+      "sora": "worried",
+      "kkachi": true
+    },
+    "lips": {
+      "shape": "tall",
+      "image": "build/spicy/lips.jpg",
+      "prompt": "Comedic close-up: the girl's lips are huge, puffy and bright red, eyes watering, dot eyes.",
+      "sora": "worried"
+    },
+    "ice": {
+      "shape": "square",
+      "image": "build/spicy/ice.jpg",
+      "prompt": "The girl holds ice cubes on her tongue, deadpan, steam rising.",
+      "sora": "neutral"
+    },
+    "bucket": {
+      "shape": "square",
+      "image": "build/spicy/bucket.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi carries a whole bucket of ice with both wings, struggling.",
+      "kkachi": true
+    },
+    "floor": {
+      "shape": "tall",
+      "image": "build/spicy/floor.jpg",
+      "prompt": "The girl lies flat on the restaurant floor, a little ghost of herself floating up out of her body.",
+      "sora": "neutral"
+    },
+    "owner": {
+      "shape": "tall",
+      "image": "build/spicy/owner.jpg",
+      "prompt": "The restaurant owner, a cheerful middle-aged Korean lady in an apron, leans over to check, laughing."
+    },
+    "spoon": {
+      "shape": "wide",
+      "image": "build/spicy/spoon.jpg",
+      "prompt": "The girl, recovered, holds a spoon over the pot with a trembling hand, sweat drop, determined but scared.",
+      "sora": "worried"
+    },
+    "steam": {
+      "shape": "wide",
+      "image": "build/spicy/steam.jpg",
+      "prompt": "Close-up: the red tteokbokki pot bubbling ominously with dramatic steam and a menacing glow."
+    },
+    "nope": {
+      "shape": "wide",
+      "image": "build/spicy/nope.jpg",
+      "prompt": "The girl pushes the pot away and crosses her arms in a big X, eyes shut, refusing.",
+      "sora": "determined"
+    },
+    "laugh": {
+      "shape": "square",
+      "image": "build/spicy/laugh.jpg",
+      "prompt": "The same restaurant owner from the reference laughs heartily, holding her stomach.",
+      "refs": [
+        "build/spicy/owner.jpg"
+      ]
+    },
+    "calm": {
+      "shape": "square",
+      "image": "build/spicy/calm.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi calmly eats the spicy tteokbokki with chopsticks, completely fine, not even sweating.",
+      "kkachi": true
+    },
+    "order": {
+      "shape": "wide",
+      "image": "build/spicy/order.jpg",
+      "prompt": "Another day at the same restaurant: the girl orders by pinching her fingers to mean 'just a tiny bit', very serious.",
+      "sora": "neutral"
+    },
+    "mild": {
+      "shape": "wide",
+      "image": "build/spicy/mild.jpg",
+      "prompt": "A pale, mild-looking pot of tteokbokki arrives at the table, looking harmless."
+    },
+    "puff": {
+      "shape": "wide",
+      "image": "build/spicy/puff.jpg",
+      "prompt": "Comedic close-up: the girl takes a bite and breathes out a small puff of fire anyway, dot eyes, deadpan.",
+      "sora": "neutral"
+    }
+  },
+  "beats": [
+    {
+      "page": "3v",
+      "panels": [
+        "table",
+        "bite",
+        "fire"
+      ],
+      "panelAt": [
+        0,
+        2.0,
+        3.8
+      ],
+      "say": "Your friends dare you to eat the spiciest tteokbokki in Seoul. You say it's nothing. [deadpan] It is not nothing."
+    },
+    {
+      "ask": true,
+      "page": "1",
+      "panels": [
+        "fire"
+      ],
+      "say": "How do you say, I can't eat spicy food, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "milk",
+        "fan"
+      ],
+      "say": "The words.| 저, me. 맵다, to be spicy. 음식, food. And 먹다, to eat.",
+      "tokens": [
+        {
+          "id": "jeo",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "spicy",
+          "ko": "맵다",
+          "en": "to be spicy",
+          "kind": "verb"
+        },
+        {
+          "id": "food",
+          "ko": "음식",
+          "en": "food",
+          "kind": "noun"
+        },
+        {
+          "id": "eat",
+          "ko": "먹다",
+          "en": "to eat",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3L",
+      "panels": [
+        "lips",
+        "ice",
+        "bucket"
+      ],
+      "say": "You're talking about yourself, so 저 gets| 는. As for me.",
+      "note": "는 = as for (the topic)",
+      "tokens": [
+        {
+          "id": "jeo",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "neun",
+          "ko": "는",
+          "en": "as for",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "spicy",
+          "ko": "맵다",
+          "en": "to be spicy",
+          "kind": "verb"
+        },
+        {
+          "id": "food",
+          "ko": "음식",
+          "en": "food",
+          "kind": "noun"
+        },
+        {
+          "id": "eat",
+          "ko": "먹다",
+          "en": "to eat",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "floor",
+        "owner"
+      ],
+      "say": "Spicy is describing the food, so it changes shape.| 매운. The ㅂ turns into 운.",
+      "note": "맵다 → 매운 (describes a noun)",
+      "tokens": [
+        {
+          "id": "jeo",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "neun",
+          "ko": "는",
+          "en": "as for",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "spicy",
+          "ko": "매운",
+          "en": "spicy",
+          "kind": "verb"
+        },
+        {
+          "id": "food",
+          "ko": "음식",
+          "en": "food",
+          "kind": "noun"
+        },
+        {
+          "id": "eat",
+          "ko": "먹다",
+          "en": "to eat",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "spoon",
+        "steam"
+      ],
+      "say": "The food is the thing you can't eat, so it gets| 을. And 먹다 becomes polite: 먹어요.",
+      "note": "을 = what you eat",
+      "tokens": [
+        {
+          "id": "jeo",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "neun",
+          "ko": "는",
+          "en": "as for",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "spicy",
+          "ko": "매운",
+          "en": "spicy",
+          "kind": "verb"
+        },
+        {
+          "id": "food",
+          "ko": "음식",
+          "en": "food",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "eat",
+          "ko": "먹어요",
+          "en": "eat",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3T",
+      "panels": [
+        "nope",
+        "laugh",
+        "calm"
+      ],
+      "say": "But you can't. So right before the verb, you put| 못. Can't.",
+      "note": "못 = can't",
+      "tokens": [
+        {
+          "id": "jeo",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "neun",
+          "ko": "는",
+          "en": "as for",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "spicy",
+          "ko": "매운",
+          "en": "spicy",
+          "kind": "verb"
+        },
+        {
+          "id": "food",
+          "ko": "음식",
+          "en": "food",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "mot",
+          "ko": "못",
+          "en": "can't",
+          "kind": "adverb"
+        },
+        {
+          "id": "eat",
+          "ko": "먹어요",
+          "en": "eat",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3v",
+      "layout": "full",
+      "panels": [
+        "order",
+        "mild",
+        "puff"
+      ],
+      "say": "Next time, you order the mild one. [deadpan] It's still too spicy."
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "mild",
+        "puff"
+      ],
+      "say": "And now you've said, 저는 매운 음식을 못 먹어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

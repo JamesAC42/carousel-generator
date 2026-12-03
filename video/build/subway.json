@@ -1,0 +1,412 @@
+{
+  "slug": "subway",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.12
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "hook": "fell asleep on the subway",
+  "target": {
+    "ko": "지하철에서 잠들어서 바다까지 갔어요.",
+    "en": "I fell asleep on the subway and ended up at the sea."
+  },
+  "scenes": {
+    "board": {
+      "shape": "wide",
+      "image": "build/subway/board.jpg",
+      "prompt": "Morning: the girl steps onto a clean, bright Seoul subway train holding a lunchbox wrapped in cloth, cheerful and a little sleepy.",
+      "sora": "happy"
+    },
+    "doze": {
+      "shape": "wide",
+      "image": "build/subway/doze.jpg",
+      "prompt": "Comedic close-up inside the subway: the girl sits dozing off, head tilted, mouth open, a big snot-bubble-style sleep bubble at her nose, completely asleep, other passengers blurred.",
+      "sora": "neutral"
+    },
+    "beach": {
+      "shape": "wide",
+      "image": "build/subway/beach.jpg",
+      "prompt": "The subway doors slide open directly onto a wide sunny beach with the sea and seagulls in the distance; the girl stands in the doorway holding her lunchbox, hair blown by sea wind, staring with a blank dot-eyed face.",
+      "sora": "surprised"
+    },
+    "stand": {
+      "shape": "tall",
+      "image": "build/subway/stand.jpg",
+      "prompt": "The girl stands alone on a wide empty beach in her hanbok, holding her lunchbox, staring out at the sea with a calm, blank, faraway face, wind in her hair.",
+      "sora": "neutral"
+    },
+    "kkphone": {
+      "shape": "tall",
+      "image": "build/subway/kkphone.jpg",
+      "prompt": "Kkachi is ALONE in the apartment; the girl is NOT in this panel at all, no people. Inside a cozy apartment: Kkachi stands on the table holding a smartphone with both wings, staring at the screen in disbelief, a big sweat drop.",
+      "kkachi": true
+    },
+    "crab": {
+      "shape": "wide",
+      "image": "build/subway/crab.jpg",
+      "prompt": "The girl sits on the sand. A small round red crab sits right next to her, both looking at the sea together, peaceful.",
+      "sora": "neutral"
+    },
+    "lunch": {
+      "shape": "wide",
+      "image": "build/subway/lunch.jpg",
+      "prompt": "The girl shares her kimbap from the lunchbox with the same small red crab from the second reference; the crab holds a kimbap slice in its claw, both happy.",
+      "sora": "happy",
+      "refs": [
+        "build/subway/crab.jpg"
+      ]
+    },
+    "castle": {
+      "shape": "tall",
+      "image": "build/subway/castle.jpg",
+      "prompt": "The girl kneels on the beach proudly finishing a big sandcastle shaped exactly like a subway train, with tiny windows.",
+      "sora": "happy"
+    },
+    "crabhelp": {
+      "shape": "square",
+      "image": "build/subway/crabhelp.jpg",
+      "prompt": "Close-up: the same small red crab from the second reference carefully pats sand onto the sandcastle with its claws, very serious, a tiny sweat drop.",
+      "refs": [
+        "build/subway/crab.jpg"
+      ]
+    },
+    "kkwait": {
+      "shape": "square",
+      "image": "build/subway/kkwait.jpg",
+      "prompt": "Kkachi is ALONE in the apartment; the girl is NOT in this panel at all, no people. Inside the apartment: Kkachi sits at the dinner table with two bowls of food, looking at the wall clock, tapping one foot, annoyed.",
+      "kkachi": true
+    },
+    "dance": {
+      "shape": "tall",
+      "image": "build/subway/dance.jpg",
+      "prompt": "The girl and the same small red crab from the second reference do a goofy little dance together on the beach, arms and claws up, dot eyes, carefree.",
+      "sora": "happy",
+      "refs": [
+        "build/subway/crab.jpg"
+      ]
+    },
+    "shell": {
+      "shape": "tall",
+      "image": "build/subway/shell.jpg",
+      "prompt": "Comedic close-up: the girl holds a big seashell to her ear with a completely blank face, dot eyes, as if listening very seriously.",
+      "sora": "neutral"
+    },
+    "sunset": {
+      "shape": "wide",
+      "image": "build/subway/sunset.jpg",
+      "prompt": "Golden sunset on the beach: the girl waves goodbye to the same small red crab from the second reference, which waves one claw back.",
+      "sora": "happy",
+      "refs": [
+        "build/subway/crab.jpg"
+      ]
+    },
+    "crabcry": {
+      "shape": "square",
+      "image": "build/subway/crabcry.jpg",
+      "prompt": "Close-up: the same small red crab from the second reference cries tiny comedic tears, holding a kimbap slice as a keepsake.",
+      "refs": [
+        "build/subway/crab.jpg"
+      ]
+    },
+    "board2": {
+      "shape": "square",
+      "image": "build/subway/board2.jpg",
+      "prompt": "Evening: the girl steps back onto the subway train at a seaside station, yawning hugely.",
+      "sora": "neutral"
+    },
+    "doze2": {
+      "shape": "wide",
+      "image": "build/subway/doze2.jpg",
+      "prompt": "Night on the subway train: the girl falls asleep again, head on the window, sleep bubble at her nose, peaceful.",
+      "sora": "neutral"
+    },
+    "snow": {
+      "shape": "wide",
+      "image": "build/subway/snow.jpg",
+      "prompt": "The subway doors open onto a snowy mountain station with tall pine trees and deep snow; the girl stands in the doorway in her hanbok with her lunchbox, snow on her head, staring with a blank dot-eyed face.",
+      "sora": "surprised"
+    },
+    "kkfloor": {
+      "shape": "wide",
+      "image": "build/subway/kkfloor.jpg",
+      "prompt": "Kkachi is ALONE in the apartment; the girl is NOT in this panel at all, no people. Inside the apartment at night: Kkachi lies face down on the floor in total despair, phone dropped beside it, a gloomy cloud above it.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "page": "3v",
+      "panels": [
+        "board",
+        "doze",
+        "beach"
+      ],
+      "panelAt": [
+        0,
+        1.6,
+        3.3
+      ],
+      "say": "You get on the subway to go to class. You fall asleep. [deadpan] You wake up at the beach."
+    },
+    {
+      "ask": true,
+      "page": "1",
+      "panels": [
+        "beach"
+      ],
+      "say": "How do you say, I fell asleep on the subway and ended up at the sea, in Korean?"
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "stand",
+        "kkphone"
+      ],
+      "say": "First, the words.| 지하철, subway. 잠들다, to fall asleep. 바다, the sea. And 가다, to go.",
+      "tokens": [
+        {
+          "id": "sub",
+          "ko": "지하철",
+          "en": "subway",
+          "kind": "noun"
+        },
+        {
+          "id": "sleep",
+          "ko": "잠들다",
+          "en": "to fall asleep",
+          "kind": "verb"
+        },
+        {
+          "id": "sea",
+          "ko": "바다",
+          "en": "the sea",
+          "kind": "noun"
+        },
+        {
+          "id": "go",
+          "ko": "가다",
+          "en": "to go",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "crab",
+        "lunch"
+      ],
+      "say": "The subway is where it happened, so it gets| 에서.",
+      "note": "에서 = where it happens",
+      "tokens": [
+        {
+          "id": "sub",
+          "ko": "지하철",
+          "en": "subway",
+          "kind": "noun"
+        },
+        {
+          "id": "eseo",
+          "ko": "에서",
+          "en": "where",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "sleep",
+          "ko": "잠들다",
+          "en": "to fall asleep",
+          "kind": "verb"
+        },
+        {
+          "id": "sea",
+          "ko": "바다",
+          "en": "the sea",
+          "kind": "noun"
+        },
+        {
+          "id": "go",
+          "ko": "가다",
+          "en": "to go",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3L",
+      "panels": [
+        "castle",
+        "crabhelp",
+        "kkwait"
+      ],
+      "say": "Falling asleep is the reason for everything after it. So 잠들다 becomes| 잠들어서. I fell asleep, so.",
+      "note": "-어서 = ..., so",
+      "tokens": [
+        {
+          "id": "sub",
+          "ko": "지하철",
+          "en": "subway",
+          "kind": "noun"
+        },
+        {
+          "id": "eseo",
+          "ko": "에서",
+          "en": "where",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "sleep",
+          "ko": "잠들어서",
+          "en": "fell asleep, so",
+          "kind": "verb"
+        },
+        {
+          "id": "sea",
+          "ko": "바다",
+          "en": "the sea",
+          "kind": "noun"
+        },
+        {
+          "id": "go",
+          "ko": "가다",
+          "en": "to go",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "dance",
+        "shell"
+      ],
+      "say": "And you didn't just go to the sea. You went all the way there. So 바다 gets| 까지.",
+      "note": "까지 = all the way to",
+      "tokens": [
+        {
+          "id": "sub",
+          "ko": "지하철",
+          "en": "subway",
+          "kind": "noun"
+        },
+        {
+          "id": "eseo",
+          "ko": "에서",
+          "en": "where",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "sleep",
+          "ko": "잠들어서",
+          "en": "fell asleep, so",
+          "kind": "verb"
+        },
+        {
+          "id": "sea",
+          "ko": "바다",
+          "en": "the sea",
+          "kind": "noun"
+        },
+        {
+          "id": "kkaji",
+          "ko": "까지",
+          "en": "all the way to",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "go",
+          "ko": "가다",
+          "en": "to go",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3T",
+      "panels": [
+        "sunset",
+        "crabcry",
+        "board2"
+      ],
+      "say": "And it already happened.| 갔어요, went.",
+      "note": "갔어요 = went (polite)",
+      "tokens": [
+        {
+          "id": "sub",
+          "ko": "지하철",
+          "en": "subway",
+          "kind": "noun"
+        },
+        {
+          "id": "eseo",
+          "ko": "에서",
+          "en": "where",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "sleep",
+          "ko": "잠들어서",
+          "en": "fell asleep, so",
+          "kind": "verb"
+        },
+        {
+          "id": "sea",
+          "ko": "바다",
+          "en": "the sea",
+          "kind": "noun"
+        },
+        {
+          "id": "kkaji",
+          "ko": "까지",
+          "en": "all the way to",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "go",
+          "ko": "갔어요",
+          "en": "went",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3v",
+      "layout": "full",
+      "panels": [
+        "doze2",
+        "snow",
+        "kkfloor"
+      ],
+      "say": "On the way home, you fall asleep again. [deadpan] Now you're in the mountains."
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "snow",
+        "kkfloor"
+      ],
+      "say": "And now you've said, 지하철에서 잠들어서 바다까지 갔어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

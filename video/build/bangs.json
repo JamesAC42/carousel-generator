@@ -1,0 +1,384 @@
+{
+  "slug": "bangs",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.12
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "hook": "2am bangs decision",
+  "target": {
+    "ko": "앞머리를 혼자 잘랐는데 망했어요.",
+    "en": "I cut my bangs by myself, and it's a disaster."
+  },
+  "scenes": {
+    "night": {
+      "shape": "wide",
+      "image": "build/bangs/night.jpg",
+      "prompt": "2 a.m. in a small bathroom: the girl stands at the mirror holding big kitchen scissors with a determined face, a phone propped on the sink playing a haircut tutorial.",
+      "sora": "determined"
+    },
+    "snip": {
+      "shape": "wide",
+      "image": "build/bangs/snip.jpg",
+      "prompt": "Comedic close-up: the scissors snip, a big chunk of black bangs falls in slow motion, the girl's eyes wide and blank.",
+      "sora": "surprised"
+    },
+    "result": {
+      "shape": "wide",
+      "image": "build/bangs/result.jpg",
+      "prompt": "The girl stares at her reflection in the mirror: her bangs are now super short and crooked, a tiny jagged fringe high on her forehead; dot eyes, totally blank face.",
+      "sora": "neutral"
+    },
+    "kkshock": {
+      "shape": "tall",
+      "image": "build/bangs/kkshock.jpg",
+      "prompt": "Bathroom doorway: Kkachi drops its toothbrush in shock, beak wide open, feathers puffed.",
+      "kkachi": true
+    },
+    "beanie": {
+      "shape": "tall",
+      "image": "build/bangs/beanie.jpg",
+      "prompt": "The girl pulls a knit beanie all the way down to her eyebrows, satisfied, deadpan, a tiny sparkle.",
+      "sora": "neutral"
+    },
+    "class": {
+      "shape": "wide",
+      "image": "build/bangs/class.jpg",
+      "prompt": "A Korean school classroom: the girl sits at her desk wearing the beanie indoors; classmates around her whisper and glance at her.",
+      "sora": "neutral"
+    },
+    "teacher": {
+      "shape": "wide",
+      "image": "build/bangs/teacher.jpg",
+      "prompt": "A stern but kind teacher at the front of the classroom points at the girl's beanie, asking her to take it off."
+    },
+    "hatoff": {
+      "shape": "tall",
+      "image": "build/bangs/hatoff.jpg",
+      "prompt": "Dramatic moment: the girl slowly lifts off her beanie, revealing the micro bangs, a spotlight on her, speed lines.",
+      "sora": "neutral"
+    },
+    "gasp": {
+      "shape": "square",
+      "image": "build/bangs/gasp.jpg",
+      "prompt": "Comedic close-up: two classmates gasp with jaws dropped to the floor, eyes white."
+    },
+    "blank": {
+      "shape": "square",
+      "image": "build/bangs/blank.jpg",
+      "prompt": "Comedic close-up: the girl's face with micro bangs, perfectly calm, dot eyes, a single sweat drop.",
+      "sora": "neutral"
+    },
+    "kkfix": {
+      "shape": "tall",
+      "image": "build/bangs/kkfix.jpg",
+      "prompt": "At home: Kkachi stands on a stool holding tiny scissors very seriously, trying to fix the girl's bangs; she sits under a towel cape with eyes closed.",
+      "sora": "neutral",
+      "kkachi": true
+    },
+    "cape": {
+      "shape": "tall",
+      "image": "build/bangs/cape.jpg",
+      "prompt": "Close-up of the girl in a towel cape, eyes closed peacefully, trusting, while a few tiny hairs fall.",
+      "sora": "neutral"
+    },
+    "worse": {
+      "shape": "wide",
+      "image": "build/bangs/worse.jpg",
+      "prompt": "The girl and Kkachi both freeze, staring into a mirror: her bangs are now even shorter, barely there.",
+      "sora": "surprised",
+      "kkachi": true
+    },
+    "faint": {
+      "shape": "square",
+      "image": "build/bangs/faint.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi faints backwards onto the floor holding the scissors, eyes spirals.",
+      "kkachi": true
+    },
+    "thumbs": {
+      "shape": "square",
+      "image": "build/bangs/thumbs.jpg",
+      "prompt": "Comedic close-up: the girl with almost no bangs gives a calm thumbs up, dot eyes.",
+      "sora": "happy"
+    },
+    "trend": {
+      "shape": "wide",
+      "image": "build/bangs/trend.jpg",
+      "prompt": "The next day at school: three classmates walk in proudly with the exact same super short micro bangs, sparkles around them."
+    },
+    "copy": {
+      "shape": "wide",
+      "image": "build/bangs/copy.jpg",
+      "prompt": "The girl stands in the hallway as more students with micro bangs pass by; she is surprised.",
+      "sora": "surprised"
+    },
+    "peace": {
+      "shape": "wide",
+      "image": "build/bangs/peace.jpg",
+      "prompt": "Comedic close-up: the girl with micro bangs flashes a calm peace sign, deadpan, sparkles, like a trendsetter.",
+      "sora": "happy"
+    }
+  },
+  "beats": [
+    {
+      "page": "3v",
+      "panels": [
+        "night",
+        "snip",
+        "result"
+      ],
+      "panelAt": [
+        0,
+        1.5,
+        3.0
+      ],
+      "say": "It's 2 a.m. You decide to cut your own bangs. [deadpan] It does not go well."
+    },
+    {
+      "ask": true,
+      "page": "1",
+      "panels": [
+        "result"
+      ],
+      "say": "How do you say, I cut my bangs by myself, and it's a disaster, in Korean?"
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "kkshock",
+        "beanie"
+      ],
+      "say": "First, the words.| 앞머리, bangs. 혼자, by yourself. 자르다, to cut. And 망하다, to be ruined.",
+      "tokens": [
+        {
+          "id": "bangs",
+          "ko": "앞머리",
+          "en": "bangs",
+          "kind": "noun"
+        },
+        {
+          "id": "alone",
+          "ko": "혼자",
+          "en": "by myself",
+          "kind": "adverb"
+        },
+        {
+          "id": "cut",
+          "ko": "자르다",
+          "en": "to cut",
+          "kind": "verb"
+        },
+        {
+          "id": "ruin",
+          "ko": "망하다",
+          "en": "to be ruined",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "class",
+        "teacher"
+      ],
+      "say": "The bangs are what got cut, so they get| 를.",
+      "note": "를 = what got cut",
+      "tokens": [
+        {
+          "id": "bangs",
+          "ko": "앞머리",
+          "en": "bangs",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "alone",
+          "ko": "혼자",
+          "en": "by myself",
+          "kind": "adverb"
+        },
+        {
+          "id": "cut",
+          "ko": "자르다",
+          "en": "to cut",
+          "kind": "verb"
+        },
+        {
+          "id": "ruin",
+          "ko": "망하다",
+          "en": "to be ruined",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3L",
+      "panels": [
+        "hatoff",
+        "gasp",
+        "blank"
+      ],
+      "say": "It already happened. 자르다 is a 르 verb, so it changes shape in the past.| 잘랐어요.",
+      "note": "자르다 → 잘랐어요 (르 verbs double the ㄹ)",
+      "tokens": [
+        {
+          "id": "bangs",
+          "ko": "앞머리",
+          "en": "bangs",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "alone",
+          "ko": "혼자",
+          "en": "by myself",
+          "kind": "adverb"
+        },
+        {
+          "id": "cut",
+          "ko": "잘랐어요",
+          "en": "cut",
+          "kind": "verb"
+        },
+        {
+          "id": "ruin",
+          "ko": "망하다",
+          "en": "to be ruined",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "kkfix",
+        "cape"
+      ],
+      "say": "But it went wrong. So you don't stop there. You say| 잘랐는데. I cut them, but.",
+      "note": "-는데 = ..., but",
+      "tokens": [
+        {
+          "id": "bangs",
+          "ko": "앞머리",
+          "en": "bangs",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "alone",
+          "ko": "혼자",
+          "en": "by myself",
+          "kind": "adverb"
+        },
+        {
+          "id": "cut",
+          "ko": "잘랐는데",
+          "en": "cut, but",
+          "kind": "verb"
+        },
+        {
+          "id": "ruin",
+          "ko": "망하다",
+          "en": "to be ruined",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3T",
+      "panels": [
+        "worse",
+        "faint",
+        "thumbs"
+      ],
+      "say": "And how did it go? 망하다, in the past.| 망했어요. You'll use this one a lot.",
+      "note": "망했어요 = it's ruined",
+      "tokens": [
+        {
+          "id": "bangs",
+          "ko": "앞머리",
+          "en": "bangs",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "alone",
+          "ko": "혼자",
+          "en": "by myself",
+          "kind": "adverb"
+        },
+        {
+          "id": "cut",
+          "ko": "잘랐는데",
+          "en": "cut, but",
+          "kind": "verb"
+        },
+        {
+          "id": "ruin",
+          "ko": "망했어요",
+          "en": "ruined",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "3v",
+      "layout": "full",
+      "panels": [
+        "trend",
+        "copy",
+        "peace"
+      ],
+      "say": "The next day, half your class has the same bangs. [deadpan] You're a trendsetter now."
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "copy",
+        "peace"
+      ],
+      "say": "And now you've said, 앞머리를 혼자 잘랐는데 망했어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}
