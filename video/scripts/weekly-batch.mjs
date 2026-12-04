@@ -55,8 +55,8 @@ schedule.forEach((entry, n) => {
     const music = entry.music || beds[n % beds.length];
     execFileSync('node', [path.join(here, 'slides-to-video.mjs'), entry.dir, ...(music ? ['--music', music] : [])], { stdio: 'inherit' });
   }
-  // "Stop mixing up these two" says nothing on YouTube, so name the pair from the title ("Go vs Come: 가다 vs 오다").
-  const pair = meta.title.includes(':') ? meta.title.split(':').pop().trim() : null;
+  // "Stop mixing up these two" says nothing on YouTube, so name the pair from the title (the two sides, "가다 and 오다").
+  const pair = meta.a?.native && meta.b?.native ? `${meta.a.native} and ${meta.b.native}` : meta.title.includes(':') ? meta.title.split(':').pop().trim() : null;
   const hook = (meta.hooks?.[0] || meta.title).replace(/\*/g, '').replace('these two', pair || 'these two');
   const caption = meta.caption;
   const scheduledFor = eastern(entry.date, entry.time || '19:00');
