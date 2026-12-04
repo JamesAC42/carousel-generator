@@ -1,0 +1,291 @@
+{
+  "slug": "tomorrow-short",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.15
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "hook": "new me starting tomorrow",
+  "target": {
+    "ko": "내일부터 매일 운동할 거예요.",
+    "en": "I'm going to work out every day, starting tomorrow."
+  },
+  "scenes": {
+    "shop": {
+      "shape": "wide",
+      "image": "build/tomorrow/shop.jpg",
+      "prompt": "The girl at a sports store with her arms piled high with workout gear, dumbbells, a yoga mat and a headband, sparkly and determined.",
+      "sora": "determined"
+    },
+    "gear": {
+      "shape": "wide",
+      "image": "build/tomorrow/gear.jpg",
+      "prompt": "At home, the girl poses in a loose oversized t-shirt, baggy track pants and a sweatband, holding tiny dumbbells, flexing proudly.",
+      "sora": "determined"
+    },
+    "couch": {
+      "shape": "wide",
+      "image": "build/tomorrow/couch.jpg",
+      "prompt": "The girl lies flat on the sofa in her full workout outfit eating a big bag of chips; Kkachi stands nearby staring at her, unimpressed.",
+      "sora": "neutral",
+      "kkachi": true
+    },
+    "alarm": {
+      "shape": "tall",
+      "image": "build/tomorrow/alarm.jpg",
+      "prompt": "Early morning: an alarm clock rings on a nightstand; the girl's hand slaps it off from under a big blanket."
+    },
+    "whistle": {
+      "shape": "tall",
+      "image": "build/tomorrow/whistle.jpg",
+      "prompt": "Kkachi stands on the girl's bed blowing a coach's whistle, wearing a tiny sports cap; the girl is a lump under the blanket.",
+      "kkachi": true
+    },
+    "pushup": {
+      "shape": "wide",
+      "image": "build/tomorrow/pushup.jpg",
+      "prompt": "The girl does one push-up on a yoga mat and collapses flat, face down, soul leaving her body.",
+      "sora": "neutral"
+    },
+    "count": {
+      "shape": "wide",
+      "image": "build/tomorrow/count.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi holds a clipboard and a stopwatch, deadpan, half-lidded eyes.",
+      "kkachi": true
+    },
+    "jog": {
+      "shape": "tall",
+      "image": "build/tomorrow/jog.jpg",
+      "prompt": "The girl jogging in workout gear stops dead in front of a street tteokbokki stall, drawn by the smell, sparkly eyes.",
+      "sora": "happy"
+    },
+    "fishcake": {
+      "shape": "square",
+      "image": "build/tomorrow/fishcake.jpg",
+      "prompt": "The girl eats a skewer of fish cake at the stall in her sweatband, blissful.",
+      "sora": "happy"
+    },
+    "chase": {
+      "shape": "square",
+      "image": "build/tomorrow/chase.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi runs down the street in a tiny tracksuit, sweating, determined.",
+      "kkachi": true
+    },
+    "oath": {
+      "shape": "tall",
+      "image": "build/tomorrow/oath.jpg",
+      "prompt": "Night: the girl sits up in bed raising one hand like taking an oath, very serious face.",
+      "sora": "determined"
+    },
+    "skeptic": {
+      "shape": "tall",
+      "image": "build/tomorrow/skeptic.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi sits at the foot of the bed with arms crossed, half-lidded skeptical eyes.",
+      "kkachi": true
+    },
+    "day2": {
+      "shape": "wide",
+      "image": "build/tomorrow/day2.jpg",
+      "prompt": "The girl lies on the sofa in a loose oversized grey t-shirt and baggy track pants, surrounded by even more snack bags, perfectly content.",
+      "sora": "happy"
+    },
+    "day3": {
+      "shape": "wide",
+      "image": "build/tomorrow/day3.jpg",
+      "prompt": "The girl buried under a small mountain of snack bags on the sofa, only her face and a peace sign visible.",
+      "sora": "happy"
+    },
+    "buff": {
+      "shape": "wide",
+      "image": "build/tomorrow/buff.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi has secretly done all the workouts and is now hilariously buff and muscular, still wearing its striped scarf, flexing in the mirror.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "day3"
+      ],
+      "tokens": [
+        {
+          "id": "tm",
+          "ko": "내일",
+          "en": "tomorrow",
+          "kind": "noun"
+        },
+        {
+          "id": "buteo",
+          "ko": "부터",
+          "en": "starting",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "every",
+          "ko": "매일",
+          "en": "every day",
+          "kind": "adverb"
+        },
+        {
+          "id": "wo",
+          "ko": "운동할 거예요",
+          "en": "going to work out",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you say, I'm going to work out every day, starting tomorrow, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "shop",
+        "gear"
+      ],
+      "say": "Two words.| 내일, tomorrow. 운동하다, to work out.",
+      "tokens": [
+        {
+          "id": "tm",
+          "ko": "내일",
+          "en": "tomorrow",
+          "kind": "noun"
+        },
+        {
+          "id": "wo",
+          "ko": "운동하다",
+          "en": "to work out",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "couch",
+        "count"
+      ],
+      "say": "Starting tomorrow, so 내일 gets| 부터.",
+      "tokens": [
+        {
+          "id": "tm",
+          "ko": "내일",
+          "en": "tomorrow",
+          "kind": "noun"
+        },
+        {
+          "id": "buteo",
+          "ko": "부터",
+          "en": "starting",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "wo",
+          "ko": "운동하다",
+          "en": "to work out",
+          "kind": "verb"
+        }
+      ],
+      "note": "부터 = starting from"
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "whistle",
+        "skeptic"
+      ],
+      "say": "Every day is| 매일.",
+      "tokens": [
+        {
+          "id": "tm",
+          "ko": "내일",
+          "en": "tomorrow",
+          "kind": "noun"
+        },
+        {
+          "id": "buteo",
+          "ko": "부터",
+          "en": "starting",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "every",
+          "ko": "매일",
+          "en": "every day",
+          "kind": "adverb"
+        },
+        {
+          "id": "wo",
+          "ko": "운동하다",
+          "en": "to work out",
+          "kind": "verb"
+        }
+      ],
+      "note": "매일 = every day"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "jog",
+        "fishcake"
+      ],
+      "say": "It's a plan, so it becomes| 운동할 거예요.",
+      "tokens": [
+        {
+          "id": "tm",
+          "ko": "내일",
+          "en": "tomorrow",
+          "kind": "noun"
+        },
+        {
+          "id": "buteo",
+          "ko": "부터",
+          "en": "starting",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "every",
+          "ko": "매일",
+          "en": "every day",
+          "kind": "adverb"
+        },
+        {
+          "id": "wo",
+          "ko": "운동할 거예요",
+          "en": "going to work out",
+          "kind": "verb"
+        }
+      ],
+      "note": "-ㄹ 거예요 = going to"
+    },
+    {
+      "final": true,
+      "page": "2v",
+      "panels": [
+        "day2",
+        "buff"
+      ],
+      "layout": "split",
+      "say": "And now you've said, 내일부터 매일 운동할 거예요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ],
+  "endCard": 1.6
+}

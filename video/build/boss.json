@@ -1,0 +1,413 @@
+{
+  "slug": "boss",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.15
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "까치가 사장님한테 문자를 보냈어요.",
+    "en": "Kkachi texted my boss."
+  },
+  "scenes": {
+    "kktype": {
+      "shape": "square",
+      "image": "build/boss/kktype.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi stands on top of a smartphone lying on a table, stomping the screen keys with its feet, very focused, comedic.",
+      "kkachi": true
+    },
+    "nap": {
+      "shape": "wide",
+      "image": "build/boss/nap.jpg",
+      "prompt": "The girl naps on the sofa, mouth open; her phone lies on the coffee table.",
+      "sora": "neutral"
+    },
+    "kkfind": {
+      "shape": "tall",
+      "image": "build/boss/kkfind.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi eyes the phone on the coffee table with great curiosity, a sparkle in its eye.",
+      "kkachi": true
+    },
+    "send": {
+      "shape": "square",
+      "image": "build/boss/send.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Close-up: Kkachi presses the send button on the phone with its beak, a little sparkle. No readable text.",
+      "kkachi": true
+    },
+    "buzz": {
+      "shape": "square",
+      "image": "build/boss/buzz.jpg",
+      "prompt": "Close-up of a phone buzzing on an office desk, vibration lines."
+    },
+    "bossread": {
+      "shape": "wide",
+      "image": "build/boss/bossread.jpg",
+      "prompt": "ONE single image, not a comic page. Only a middle-aged office boss in a suit at his office desk, reading his phone with eyebrows raised to the ceiling. The girl is NOT in this panel; he is alone."
+    },
+    "bossthink": {
+      "shape": "tall",
+      "image": "build/boss/bossthink.jpg",
+      "prompt": "ONE single image, not a comic page. The same boss from the reference alone at his desk, stroking his chin, deep in thought. The girl is NOT in this panel.",
+      "refs": [
+        "build/boss/bossread.jpg"
+      ]
+    },
+    "wake": {
+      "shape": "wide",
+      "image": "build/boss/wake.jpg",
+      "prompt": "ONE single image, not a comic page. The girl sits up on the sofa holding her phone, her face gone pale white with shock, comedic.",
+      "sora": "surprised"
+    },
+    "scream": {
+      "shape": "square",
+      "image": "build/boss/scream.jpg",
+      "prompt": "Comedic close-up: the girl's silent scream, hands on cheeks.",
+      "sora": "surprised"
+    },
+    "kkproud": {
+      "shape": "tall",
+      "image": "build/boss/kkproud.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi stands proudly with its chest puffed out, eyes closed, very pleased with itself.",
+      "kkachi": true
+    },
+    "chase": {
+      "shape": "wide",
+      "image": "build/boss/chase.jpg",
+      "prompt": "The girl chases Kkachi around the apartment, comic dust cloud.",
+      "sora": "worried",
+      "kkachi": true
+    },
+    "star": {
+      "shape": "wide",
+      "image": "build/boss/star.jpg",
+      "prompt": "Next day at the office: the same boss from the reference hands the confused girl a gold star sticker and a thumbs up.",
+      "sora": "neutral",
+      "refs": [
+        "build/boss/bossread.jpg"
+      ]
+    },
+    "kktie": {
+      "shape": "wide",
+      "image": "build/boss/kktie.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi sits at an office desk wearing a tiny necktie, typing on a laptop, very serious.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "kktype"
+      ],
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "boss",
+          "ko": "사장님",
+          "en": "the boss",
+          "kind": "noun"
+        },
+        {
+          "id": "hante",
+          "ko": "한테",
+          "en": "to",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "txt",
+          "ko": "문자",
+          "en": "a text",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "send",
+          "ko": "보냈어요",
+          "en": "sent",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you say, Kkachi texted my boss, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "nap",
+        "kkfind"
+      ],
+      "say": "Four words.| 까치, the magpie. 사장님, the boss. 문자, a text. 보내다, to send.",
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "boss",
+          "ko": "사장님",
+          "en": "the boss",
+          "kind": "noun"
+        },
+        {
+          "id": "txt",
+          "ko": "문자",
+          "en": "a text",
+          "kind": "noun"
+        },
+        {
+          "id": "send",
+          "ko": "보내다",
+          "en": "to send",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "send",
+        "buzz"
+      ],
+      "say": "Kkachi did it, so| 까치가.",
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "boss",
+          "ko": "사장님",
+          "en": "the boss",
+          "kind": "noun"
+        },
+        {
+          "id": "txt",
+          "ko": "문자",
+          "en": "a text",
+          "kind": "noun"
+        },
+        {
+          "id": "send",
+          "ko": "보내다",
+          "en": "to send",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "bossread",
+        "bossthink"
+      ],
+      "say": "To the boss is| 사장님한테.",
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "boss",
+          "ko": "사장님",
+          "en": "the boss",
+          "kind": "noun"
+        },
+        {
+          "id": "hante",
+          "ko": "한테",
+          "en": "to",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "txt",
+          "ko": "문자",
+          "en": "a text",
+          "kind": "noun"
+        },
+        {
+          "id": "send",
+          "ko": "보내다",
+          "en": "to send",
+          "kind": "verb"
+        }
+      ],
+      "note": "한테 = to (a person)"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "wake",
+        "scream"
+      ],
+      "say": "The text is what got sent, so| 문자를.",
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "boss",
+          "ko": "사장님",
+          "en": "the boss",
+          "kind": "noun"
+        },
+        {
+          "id": "hante",
+          "ko": "한테",
+          "en": "to",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "txt",
+          "ko": "문자",
+          "en": "a text",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "send",
+          "ko": "보내다",
+          "en": "to send",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "kkproud",
+        "chase"
+      ],
+      "say": "And it already happened.| 보냈어요.",
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "boss",
+          "ko": "사장님",
+          "en": "the boss",
+          "kind": "noun"
+        },
+        {
+          "id": "hante",
+          "ko": "한테",
+          "en": "to",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "txt",
+          "ko": "문자",
+          "en": "a text",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "send",
+          "ko": "보냈어요",
+          "en": "sent",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "star",
+        "kktie"
+      ],
+      "say": "And now you've said, 까치가 사장님한테 문자를 보냈어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

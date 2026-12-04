@@ -1,0 +1,445 @@
+{
+  "slug": "popular-short",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.15
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "hook": "my roommate went viral",
+  "target": {
+    "ko": "까치가 저보다 인기가 더 많아요.",
+    "en": "Kkachi is more popular than me."
+  },
+  "scenes": {
+    "vlog": {
+      "shape": "wide",
+      "image": "build/popular/vlog.jpg",
+      "prompt": "The girl films a vlog in her apartment, talking cheerfully to a phone on a small tripod, waving.",
+      "sora": "happy"
+    },
+    "walk": {
+      "shape": "wide",
+      "image": "build/popular/walk.jpg",
+      "prompt": "Same apartment: in the background behind the girl, Kkachi walks past carrying a laundry basket, not noticing the camera.",
+      "sora": "happy",
+      "kkachi": true
+    },
+    "viral": {
+      "shape": "wide",
+      "image": "build/popular/viral.jpg",
+      "prompt": "Comedic close-up: the girl stares at her phone, the screen bursting with floating hearts and notification bubbles, dot eyes, blank face.",
+      "sora": "surprised"
+    },
+    "scroll": {
+      "shape": "tall",
+      "image": "build/popular/scroll.jpg",
+      "prompt": "The girl scrolls her phone; floating heart icons and tiny cartoon magpie icons pour out of the screen.",
+      "sora": "neutral"
+    },
+    "oblivious": {
+      "shape": "tall",
+      "image": "build/popular/oblivious.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi sits in an armchair reading a book with tiny glasses, completely unaware.",
+      "kkachi": true
+    },
+    "fans": {
+      "shape": "wide",
+      "image": "build/popular/fans.jpg",
+      "prompt": "Outside the apartment building, a crowd of fans holds magpie plushies and signs with drawings of a magpie, cheering."
+    },
+    "peek": {
+      "shape": "wide",
+      "image": "build/popular/peek.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi peeks out of the apartment window at the crowd below, confused, a question mark above its head.",
+      "kkachi": true
+    },
+    "sign": {
+      "shape": "tall",
+      "image": "build/popular/sign.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi signs autographs with an inked footprint onto a stack of photos at a small table, very serious.",
+      "kkachi": true
+    },
+    "holdcam": {
+      "shape": "square",
+      "image": "build/popular/holdcam.jpg",
+      "prompt": "The girl stands holding a camera for Kkachi's fans, deadpan, half-lidded eyes.",
+      "sora": "neutral"
+    },
+    "faintfan": {
+      "shape": "square",
+      "image": "build/popular/faintfan.jpg",
+      "prompt": "A fan faints happily, clutching a magpie plushie, hearts floating."
+    },
+    "pushed": {
+      "shape": "tall",
+      "image": "build/popular/pushed.jpg",
+      "prompt": "The girl tries to squeeze into a photo with Kkachi, but fans push her out of the frame; she tilts sideways, blank.",
+      "sora": "surprised",
+      "kkachi": true
+    },
+    "sorry": {
+      "shape": "tall",
+      "image": "build/popular/sorry.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi looks over its shoulder with an apologetic, guilty face, a sweat drop.",
+      "kkachi": true
+    },
+    "billboard": {
+      "shape": "wide",
+      "image": "build/popular/billboard.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. A giant billboard over a busy Seoul street shows Kkachi posing with sunglasses; people below take photos.",
+      "kkachi": true
+    },
+    "noodles": {
+      "shape": "square",
+      "image": "build/popular/noodles.jpg",
+      "prompt": "The girl stands under the billboard eating cup noodles, looking up, deadpan.",
+      "sora": "neutral"
+    },
+    "shades": {
+      "shape": "square",
+      "image": "build/popular/shades.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi wearing sunglasses, looking cool but slightly awkward.",
+      "kkachi": true
+    },
+    "carpet": {
+      "shape": "wide",
+      "image": "build/popular/carpet.jpg",
+      "prompt": "A red carpet with camera flashes: Kkachi waves to photographers; behind it the girl carries many bags of snacks.",
+      "sora": "neutral",
+      "kkachi": true
+    },
+    "bags": {
+      "shape": "wide",
+      "image": "build/popular/bags.jpg",
+      "prompt": "Comedic close-up: the girl loaded with snack bags and a water bottle, sweating, deadpan, like a tired manager.",
+      "sora": "neutral"
+    },
+    "thumbs": {
+      "shape": "wide",
+      "image": "build/popular/thumbs.jpg",
+      "prompt": "Comedic close-up: the girl gives a calm thumbs up with a blank face, dot eyes, snack bag on her arm.",
+      "sora": "happy"
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "viral"
+      ],
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "me",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "boda",
+          "ko": "보다",
+          "en": "than",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pop",
+          "ko": "인기",
+          "en": "popularity",
+          "kind": "noun"
+        },
+        {
+          "id": "ga2",
+          "ko": "가",
+          "en": "",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "more",
+          "ko": "더",
+          "en": "more",
+          "kind": "adverb"
+        },
+        {
+          "id": "many",
+          "ko": "많아요",
+          "en": "is a lot",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you say, Kkachi is more popular than me, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "vlog",
+        "walk"
+      ],
+      "say": "Three words.| 까치, magpie. 인기, popularity. 많다, a lot.",
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "pop",
+          "ko": "인기",
+          "en": "popularity",
+          "kind": "noun"
+        },
+        {
+          "id": "many",
+          "ko": "많다",
+          "en": "to be a lot",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "scroll",
+        "oblivious"
+      ],
+      "say": "Korean says his popularity is a lot, so both get| 가.",
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pop",
+          "ko": "인기",
+          "en": "popularity",
+          "kind": "noun"
+        },
+        {
+          "id": "ga2",
+          "ko": "가",
+          "en": "",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "many",
+          "ko": "많다",
+          "en": "to be a lot",
+          "kind": "verb"
+        }
+      ],
+      "note": "인기가 많다 = to be popular"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "fans",
+        "peek"
+      ],
+      "say": "Make it polite.| 많아요.",
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pop",
+          "ko": "인기",
+          "en": "popularity",
+          "kind": "noun"
+        },
+        {
+          "id": "ga2",
+          "ko": "가",
+          "en": "",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "many",
+          "ko": "많아요",
+          "en": "is a lot",
+          "kind": "verb"
+        }
+      ],
+      "note": "많아요 = is a lot (polite)"
+    },
+    {
+      "page": "3L",
+      "panels": [
+        "sign",
+        "holdcam",
+        "faintfan"
+      ],
+      "say": "Than me is| 저보다.",
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "me",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "boda",
+          "ko": "보다",
+          "en": "than",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pop",
+          "ko": "인기",
+          "en": "popularity",
+          "kind": "noun"
+        },
+        {
+          "id": "ga2",
+          "ko": "가",
+          "en": "",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "many",
+          "ko": "많아요",
+          "en": "is a lot",
+          "kind": "verb"
+        }
+      ],
+      "note": "보다 = than"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "billboard",
+        "carpet"
+      ],
+      "say": "And more is| 더, right before the verb.",
+      "tokens": [
+        {
+          "id": "kk",
+          "ko": "까치",
+          "en": "Kkachi / magpie",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "me",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "boda",
+          "ko": "보다",
+          "en": "than",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pop",
+          "ko": "인기",
+          "en": "popularity",
+          "kind": "noun"
+        },
+        {
+          "id": "ga2",
+          "ko": "가",
+          "en": "",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "more",
+          "ko": "더",
+          "en": "more",
+          "kind": "adverb"
+        },
+        {
+          "id": "many",
+          "ko": "많아요",
+          "en": "is a lot",
+          "kind": "verb"
+        }
+      ],
+      "note": "더 = more"
+    },
+    {
+      "final": true,
+      "page": "2v",
+      "panels": [
+        "bags",
+        "thumbs"
+      ],
+      "layout": "split",
+      "say": "And now you've said, 까치가 저보다 인기가 더 많아요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ],
+  "endCard": 1.6
+}

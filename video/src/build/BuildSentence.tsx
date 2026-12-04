@@ -179,6 +179,8 @@ const Board: React.FC<{ video: BuildVideo; steps: BoardStep[]; frame: number; fp
     if (!pick) continue;
     pick.forEach(id => { used.add(id); said.set(id, tNow - w.start); });
   }
+  // cold open: the finished sentence is already there, and the tiles bounce one after another
+  if (beat.open) cur.tokens.forEach((t, i) => { const a = tNow - (0.25 + i * 0.14); if (a >= 0 && !said.has(t.id)) said.set(t.id, a); });
   const inFinalBeat = !!beat.final;
   const inFinal = finalBeat && finalBeat.start !== undefined && frame / fps >= finalBeat.start;
 
@@ -195,7 +197,7 @@ const Board: React.FC<{ video: BuildVideo; steps: BoardStep[]; frame: number; fp
       : { ...nb, y: nb.y + curTop };
     const highlighted = cur.hi.has(t.id) && since >= 0;
     let glow = highlighted && !inFinal ? 0.75 + 0.25 * Math.sin(since / 5) : 0;
-    let scale = isNew ? (since < 0 ? 0 : ease(since, fps, 0, 9)) : 1;
+    let scale = isNew ? (beat.open ? 1 : since < 0 ? 0 : ease(since, fps, 0, 9)) : 1;
     if (highlighted && !isNew && !inFinal) scale *= 1 + 0.08 * Math.sin(Math.min(1, since / 9) * Math.PI);
     let dim = 1;
     let lift = 0;
@@ -363,7 +365,8 @@ export const BuildSentence: React.FC<{ video: BuildVideo }> = ({ video }) => {
           const pb = beats[r.pageBeat];
           const n = pb.panels!.length;
           const gap = Math.min(1.6, ((pb.duration ?? 3) * 0.75) / n);
-          const appearAt = pb.panels!.map((_, i) => Math.round((pb.panelAt?.[i] ?? i * gap) * fps));
+          // the cold open's picture is already there on frame 0
+          const appearAt = pb.panels!.map((_, i) => pb.open ? -15 : Math.round((pb.panelAt?.[i] ?? i * gap) * fps));
           return <MangaPage width={W} height={panelH} page={pb.page ?? '1'} panels={pb.panels!} scenes={video.scenes}
             frame={frame - Math.round((pb.start ?? 0) * fps)} fps={fps} appearAt={appearAt} />;
         })() : <>
@@ -383,22 +386,23 @@ export const BuildSentence: React.FC<{ video: BuildVideo }> = ({ video }) => {
         <span style={{ fontFamily: 'LilitaOne', fontSize: 34, color: '#fff', WebkitTextStroke: `8px ${INK}`, paintOrder: 'stroke fill' }}>hanbokstudy.com</span>
       </div>
       {/* hook */}
-      {bi === 0 && loaded && (
+      {bi === 0 && !beat.open && loaded && (
         <div style={{ position: 'absolute', top: 1430, left: 50, right: 50, textAlign: 'center', transform: `scale(${hookP}) rotate(-2deg)` }}>
           <span style={{ fontFamily: 'LilitaOne', fontSize: 96, lineHeight: 1.05, color: '#fff', WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill' }}>{video.hook}</span>
         </div>
       )}
       {/* captions */}
-      {loaded && beat.words && !beat.ask && (
+      {loaded && beat.words && !beat.ask && !beat.open && (
         <Captions beat={beat} t={t - (beat.start ?? 0)} y={r.split && splitNow > 0.5 ? PANEL_H - 150 : 1240} />
       )}
-      {beat.ask && loaded && (() => {
-        const p = ease(beatFrame, fps, 2, 11);
+      {(beat.ask || beat.open) && loaded && (() => {
+        // the cold open card is up from frame 0 (it's the first thing a scroller sees), the ask card pops in
+        const p = beat.open ? 1 + 0.025 * Math.sin(beatFrame / 6) : ease(beatFrame, fps, 2, 11);
         return (
-          <div style={{ position: 'absolute', left: 60, right: 60, top: 560, display: 'flex', justifyContent: 'center', transform: `scale(${p}) rotate(-1.5deg)` }}>
+          <div style={{ position: 'absolute', left: 60, right: 60, ...(beat.open ? { bottom: H - PANEL_H + 34 } : { top: 560 }), display: 'flex', justifyContent: 'center', transform: `scale(${p}) rotate(-1.5deg)` }}>
             <div style={{ background: '#fff', border: `7px solid ${INK}`, borderRadius: 36, boxShadow: `0 14px 0 ${INK}`, padding: '34px 44px', textAlign: 'center' }}>
               <div style={{ fontFamily: 'LilitaOne', fontSize: 56, color: '#E0531F' }}>How do you say</div>
-              <div style={{ fontFamily: 'LilitaOne', fontSize: 74, color: INK, lineHeight: 1.08, margin: '10px 0' }}>"{video.target.en}"</div>
+              <div style={{ fontFamily: 'LilitaOne', fontSize: beat.open ? 64 : 74, color: INK, lineHeight: 1.08, margin: '10px 0' }}>"{video.target.en}"</div>
               <div style={{ fontFamily: 'LilitaOne', fontSize: 56, color: '#E0531F' }}>in Korean?</div>
             </div>
           </div>

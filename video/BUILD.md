@@ -67,8 +67,14 @@ See `build/subway.json` and the batch scripts (`bangs`, `microwave`, `popular`, 
   For a Kkachi-only panel, say in the prompt that the girl is not in it.
 - A beat can show `panels` (scene keys) on a manga `page` (`1`, `2h`, `2v`, `3L`, `3T`, `3v`, see
   `src/build/MangaPage.tsx`). Panels appear one by one; `panelAt` sets when, in seconds.
-- Order: show the whole situation first (no Korean), then an `"ask": true` beat that shows the
-  "How do you say ... in Korean?" card, then the build. Panels during the build are aftermath gags.
+- Order (since Dec 4): a cold open, then the build, then the final beat, 30 to 40 seconds in all.
+  The first beat has `"open": true`, one panel (the funniest picture) and the finished sentence as
+  its `tokens`, and says "How do you say, ..., in Korean?". The question card and the Korean are on
+  screen from frame 0, because TikTok viewers of the first batch left at 0:02, before the old
+  story intro said it was about Korean. The next beat breaks the sentence back into dictionary words.
+  The story plays out in the panels behind the build. `endCard` shortens the closing card (1.6).
+  See `build/liked.json` or `build/spicy-short.json`. The older `"ask": true` beat (card after a
+  narrated situation) still works.
 - A tile with `keep: true` gets a space before it but never starts a new line (사 오다).
 - Tiles pop as the narrator says them (matched by the Hangul in `say`), so name each word in the
   narration when it first appears.
