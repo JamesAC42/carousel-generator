@@ -1,0 +1,345 @@
+{
+  "slug": "liked",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.15
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "실수로 전 남친 사진에 좋아요를 눌렀어요.",
+    "en": "I accidentally liked my ex's photo."
+  },
+  "scenes": {
+    "frozen": {
+      "shape": "wide",
+      "image": "build/liked/frozen.jpg",
+      "prompt": "Comedic close-up at night: the girl in bed, face lit blue by her phone, eyes gone completely white in horror, a big glowing red heart icon floating up from the phone screen.",
+      "sora": "surprised"
+    },
+    "scroll": {
+      "shape": "wide",
+      "image": "build/liked/scroll.jpg",
+      "prompt": "1 a.m.: the girl lies in bed in the dark, scrolling her phone with a sleepy deadpan face.",
+      "sora": "neutral"
+    },
+    "oldpic": {
+      "shape": "wide",
+      "image": "build/liked/oldpic.jpg",
+      "prompt": "Close-up of a phone screen showing an old photo of a generic young man at a beach, a girl's thumb hovering over it. No readable text."
+    },
+    "tap": {
+      "shape": "square",
+      "image": "build/liked/tap.jpg",
+      "prompt": "Extreme close-up: the thumb slips and taps the screen, a red heart pops out with a sparkle and speed lines."
+    },
+    "heart": {
+      "shape": "square",
+      "image": "build/liked/heart.jpg",
+      "prompt": "A huge red heart icon bursting with dramatic speed lines like an explosion, comedic."
+    },
+    "throw": {
+      "shape": "wide",
+      "image": "build/liked/throw.jpg",
+      "prompt": "The girl flings her phone across the dark bedroom in panic, arms flailing, comedic motion lines.",
+      "sora": "surprised"
+    },
+    "pillow": {
+      "shape": "wide",
+      "image": "build/liked/pillow.jpg",
+      "prompt": "The girl screams silently into her pillow, legs kicking the blanket, comedic.",
+      "sora": "worried"
+    },
+    "kkwake": {
+      "shape": "tall",
+      "image": "build/liked/kkwake.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi wakes up in a small bed wearing a nightcap, half-lidded, annoyed at the noise.",
+      "kkachi": true
+    },
+    "explain": {
+      "shape": "tall",
+      "image": "build/liked/explain.jpg",
+      "prompt": "The girl shows her phone to Kkachi, crying waterfall comic tears; Kkachi stares flatly.",
+      "sora": "worried",
+      "kkachi": true
+    },
+    "typing": {
+      "shape": "wide",
+      "image": "build/liked/typing.jpg",
+      "prompt": "Close-up of the phone on the floor, screen glowing with a chat bubble showing three dots (someone is typing). No readable text."
+    },
+    "faint": {
+      "shape": "wide",
+      "image": "build/liked/faint.jpg",
+      "prompt": "The girl faints flat onto her bed, a little ghost of her soul floating out of her mouth, comedic.",
+      "sora": "surprised"
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "frozen"
+      ],
+      "tokens": [
+        {
+          "id": "oops",
+          "ko": "실수로",
+          "en": "by mistake",
+          "kind": "adverb"
+        },
+        {
+          "id": "ex",
+          "ko": "전 남친",
+          "en": "ex-boyfriend",
+          "kind": "noun"
+        },
+        {
+          "id": "pic",
+          "ko": "사진",
+          "en": "photo",
+          "kind": "noun"
+        },
+        {
+          "id": "e",
+          "ko": "에",
+          "en": "on",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "like",
+          "ko": "좋아요",
+          "en": "a like",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "press",
+          "ko": "눌렀어요",
+          "en": "pressed",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you say, I accidentally liked my ex's photo, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "scroll",
+        "oldpic"
+      ],
+      "say": "Four words.| 전 남친, ex-boyfriend. 사진, photo. 좋아요, a like. And 누르다, to press.",
+      "tokens": [
+        {
+          "id": "ex",
+          "ko": "전 남친",
+          "en": "ex-boyfriend",
+          "kind": "noun"
+        },
+        {
+          "id": "pic",
+          "ko": "사진",
+          "en": "photo",
+          "kind": "noun"
+        },
+        {
+          "id": "like",
+          "ko": "좋아요",
+          "en": "a like",
+          "kind": "noun"
+        },
+        {
+          "id": "press",
+          "ko": "누르다",
+          "en": "to press",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "tap",
+        "heart"
+      ],
+      "say": "You press a like on the photo, so| 사진에, 좋아요를.",
+      "tokens": [
+        {
+          "id": "ex",
+          "ko": "전 남친",
+          "en": "ex-boyfriend",
+          "kind": "noun"
+        },
+        {
+          "id": "pic",
+          "ko": "사진",
+          "en": "photo",
+          "kind": "noun"
+        },
+        {
+          "id": "e",
+          "ko": "에",
+          "en": "on",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "like",
+          "ko": "좋아요",
+          "en": "a like",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "press",
+          "ko": "누르다",
+          "en": "to press",
+          "kind": "verb"
+        }
+      ],
+      "note": "에 = on, 를 = what you press"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "throw",
+        "pillow"
+      ],
+      "say": "It already happened, and 누르다 is irregular.| 눌렀어요.",
+      "tokens": [
+        {
+          "id": "ex",
+          "ko": "전 남친",
+          "en": "ex-boyfriend",
+          "kind": "noun"
+        },
+        {
+          "id": "pic",
+          "ko": "사진",
+          "en": "photo",
+          "kind": "noun"
+        },
+        {
+          "id": "e",
+          "ko": "에",
+          "en": "on",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "like",
+          "ko": "좋아요",
+          "en": "a like",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "press",
+          "ko": "눌렀어요",
+          "en": "pressed",
+          "kind": "verb"
+        }
+      ],
+      "note": "누르다 → 눌렀어요"
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "kkwake",
+        "explain"
+      ],
+      "say": "And it was an accident.| 실수로. By mistake.",
+      "tokens": [
+        {
+          "id": "oops",
+          "ko": "실수로",
+          "en": "by mistake",
+          "kind": "adverb"
+        },
+        {
+          "id": "ex",
+          "ko": "전 남친",
+          "en": "ex-boyfriend",
+          "kind": "noun"
+        },
+        {
+          "id": "pic",
+          "ko": "사진",
+          "en": "photo",
+          "kind": "noun"
+        },
+        {
+          "id": "e",
+          "ko": "에",
+          "en": "on",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "like",
+          "ko": "좋아요",
+          "en": "a like",
+          "kind": "noun"
+        },
+        {
+          "id": "reul",
+          "ko": "를",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "press",
+          "ko": "눌렀어요",
+          "en": "pressed",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "typing",
+        "faint"
+      ],
+      "say": "And now you've said, 실수로 전 남친 사진에 좋아요를 눌렀어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

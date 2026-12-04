@@ -1,0 +1,225 @@
+{
+  "slug": "hungry",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.15
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "배 안 고프다고 했어요.",
+    "en": "I said I wasn't hungry."
+  },
+  "scenes": {
+    "fries": {
+      "shape": "wide",
+      "image": "build/hungry/fries.jpg",
+      "prompt": "Comedic: at a fast food table the girl stuffs her cheeks with her friends' fries by the handful while her two friends stare at her flatly.",
+      "sora": "happy"
+    },
+    "table": {
+      "shape": "wide",
+      "image": "build/hungry/table.jpg",
+      "prompt": "Two friends at a fast food restaurant offer the girl a menu; she waves it away calmly, serene.",
+      "sora": "neutral"
+    },
+    "nothanks": {
+      "shape": "square",
+      "image": "build/hungry/nothanks.jpg",
+      "prompt": "Close-up: the girl raises one hand, 'no thanks', eyes closed, very serene.",
+      "sora": "neutral"
+    },
+    "trays": {
+      "shape": "wide",
+      "image": "build/hungry/trays.jpg",
+      "prompt": "The friends' trays arrive full of burgers and fries; the girl watches with huge sparkling eyes.",
+      "sora": "happy",
+      "refs": [
+        "build/hungry/table.jpg"
+      ]
+    },
+    "growl": {
+      "shape": "square",
+      "image": "build/hungry/growl.jpg",
+      "prompt": "Comedic close-up: the girl's stomach growls loudly, big sound lines, she looks away.",
+      "sora": "worried"
+    },
+    "sneak": {
+      "shape": "wide",
+      "image": "build/hungry/sneak.jpg",
+      "prompt": "The girl's hand sneaks slowly toward a friend's fries, comedic stealth.",
+      "sora": "neutral"
+    },
+    "stare": {
+      "shape": "wide",
+      "image": "build/hungry/stare.jpg",
+      "prompt": "Comedic close-up: the two friends from the reference stare at her flatly, dot eyes.",
+      "refs": [
+        "build/hungry/table.jpg"
+      ]
+    },
+    "empty": {
+      "shape": "wide",
+      "image": "build/hungry/empty.jpg",
+      "prompt": "All the trays are empty; the girl pats her full tummy happily, the friends shocked.",
+      "sora": "happy",
+      "refs": [
+        "build/hungry/table.jpg"
+      ]
+    },
+    "kkreceipt": {
+      "shape": "tall",
+      "image": "build/hungry/kkreceipt.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi holds up a very long receipt toward the viewer, unimpressed.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "fries"
+      ],
+      "tokens": [
+        {
+          "id": "bae",
+          "ko": "배",
+          "en": "stomach",
+          "kind": "noun"
+        },
+        {
+          "id": "an",
+          "ko": "안",
+          "en": "not",
+          "kind": "adverb"
+        },
+        {
+          "id": "hungry",
+          "ko": "고프다고",
+          "en": "that I was hungry",
+          "kind": "verb"
+        },
+        {
+          "id": "said",
+          "ko": "했어요",
+          "en": "said",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "say": "How do you say, I said I wasn't hungry, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "table",
+        "nothanks"
+      ],
+      "say": "Two words.| 배, stomach. 고프다, to be hungry.",
+      "tokens": [
+        {
+          "id": "bae",
+          "ko": "배",
+          "en": "stomach",
+          "kind": "noun"
+        },
+        {
+          "id": "hungry",
+          "ko": "고프다",
+          "en": "to be hungry",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "trays",
+        "growl"
+      ],
+      "say": "Not hungry, so put| 안 right before it.",
+      "tokens": [
+        {
+          "id": "bae",
+          "ko": "배",
+          "en": "stomach",
+          "kind": "noun"
+        },
+        {
+          "id": "an",
+          "ko": "안",
+          "en": "not",
+          "kind": "adverb"
+        },
+        {
+          "id": "hungry",
+          "ko": "고프다",
+          "en": "to be hungry",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "sneak",
+        "stare"
+      ],
+      "say": "You're repeating what you said, so it's| 고프다고 했어요.",
+      "tokens": [
+        {
+          "id": "bae",
+          "ko": "배",
+          "en": "stomach",
+          "kind": "noun"
+        },
+        {
+          "id": "an",
+          "ko": "안",
+          "en": "not",
+          "kind": "adverb"
+        },
+        {
+          "id": "hungry",
+          "ko": "고프다고",
+          "en": "that I was hungry",
+          "kind": "verb"
+        },
+        {
+          "id": "said",
+          "ko": "했어요",
+          "en": "said",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "-다고 했어요 = I said that ..."
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "empty",
+        "kkreceipt"
+      ],
+      "say": "And now you've said, 배 안 고프다고 했어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

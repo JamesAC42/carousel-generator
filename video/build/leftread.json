@@ -1,0 +1,344 @@
+{
+  "slug": "leftread",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.15
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "친구가 읽고 답장을 안 했어요.",
+    "en": "My friend read it and didn't reply."
+  },
+  "scenes": {
+    "stare": {
+      "shape": "wide",
+      "image": "build/leftread/stare.jpg",
+      "prompt": "Comedic: the girl stares at her phone with dot eyes, a tiny checkmark glowing on the screen, a clock behind her spinning fast, cobwebs forming on her.",
+      "sora": "neutral"
+    },
+    "typing": {
+      "shape": "wide",
+      "image": "build/leftread/typing.jpg",
+      "prompt": "ONE single image, not a comic page. The girl happily types a long message on her phone, little hearts floating around her.",
+      "sora": "happy"
+    },
+    "wait": {
+      "shape": "tall",
+      "image": "build/leftread/wait.jpg",
+      "prompt": "The girl hugs her phone, waiting with sparkly hopeful eyes.",
+      "sora": "happy"
+    },
+    "friend": {
+      "shape": "wide",
+      "image": "build/leftread/friend.jpg",
+      "prompt": "ONE single image, not a comic page. A different girl with a long brown ponytail and a hoodie (NOT the black-bob girl, who is not in this panel) eats ramen at a restaurant, glances at her phone, and puts it face down."
+    },
+    "clock": {
+      "shape": "square",
+      "image": "build/leftread/clock.jpg",
+      "prompt": "A wall clock with hands spinning fast, comedic time passing."
+    },
+    "refresh": {
+      "shape": "tall",
+      "image": "build/leftread/refresh.jpg",
+      "prompt": "The girl checks her phone again and again, motion-blurred arms, intense.",
+      "sora": "worried"
+    },
+    "kkpeek": {
+      "shape": "tall",
+      "image": "build/leftread/kkpeek.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi peeks at something off-panel over a sofa back, a nervous sweat drop.",
+      "kkachi": true
+    },
+    "story": {
+      "shape": "square",
+      "image": "build/leftread/story.jpg",
+      "prompt": "Close-up of a phone screen showing a photo of a cozy cafe with a latte. No readable text."
+    },
+    "rage": {
+      "shape": "square",
+      "image": "build/leftread/rage.jpg",
+      "prompt": "Comedic chibi close-up: the girl fuming, steam blasting from her ears.",
+      "sora": "worried"
+    },
+    "reply": {
+      "shape": "wide",
+      "image": "build/leftread/reply.jpg",
+      "prompt": "Next day: the girl's phone buzzes and she instantly beams, all forgiven, sparkles.",
+      "sora": "happy"
+    },
+    "kkroll": {
+      "shape": "wide",
+      "image": "build/leftread/kkroll.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi rolls its eyes, arms crossed with its wings.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "stare"
+      ],
+      "tokens": [
+        {
+          "id": "fr",
+          "ko": "친구",
+          "en": "friend",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "read",
+          "ko": "읽고",
+          "en": "read, and",
+          "kind": "verb"
+        },
+        {
+          "id": "rep",
+          "ko": "답장",
+          "en": "a reply",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "an",
+          "ko": "안",
+          "en": "not",
+          "kind": "adverb"
+        },
+        {
+          "id": "do",
+          "ko": "했어요",
+          "en": "did",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you say, My friend read it and didn't reply, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "typing",
+        "wait"
+      ],
+      "say": "Four words.| 친구, friend. 읽다, to read. 답장, a reply. 하다, to do.",
+      "tokens": [
+        {
+          "id": "fr",
+          "ko": "친구",
+          "en": "friend",
+          "kind": "noun"
+        },
+        {
+          "id": "read",
+          "ko": "읽다",
+          "en": "to read",
+          "kind": "verb"
+        },
+        {
+          "id": "rep",
+          "ko": "답장",
+          "en": "a reply",
+          "kind": "noun"
+        },
+        {
+          "id": "do",
+          "ko": "하다",
+          "en": "to do",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "friend",
+        "clock"
+      ],
+      "say": "Your friend did it, and the reply is the thing, so| 친구가, 답장을.",
+      "tokens": [
+        {
+          "id": "fr",
+          "ko": "친구",
+          "en": "friend",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "read",
+          "ko": "읽다",
+          "en": "to read",
+          "kind": "verb"
+        },
+        {
+          "id": "rep",
+          "ko": "답장",
+          "en": "a reply",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "do",
+          "ko": "하다",
+          "en": "to do",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "refresh",
+        "kkpeek"
+      ],
+      "say": "Two things happened. Join them with 고.| 읽고. Read, and.",
+      "tokens": [
+        {
+          "id": "fr",
+          "ko": "친구",
+          "en": "friend",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "read",
+          "ko": "읽고",
+          "en": "read, and",
+          "kind": "verb"
+        },
+        {
+          "id": "rep",
+          "ko": "답장",
+          "en": "a reply",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "do",
+          "ko": "하다",
+          "en": "to do",
+          "kind": "verb"
+        }
+      ],
+      "note": "-고 = and (then)"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "story",
+        "rage"
+      ],
+      "say": "And didn't reply. Put 안 in front, in the past.| 안 했어요.",
+      "tokens": [
+        {
+          "id": "fr",
+          "ko": "친구",
+          "en": "friend",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "who",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "read",
+          "ko": "읽고",
+          "en": "read, and",
+          "kind": "verb"
+        },
+        {
+          "id": "rep",
+          "ko": "답장",
+          "en": "a reply",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "what",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "an",
+          "ko": "안",
+          "en": "not",
+          "kind": "adverb"
+        },
+        {
+          "id": "do",
+          "ko": "했어요",
+          "en": "did",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "reply",
+        "kkroll"
+      ],
+      "say": "And now you've said, 친구가 읽고 답장을 안 했어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

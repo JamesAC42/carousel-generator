@@ -1,0 +1,360 @@
+{
+  "slug": "microwave-short",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.15
+  },
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "hook": "3am convenience store",
+  "target": {
+    "ko": "이 김밥 좀 데워 주세요.",
+    "en": "Could you heat up this kimbap, please?"
+  },
+  "scenes": {
+    "store": {
+      "shape": "wide",
+      "image": "build/microwave/store.jpg",
+      "prompt": "3 a.m.: the girl walks into a bright Korean convenience store at night holding a roll of kimbap, sleepy but happy.",
+      "sora": "happy"
+    },
+    "buttons": {
+      "shape": "wide",
+      "image": "build/microwave/buttons.jpg",
+      "prompt": "Comedic close-up: a convenience store microwave covered in dozens of tiny buttons; the girl stares at it with dot eyes and a big sweat drop.",
+      "sora": "neutral"
+    },
+    "line": {
+      "shape": "wide",
+      "image": "build/microwave/line.jpg",
+      "prompt": "Behind the girl at the microwave, a long line of tired night-shift customers waits, all staring at her, one yawning.",
+      "sora": "worried"
+    },
+    "clerk": {
+      "shape": "tall",
+      "image": "build/microwave/clerk.jpg",
+      "prompt": "A sleepy young convenience store clerk in a store vest leans on the counter, half-lidded eyes, watching."
+    },
+    "hope": {
+      "shape": "tall",
+      "image": "build/microwave/hope.jpg",
+      "prompt": "The girl clutches her kimbap to her chest, looking toward the counter with big hopeful sparkly eyes.",
+      "sora": "happy"
+    },
+    "offer": {
+      "shape": "wide",
+      "image": "build/microwave/offer.jpg",
+      "prompt": "The girl holds the kimbap up to the clerk with both hands like a sacred offering, bowing slightly; the clerk blinks.",
+      "sora": "neutral",
+      "refs": [
+        "build/microwave/clerk.jpg"
+      ]
+    },
+    "take": {
+      "shape": "tall",
+      "image": "build/microwave/take.jpg",
+      "prompt": "The same clerk from the reference calmly takes the kimbap and walks to the microwave.",
+      "refs": [
+        "build/microwave/clerk.jpg"
+      ]
+    },
+    "press": {
+      "shape": "square",
+      "image": "build/microwave/press.jpg",
+      "prompt": "Close-up: one finger presses a single button on the microwave, a little sparkle."
+    },
+    "ding": {
+      "shape": "square",
+      "image": "build/microwave/ding.jpg",
+      "prompt": "The microwave glows warmly and dings, little musical notes and sparkles around it."
+    },
+    "clap": {
+      "shape": "tall",
+      "image": "build/microwave/clap.jpg",
+      "prompt": "The girl applauds with stars in her eyes, deeply impressed.",
+      "sora": "happy"
+    },
+    "lineclap": {
+      "shape": "tall",
+      "image": "build/microwave/lineclap.jpg",
+      "prompt": "The whole line of tired customers applauds too, some wiping tears."
+    },
+    "bench": {
+      "shape": "wide",
+      "image": "build/microwave/bench.jpg",
+      "prompt": "Outside the convenience store at night: the girl sits on a plastic chair eating the warm kimbap happily under the store lights.",
+      "sora": "happy"
+    },
+    "wave": {
+      "shape": "square",
+      "image": "build/microwave/wave.jpg",
+      "prompt": "The same clerk from the reference waves goodbye from inside the store window, sleepy.",
+      "refs": [
+        "build/microwave/clerk.jpg"
+      ]
+    },
+    "kkpj": {
+      "shape": "square",
+      "image": "build/microwave/kkpj.jpg",
+      "prompt": "Kkachi arrives in tiny pajamas and a nightcap, annoyed, to bring the girl home.",
+      "sora": "neutral",
+      "kkachi": true
+    },
+    "again": {
+      "shape": "wide",
+      "image": "build/microwave/again.jpg",
+      "prompt": "Another night: the girl stands at the counter again, watching the microwave intently next to the clerk; she bought nothing.",
+      "sora": "neutral",
+      "refs": [
+        "build/microwave/clerk.jpg"
+      ]
+    },
+    "tired": {
+      "shape": "wide",
+      "image": "build/microwave/tired.jpg",
+      "prompt": "Comedic close-up: the same clerk from the reference with dark circles and a sweat drop, forcing a smile.",
+      "refs": [
+        "build/microwave/clerk.jpg"
+      ]
+    },
+    "sparkle": {
+      "shape": "wide",
+      "image": "build/microwave/sparkle.jpg",
+      "prompt": "Comedic close-up: the girl watching the microwave spin with huge sparkling eyes, utterly fascinated.",
+      "sora": "happy"
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "buttons"
+      ],
+      "tokens": [
+        {
+          "id": "this",
+          "ko": "이",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "kim",
+          "ko": "김밥",
+          "en": "kimbap",
+          "kind": "noun"
+        },
+        {
+          "id": "jom",
+          "ko": "좀",
+          "en": "please (soft)",
+          "kind": "adverb"
+        },
+        {
+          "id": "heat",
+          "ko": "데워",
+          "en": "heat up",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "say": "How do you ask, Could you heat up this kimbap, please, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "store",
+        "line"
+      ],
+      "say": "Start with two words.| 김밥, and 데우다, to heat up.",
+      "tokens": [
+        {
+          "id": "kim",
+          "ko": "김밥",
+          "en": "kimbap",
+          "kind": "noun"
+        },
+        {
+          "id": "heat",
+          "ko": "데우다",
+          "en": "to heat up",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "clerk",
+        "hope"
+      ],
+      "say": "It's this kimbap, so put| 이 in front.",
+      "tokens": [
+        {
+          "id": "this",
+          "ko": "이",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "kim",
+          "ko": "김밥",
+          "en": "kimbap",
+          "kind": "noun"
+        },
+        {
+          "id": "heat",
+          "ko": "데우다",
+          "en": "to heat up",
+          "kind": "verb"
+        }
+      ],
+      "note": "이 = this"
+    },
+    {
+      "page": "3L",
+      "panels": [
+        "take",
+        "press",
+        "ding"
+      ],
+      "say": "He's doing it for you, so it's| 데워 주다.",
+      "tokens": [
+        {
+          "id": "this",
+          "ko": "이",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "kim",
+          "ko": "김밥",
+          "en": "kimbap",
+          "kind": "noun"
+        },
+        {
+          "id": "heat",
+          "ko": "데워",
+          "en": "heat up",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주다",
+          "en": "for me",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "-어 주다 = do it for me"
+    },
+    {
+      "page": "2h",
+      "panels": [
+        "clap",
+        "lineclap"
+      ],
+      "say": "Make it polite.| 주세요.",
+      "tokens": [
+        {
+          "id": "this",
+          "ko": "이",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "kim",
+          "ko": "김밥",
+          "en": "kimbap",
+          "kind": "noun"
+        },
+        {
+          "id": "heat",
+          "ko": "데워",
+          "en": "heat up",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "주세요 = please (do it)"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "offer",
+        "bench"
+      ],
+      "say": "And soften it with| 좀. Just a small favor.",
+      "tokens": [
+        {
+          "id": "this",
+          "ko": "이",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "kim",
+          "ko": "김밥",
+          "en": "kimbap",
+          "kind": "noun"
+        },
+        {
+          "id": "jom",
+          "ko": "좀",
+          "en": "please (soft)",
+          "kind": "adverb"
+        },
+        {
+          "id": "heat",
+          "ko": "데워",
+          "en": "heat up",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "좀 = makes a request softer"
+    },
+    {
+      "final": true,
+      "page": "2v",
+      "panels": [
+        "tired",
+        "sparkle"
+      ],
+      "layout": "split",
+      "say": "And now you've said, 이 김밥 좀 데워 주세요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ],
+  "endCard": 1.6
+}

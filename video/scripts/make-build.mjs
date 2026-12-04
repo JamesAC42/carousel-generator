@@ -150,7 +150,8 @@ function words(text, a) {
   return out;
 }
 
-let t = 0.15;
+// a cold open starts on frame 0 with the finished sentence already on the board
+let t = video.beats[0]?.open ? 0 : 0.15;
 const sfx = [];
 let prevTokens = [];
 let prevScene = null;
@@ -166,7 +167,7 @@ for (const beat of video.beats) {
     const before = clean(beat.say.slice(0, mark));
     const idx = Math.min(text.length - 1, before.length + (before.length ? 1 : 0));
     beat.change = Number((alignment.character_start_times_seconds[idx] ?? 0).toFixed(3));
-  } else beat.change = 0.15;
+  } else beat.change = beat.open ? 0 : 0.15;
   const speechEnd = alignment.character_end_times_seconds.at(-1) ?? length;
   beat.duration = Number((Math.max(speechEnd, length - 0.1) + (beat.final ? 0.9 : PAD)).toFixed(3));
 
@@ -193,7 +194,7 @@ for (const beat of video.beats) {
   prevScene = scene;
   t += beat.duration;
 }
-const END_CARD = 2.2;
+const END_CARD = video.endCard ?? 2.2;
 video.duration = Number((t + END_CARD).toFixed(3));
 video.sfx = sfx.map(s => ({ ...s, start: Number(s.start.toFixed(3)) }));
 video.music ??= `music/bed-${1 + (crypto.createHash('md5').update(video.slug).digest()[0] % 5)}.mp3`;

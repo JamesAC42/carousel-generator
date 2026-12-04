@@ -29,6 +29,7 @@ export type Beat = {
   page?: string;           // panel layout, see PAGES in MangaPage.tsx (1, 2h, 2v, 3L, 3T, 3v)
   panelAt?: number[];      // seconds into the beat each panel appears (default: spread out)
   ask?: boolean;           // shows the "How do you say ... in Korean?" card over the picture
+  open?: boolean;          // cold open (first beat only): the question card and the finished sentence are on screen from frame 0
   final?: boolean;         // the "and now you've said..." beat
   // added by make-build.mjs
   start?: number;          // seconds from the start of the video
@@ -49,5 +50,6 @@ export type BuildVideo = {
   music?: string;          // public/ path
   musicVolume?: number;
   sfx?: { name: string; start: number; volume?: number }[]; // added by make-build.mjs, absolute
+  endCard?: number;        // seconds of the hanbokstudy.com card at the end (default 2.2)
   duration?: number;
 };
