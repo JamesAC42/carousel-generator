@@ -4,10 +4,10 @@
   "voice": "cgSgspJ2msm6clMCkdW9",
   "tempo": 1.0,
   "voiceSettings": {
-    "stability": 0.35,
+    "stability": 0.5,
     "similarity_boost": 0.75,
     "style": 0.3,
-    "speed": 1.15
+    "speed": 1.1
   },
   "sfxScale": 0.35,
   "music": "music/caper-1.mp3",
@@ -196,7 +196,7 @@
         "vlog",
         "walk"
       ],
-      "say": "Three words.| 까치, magpie. 인기, popularity. 많다, a lot.",
+      "say": "Here are the words.| 까치, magpie. 인기, popularity. 많다, to be a lot.",
       "tokens": [
         {
           "id": "kk",
@@ -224,7 +224,7 @@
         "scroll",
         "oblivious"
       ],
-      "say": "Korean says his popularity is a lot, so both get| 가.",
+      "say": "Now the particles. Korean doesn't say he is popular. It says his popularity is a lot. So both get| 가.",
       "tokens": [
         {
           "id": "kk",
@@ -267,7 +267,7 @@
         "fans",
         "peek"
       ],
-      "say": "Make it polite.| 많아요.",
+      "say": "Next, make it polite. 많다 becomes| 많아요.",
       "tokens": [
         {
           "id": "kk",
@@ -311,7 +311,7 @@
         "holdcam",
         "faintfan"
       ],
-      "say": "Than me is| 저보다.",
+      "say": "Now the comparison. Than me is 저 plus 보다.| 저보다.",
       "tokens": [
         {
           "id": "kk",
@@ -367,7 +367,7 @@
         "billboard",
         "carpet"
       ],
-      "say": "And more is| 더, right before the verb.",
+      "say": "Last, more is| 더, and it goes right before the verb.",
       "tokens": [
         {
           "id": "kk",
@@ -441,5 +441,7 @@
       ]
     }
   ],
-  "endCard": 1.6
+  "endCard": 1.6,
+  "pad": 0.45,
+  "gapStop": 0.3
 }

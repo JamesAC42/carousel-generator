@@ -173,7 +173,8 @@ const Board: React.FC<{ video: BuildVideo; steps: BoardStep[]; frame: number; fp
     for (const g of groups) {
       const whole = g.map(id => byId.get(id)!.ko).join('');
       if (bare(whole) === ww) cand.push(g);
-      else for (const id of g) if (bare(byId.get(id)!.ko) === ww) cand.push([id]);
+      // a tile can hold two words (전 남친, 줄 알았어요): either word lights it
+      else for (const id of g) { const ko = byId.get(id)!.ko; if (bare(ko) === ww || ko.split(/\s+/).some(part => bare(part) === ww)) cand.push([id]); }
     }
     const pick = cand.find(g => !g.some(id => used.has(id))) ?? cand[0];
     if (!pick) continue;
