@@ -75,6 +75,11 @@ See `build/subway.json` and the batch scripts (`bangs`, `microwave`, `popular`, 
   The story plays out in the panels behind the build. `endCard` shortens the closing card (1.6).
   See `build/liked.json` or `build/spicy-short.json`. The older `"ask": true` beat (card after a
   narrated situation) still works.
+- Narration: English and Korean runs in a line are voiced as separate takes with `language_code`
+  set (one mixed take made the voice say English words with Korean sounds), joined with pauses:
+  `gapShort` (0.12s) and `gapStop` (0.3-0.4s, after a full stop). `pad` is the gap between beats.
+  `splitLanguages: false` turns this off. Start each fix with what it's about ("Now the particles.",
+  "Next, the tense.") so a viewer can follow; James found a bare "it happened, so..." too fast.
 - A tile with `keep: true` gets a space before it but never starts a new line (사 오다).
 - Tiles pop as the narrator says them (matched by the Hangul in `say`), so name each word in the
   narration when it first appears.

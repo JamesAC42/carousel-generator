@@ -4,11 +4,13 @@
   "voice": "cgSgspJ2msm6clMCkdW9",
   "tempo": 1.0,
   "voiceSettings": {
-    "stability": 0.35,
+    "stability": 0.5,
     "similarity_boost": 0.75,
     "style": 0.3,
-    "speed": 1.15
+    "speed": 1.1
   },
+  "pad": 0.45,
+  "gapStop": 0.3,
   "sfxScale": 0.35,
   "music": "music/caper-1.mp3",
   "musicVolume": 0.15,
@@ -143,7 +145,7 @@
         "street",
         "stranger"
       ],
-      "say": "Three words.| 저, me. 손, hand. 흔들다, to wave.",
+      "say": "Here are the words.| 저, me. 손, hand. 흔들다, to wave.",
       "tokens": [
         {
           "id": "me",
@@ -171,7 +173,7 @@
         "blush",
         "runwave"
       ],
-      "say": "Waving at me is| 저한테 손을 흔들다.",
+      "say": "Now the particles. Waving at me:| 저 gets 한테, and the hand gets 을.",
       "tokens": [
         {
           "id": "me",
@@ -214,7 +216,7 @@
         "hug",
         "freeze"
       ],
-      "say": "You thought it, and you were wrong. That's| 흔드는 줄 알다. The ㄹ drops.",
+      "say": "Here's the key part. You thought he was waving, but you were wrong. Korean has a pattern for that: 줄 알다. And 흔들다 drops its ㄹ.| 흔드는 줄 알다.",
       "tokens": [
         {
           "id": "me",
@@ -264,7 +266,7 @@
         "stretch",
         "kkpalm"
       ],
-      "say": "It already happened.| 알았어요.",
+      "say": "Finally, the tense. You thought it back then, so 알다 goes into the past.| 알았어요.",
       "tokens": [
         {
           "id": "me",
