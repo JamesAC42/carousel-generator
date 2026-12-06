@@ -4,11 +4,13 @@
   "voice": "cgSgspJ2msm6clMCkdW9",
   "tempo": 1.0,
   "voiceSettings": {
-    "stability": 0.35,
+    "stability": 0.5,
     "similarity_boost": 0.75,
     "style": 0.3,
-    "speed": 1.15
+    "speed": 1.1
   },
+  "pad": 0.45,
+  "gapStop": 0.3,
   "sfxScale": 0.35,
   "music": "music/caper-1.mp3",
   "musicVolume": 0.15,
@@ -124,7 +126,7 @@
         "table",
         "nothanks"
       ],
-      "say": "Two words.| 배, stomach. 고프다, to be hungry.",
+      "say": "Here are the words.| 배, stomach. 고프다, to be hungry. In Korean, your stomach is the one that's hungry.",
       "tokens": [
         {
           "id": "bae",
@@ -146,7 +148,7 @@
         "trays",
         "growl"
       ],
-      "say": "Not hungry, so put| 안 right before it.",
+      "say": "Now make it negative. Not hungry: put 안 right before the verb.| 안 고프다.",
       "tokens": [
         {
           "id": "bae",
@@ -174,7 +176,7 @@
         "sneak",
         "stare"
       ],
-      "say": "You're repeating what you said, so it's| 고프다고 했어요.",
+      "say": "Last part. You're not saying it now. You're repeating what you said before. For that, you add 다고 했어요.| 고프다고 했어요.",
       "tokens": [
         {
           "id": "bae",

@@ -103,7 +103,7 @@ await Promise.all(first.map(([k, a]) => draw(k, a)));
 await Promise.all(second.map(([k, a]) => draw(k, a)));
 
 // ---------- 2. narration ----------
-const PAD = 0.3;
+const PAD = video.pad ?? 0.3;
 // ElevenLabs caps speed at 1.2; ffmpeg speeds the take up a little more (pitch kept), to the pace these videos need.
 const TEMPO = Number(process.env.BUILD_TEMPO || video.tempo || 1.1);
 // video.voiceSettings: lower stability and a little style make the read more natural and expressive.
@@ -113,14 +113,15 @@ const VOICE_SETTINGS = { stability: 0.5, similarity_boost: 0.75, speed: 1.2, ...
 const SFX_SCALE = video.sfxScale ?? 1;
 const clean = s => s.replace(/\|/g, '').replace(/\s+/g, ' ').trim();
 
-async function narrate(text) {
-  const hash = crypto.createHash('sha1').update(`${VOICE}|${TTS_MODEL}|${TEMPO}|${JSON.stringify(VOICE_SETTINGS)}|${text}`).digest('hex').slice(0, 10);
+async function tts(text, lang) {
+  const hash = crypto.createHash('sha1').update(`${VOICE}|${TTS_MODEL}|${TEMPO}|${JSON.stringify(VOICE_SETTINGS)}|${lang ?? ''}|${text}`).digest('hex').slice(0, 10);
   const base = path.join(dir, `vo-${hash}`);
   if (!fs.existsSync(`${base}.json`)) {
-    console.log(`Voicing: ${text}`);
+    console.log(`Voicing${lang ? ` (${lang})` : ''}: ${text}`);
+    const body = { text, model_id: TTS_MODEL, voice_settings: VOICE_SETTINGS };
+    if (lang) body.language_code = lang;
     const res = await ok(await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}/with-timestamps?output_format=mp3_44100_128`, {
-      method: 'POST', headers: { ...ELEVEN, 'content-type': 'application/json' },
-      body: JSON.stringify({ text, model_id: TTS_MODEL, voice_settings: VOICE_SETTINGS })
+      method: 'POST', headers: { ...ELEVEN, 'content-type': 'application/json' }, body: JSON.stringify(body)
     }));
     const out = await res.json();
     fs.writeFileSync(`${base}.raw.mp3`, Buffer.from(out.audio_base64, 'base64'));
@@ -134,7 +135,82 @@ async function narrate(text) {
   }
   const a = JSON.parse(fs.readFileSync(`${base}.json`, 'utf8'));
   const length = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', `${base}.mp3`]).toString());
-  return { audio: path.relative(PUB, `${base}.mp3`), alignment: a, length };
+  return { file: `${base}.mp3`, alignment: a, length };
+}
+
+// One take of a line that mixes English and Korean makes the model slip into Korean sounds on English
+// words ("four words" came out "four wols"). So each English run and each Korean run is voiced on its
+// own with its language set, and the takes are joined with short pauses (longer after a full stop).
+const HANGUL_RUN = /[\u3131-\u318E\uAC00-\uD7A3]+(?:[\s,.!?:~]*[\u3131-\u318E\uAC00-\uD7A3]+)*[,.!?:~]*/g;
+function segments(text) {
+  const segs = [];
+  let last = 0, m;
+  const pushEn = (from, to) => {
+    const raw = text.slice(from, to);
+    const lead = raw.length - raw.trimStart().length;
+    const t = raw.trim();
+    if (t && !/^\[[^\]]*\]$/.test(t)) segs.push({ text: t, lang: 'en', at: from + lead });
+  };
+  HANGUL_RUN.lastIndex = 0;
+  while ((m = HANGUL_RUN.exec(text))) { pushEn(last, m.index); segs.push({ text: m[0], lang: 'ko', at: m.index }); last = m.index + m[0].length; }
+  pushEn(last, text.length);
+  return segs;
+}
+const GAP_SHORT = video.gapShort ?? 0.12, GAP_STOP = video.gapStop ?? 0.4;
+
+async function narrate(text) {
+  if (video.splitLanguages === false || !/[\u3131-\u318E\uAC00-\uD7A3]/.test(text) || !/[A-Za-z]/.test(text.replace(/\[[^\]]*\]/g, ''))) {
+    const { file, alignment, length } = await tts(text, video.splitLanguages === false ? undefined : /[A-Za-z]/.test(text) ? 'en' : 'ko');
+    return { audio: path.relative(PUB, file), alignment, length };
+  }
+  const segs = segments(text);
+  // an audio tag right before a segment steers that segment
+  for (const sg of segs) {
+    const before = text.slice(0, sg.at).match(/(\[[^\]]*\])\s*$/);
+    if (before) sg.say = `${before[1]} ${sg.text}`;
+  }
+  const takes = [];
+  for (const sg of segs) takes.push(await tts(sg.say ?? sg.text, sg.lang));
+  const hash = crypto.createHash('sha1').update(takes.map(x => x.file).join('|') + `|${GAP_SHORT}|${GAP_STOP}`).digest('hex').slice(0, 10);
+  const out = path.join(dir, `vo-${hash}-joined.mp3`);
+  const starts = [];
+  let t = 0;
+  const parts = [];
+  takes.forEach((tk, i) => {
+    starts.push(t);
+    parts.push(tk.file);
+    t += tk.length;
+    if (i < takes.length - 1) {
+      const gap = /[.?!:]$/.test(segs[i].text) ? GAP_STOP : GAP_SHORT;
+      parts.push(gap);
+      t += gap;
+    }
+  });
+  if (!fs.existsSync(out)) {
+    const inputs = [], filters = [];
+    parts.forEach((p, i) => {
+      if (typeof p === 'number') inputs.push('-f', 'lavfi', '-t', String(p), '-i', 'anullsrc=r=44100:cl=mono');
+      else inputs.push('-i', p);
+      filters.push(`[${i}:a]aformat=sample_rates=44100:channel_layouts=mono[a${i}]`);
+    });
+    const graph = filters.join(';') + ';' + parts.map((_, i) => `[a${i}]`).join('') + `concat=n=${parts.length}:v=0:a=1[out]`;
+    execFileSync('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', graph, '-map', '[out]', '-b:a', '160k', out]);
+  }
+  // the alignment for the whole line: each segment's characters keep their own timings, shifted
+  const n = text.length;
+  const cs = new Array(n).fill(null), ce = new Array(n).fill(null);
+  segs.forEach((sg, i) => {
+    const a = takes[i].alignment;
+    const skip = (sg.say ?? sg.text).length - sg.text.length; // a leading audio tag isn't in sg.text
+    for (let c = 0; c < sg.text.length; c++) {
+      cs[sg.at + c] = starts[i] + (a.character_start_times_seconds[c + skip] ?? 0);
+      ce[sg.at + c] = starts[i] + (a.character_end_times_seconds[c + skip] ?? 0);
+    }
+  });
+  let prev = 0;
+  for (let c = 0; c < n; c++) { if (cs[c] === null) { cs[c] = prev; ce[c] = prev; } prev = ce[c]; }
+  const length = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out]).toString());
+  return { audio: path.relative(PUB, out), alignment: { characters: [...text], character_start_times_seconds: cs, character_end_times_seconds: ce }, length };
 }
 
 function words(text, a) {

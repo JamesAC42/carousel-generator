@@ -4,10 +4,10 @@
   "voice": "cgSgspJ2msm6clMCkdW9",
   "tempo": 1.0,
   "voiceSettings": {
-    "stability": 0.35,
+    "stability": 0.5,
     "similarity_boost": 0.75,
     "style": 0.3,
-    "speed": 1.15
+    "speed": 1.1
   },
   "sfxScale": 0.35,
   "music": "music/caper-1.mp3",
@@ -390,5 +390,7 @@
       ]
     }
   ],
-  "endCard": 1.6
+  "endCard": 1.6,
+  "pad": 0.45,
+  "gapStop": 0.3
 }

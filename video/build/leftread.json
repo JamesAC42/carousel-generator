@@ -4,11 +4,13 @@
   "voice": "cgSgspJ2msm6clMCkdW9",
   "tempo": 1.0,
   "voiceSettings": {
-    "stability": 0.35,
+    "stability": 0.5,
     "similarity_boost": 0.75,
     "style": 0.3,
-    "speed": 1.15
+    "speed": 1.1
   },
+  "pad": 0.45,
+  "gapStop": 0.3,
   "sfxScale": 0.35,
   "music": "music/caper-1.mp3",
   "musicVolume": 0.15,
@@ -144,7 +146,7 @@
         "typing",
         "wait"
       ],
-      "say": "Four words.| 친구, friend. 읽다, to read. 답장, a reply. 하다, to do.",
+      "say": "Here are the words.| 친구, friend. 읽다, to read. 답장, a reply. 하다, to do.",
       "tokens": [
         {
           "id": "fr",
@@ -178,7 +180,7 @@
         "friend",
         "clock"
       ],
-      "say": "Your friend did it, and the reply is the thing, so| 친구가, 답장을.",
+      "say": "Now the particles. Your friend is the one who read it,| so 친구 gets 가. And the reply is the thing, so 답장 gets 을.",
       "tokens": [
         {
           "id": "fr",
@@ -226,7 +228,7 @@
         "refresh",
         "kkpeek"
       ],
-      "say": "Two things happened. Join them with 고.| 읽고. Read, and.",
+      "say": "Two things happened. She read it, and then she didn't reply. To join them, 읽다 becomes| 읽고. Read, and.",
       "tokens": [
         {
           "id": "fr",
@@ -275,7 +277,7 @@
         "story",
         "rage"
       ],
-      "say": "And didn't reply. Put 안 in front, in the past.| 안 했어요.",
+      "say": "Last, the reply never came. That's the past, with 안 in front.| 안 했어요.",
       "tokens": [
         {
           "id": "fr",
