@@ -1,0 +1,253 @@
+{
+  "slug": "again",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "다시 한번 말해 주세요.",
+    "en": "Could you say that again, please?"
+  },
+  "scenes": {
+    "blank": {
+      "shape": "wide",
+      "image": "build/again/blank.jpg",
+      "prompt": "Comedic: a Korean bus driver talks very fast while the girl stares with dot eyes, a little spinning galaxy above her head.",
+      "sora": "neutral"
+    },
+    "bus": {
+      "shape": "wide",
+      "image": "build/again/bus.jpg",
+      "prompt": "The girl boards a Seoul city bus, waving her card, cheerful.",
+      "sora": "happy"
+    },
+    "driver": {
+      "shape": "tall",
+      "image": "build/again/driver.jpg",
+      "prompt": "A cheerful Korean bus driver with a cap talks fast, speech lines flying, friendly."
+    },
+    "loading": {
+      "shape": "square",
+      "image": "build/again/loading.jpg",
+      "prompt": "Comedic close-up: the girl's face blank, a little loading circle above her head.",
+      "sora": "neutral"
+    },
+    "hands": {
+      "shape": "tall",
+      "image": "build/again/hands.jpg",
+      "prompt": "The girl presses her hands together politely and bows a little toward the same bus driver from the reference.",
+      "sora": "neutral",
+      "refs": [
+        "build/again/driver.jpg"
+      ]
+    },
+    "slow": {
+      "shape": "wide",
+      "image": "build/again/slow.jpg",
+      "prompt": "ONE single image, not a comic page. The same bus driver from the reference, alone in his seat, repeats himself slowly with one big friendly gesture, smiling kindly. No thought bubbles.",
+      "refs": [
+        "build/again/driver.jpg"
+      ]
+    },
+    "nod": {
+      "shape": "square",
+      "image": "build/again/nod.jpg",
+      "prompt": "The girl nods happily, understanding, a lightbulb above her head.",
+      "sora": "happy"
+    },
+    "seat": {
+      "shape": "wide",
+      "image": "build/again/seat.jpg",
+      "prompt": "The girl sits on the bus by the window, smiling at the city going by.",
+      "sora": "happy"
+    },
+    "kkbus": {
+      "shape": "tall",
+      "image": "build/again/kkbus.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi rides on top of the bus roof, wind in its feathers, very cool.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "blank"
+      ],
+      "tokens": [
+        {
+          "id": "dasi",
+          "ko": "다시",
+          "en": "again",
+          "kind": "adverb"
+        },
+        {
+          "id": "hanbeon",
+          "ko": "한번",
+          "en": "one time",
+          "kind": "adverb"
+        },
+        {
+          "id": "say",
+          "ko": "말해",
+          "en": "say",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "say": "How do you ask, Could you say that again, please, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "bus",
+        "driver"
+      ],
+      "say": "Here are the words.| 다시, again. 말하다, to say.",
+      "tokens": [
+        {
+          "id": "dasi",
+          "ko": "다시",
+          "en": "again",
+          "kind": "adverb"
+        },
+        {
+          "id": "say",
+          "ko": "말하다",
+          "en": "to say",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "loading",
+        "hands"
+      ],
+      "say": "Now the key part. You want them to do it for you. So 말하다 becomes 말해, and you add 주다.| 말해 주다.",
+      "tokens": [
+        {
+          "id": "dasi",
+          "ko": "다시",
+          "en": "again",
+          "kind": "adverb"
+        },
+        {
+          "id": "say",
+          "ko": "말해",
+          "en": "say",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주다",
+          "en": "for me",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "-어 주다 = do it for me"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "slow",
+        "nod"
+      ],
+      "say": "Next, make it polite. 주다 becomes| 주세요. Please.",
+      "tokens": [
+        {
+          "id": "dasi",
+          "ko": "다시",
+          "en": "again",
+          "kind": "adverb"
+        },
+        {
+          "id": "say",
+          "ko": "말해",
+          "en": "say",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "seat",
+        "kkbus"
+      ],
+      "say": "Last, add| 한번, one more time. 다시 한번 means once more.",
+      "tokens": [
+        {
+          "id": "dasi",
+          "ko": "다시",
+          "en": "again",
+          "kind": "adverb"
+        },
+        {
+          "id": "hanbeon",
+          "ko": "한번",
+          "en": "one time",
+          "kind": "adverb"
+        },
+        {
+          "id": "say",
+          "ko": "말해",
+          "en": "say",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "seat",
+        "slow"
+      ],
+      "say": "And now you've said, 다시 한번 말해 주세요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

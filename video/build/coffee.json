@@ -1,0 +1,227 @@
+{
+  "slug": "coffee",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "아이스 아메리카노 한 잔 주세요.",
+    "en": "One iced americano, please."
+  },
+  "scenes": {
+    "snow": {
+      "shape": "wide",
+      "image": "build/coffee/snow.jpg",
+      "prompt": "Comedic: in the middle of a snowy Seoul winter, the girl in a puffy coat happily holds a giant iced americano full of ice cubes, while people around her in scarves stare.",
+      "sora": "happy"
+    },
+    "winter": {
+      "shape": "wide",
+      "image": "build/coffee/winter.jpg",
+      "prompt": "ONE single image, not a comic page. A snowy Seoul street in winter, people bundled in coats; the girl (only one of her) opens the door of a warm cafe.",
+      "sora": "neutral"
+    },
+    "menu": {
+      "shape": "wide",
+      "image": "build/coffee/menu.jpg",
+      "prompt": "The girl stares up at a cafe menu board with many drinks, overwhelmed. Menu is shapes, no readable text.",
+      "sora": "worried"
+    },
+    "barista": {
+      "shape": "tall",
+      "image": "build/coffee/barista.jpg",
+      "prompt": "A calm young Korean barista waits at the register, smiling politely."
+    },
+    "one": {
+      "shape": "square",
+      "image": "build/coffee/one.jpg",
+      "prompt": "Close-up: the girl holds up one finger, very serious."
+    },
+    "ice": {
+      "shape": "tall",
+      "image": "build/coffee/ice.jpg",
+      "prompt": "The same barista from the reference scoops a mountain of ice into a cup, sparkles.",
+      "refs": [
+        "build/coffee/barista.jpg"
+      ]
+    },
+    "sip": {
+      "shape": "square",
+      "image": "build/coffee/sip.jpg",
+      "prompt": "Comedic close-up: the girl sips the iced coffee and shivers, happy, little snowflakes around her.",
+      "sora": "happy"
+    },
+    "kkcoat": {
+      "shape": "tall",
+      "image": "build/coffee/kkcoat.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi waits outside in the snow wrapped in three scarves, shivering, judging.",
+      "kkachi": true
+    },
+    "walk": {
+      "shape": "wide",
+      "image": "build/coffee/walk.jpg",
+      "prompt": "The girl and Kkachi walk through the snow; she sips iced coffee, Kkachi holds a hot cocoa.",
+      "sora": "happy",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "snow"
+      ],
+      "tokens": [
+        {
+          "id": "ice",
+          "ko": "아이스 아메리카노",
+          "en": "iced americano",
+          "kind": "noun"
+        },
+        {
+          "id": "num",
+          "ko": "한",
+          "en": "one",
+          "kind": "number"
+        },
+        {
+          "id": "jan",
+          "ko": "잔",
+          "en": "cup",
+          "kind": "counter",
+          "keep": true
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you say, One iced americano, please, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "winter",
+        "menu"
+      ],
+      "say": "Here are the words.| 아이스 아메리카노, iced americano. 주다, to give.",
+      "tokens": [
+        {
+          "id": "ice",
+          "ko": "아이스 아메리카노",
+          "en": "iced americano",
+          "kind": "noun"
+        },
+        {
+          "id": "give",
+          "ko": "주다",
+          "en": "to give",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "barista",
+        "one"
+      ],
+      "say": "Now the number. Coffee is counted in cups, 잔. One is 하나, but before a counter it shortens to| 한. 한 잔, one cup.",
+      "tokens": [
+        {
+          "id": "ice",
+          "ko": "아이스 아메리카노",
+          "en": "iced americano",
+          "kind": "noun"
+        },
+        {
+          "id": "num",
+          "ko": "한",
+          "en": "one",
+          "kind": "number"
+        },
+        {
+          "id": "jan",
+          "ko": "잔",
+          "en": "cup",
+          "kind": "counter",
+          "keep": true
+        },
+        {
+          "id": "give",
+          "ko": "주다",
+          "en": "to give",
+          "kind": "verb"
+        }
+      ],
+      "note": "하나 → 한 before a counter"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "ice",
+        "sip"
+      ],
+      "say": "Last, make it polite. 주다 becomes| 주세요. Please give me.",
+      "tokens": [
+        {
+          "id": "ice",
+          "ko": "아이스 아메리카노",
+          "en": "iced americano",
+          "kind": "noun"
+        },
+        {
+          "id": "num",
+          "ko": "한",
+          "en": "one",
+          "kind": "number"
+        },
+        {
+          "id": "jan",
+          "ko": "잔",
+          "en": "cup",
+          "kind": "counter",
+          "keep": true
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "walk",
+        "kkcoat"
+      ],
+      "say": "And now you've said, 아이스 아메리카노 한 잔 주세요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

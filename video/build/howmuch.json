@@ -1,0 +1,230 @@
+{
+  "slug": "howmuch",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "저기요, 이거 얼마예요?",
+    "en": "Excuse me, how much is this?"
+  },
+  "scenes": {
+    "plush": {
+      "shape": "wide",
+      "image": "build/howmuch/plush.jpg",
+      "prompt": "Comedic: at a Seoul street market the girl hugs a giant tiger plushie twice her size, starry eyes, while the stall owner watches.",
+      "sora": "happy"
+    },
+    "market": {
+      "shape": "wide",
+      "image": "build/howmuch/market.jpg",
+      "prompt": "A busy, colorful Seoul night market with food stalls and lanterns; the girl walks in, amazed.",
+      "sora": "happy"
+    },
+    "spot": {
+      "shape": "square",
+      "image": "build/howmuch/spot.jpg",
+      "prompt": "Comedic close-up: the girl spots something off-panel, eyes turning into sparkles.",
+      "sora": "happy"
+    },
+    "owner": {
+      "shape": "tall",
+      "image": "build/howmuch/owner.jpg",
+      "prompt": "A friendly middle-aged market stall owner in an apron, busy arranging plushies, not noticing the customer yet."
+    },
+    "wave": {
+      "shape": "wide",
+      "image": "build/howmuch/wave.jpg",
+      "prompt": "The girl waves politely to get the same stall owner's attention; he turns around with a smile.",
+      "sora": "neutral",
+      "refs": [
+        "build/howmuch/owner.jpg"
+      ]
+    },
+    "hold": {
+      "shape": "tall",
+      "image": "build/howmuch/hold.jpg",
+      "prompt": "The girl holds up the giant tiger plushie toward the stall owner, hopeful.",
+      "sora": "happy"
+    },
+    "fingers": {
+      "shape": "square",
+      "image": "build/howmuch/fingers.jpg",
+      "prompt": "The same stall owner from the reference holds up fingers to show a price, grinning.",
+      "refs": [
+        "build/howmuch/owner.jpg"
+      ]
+    },
+    "carry": {
+      "shape": "wide",
+      "image": "build/howmuch/carry.jpg",
+      "prompt": "The girl walks home through the market carrying the giant tiger plushie on her back, very proud.",
+      "sora": "happy"
+    },
+    "kkjealous": {
+      "shape": "tall",
+      "image": "build/howmuch/kkjealous.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. At home, Kkachi stares jealously at a giant tiger plushie sitting in its favorite armchair.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "plush"
+      ],
+      "tokens": [
+        {
+          "id": "jeogi",
+          "ko": "저기요",
+          "en": "excuse me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "igeo",
+          "ko": "이거",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "eolma",
+          "ko": "얼마",
+          "en": "how much",
+          "kind": "noun"
+        },
+        {
+          "id": "be",
+          "ko": "예요",
+          "en": "is",
+          "kind": "ending",
+          "join": true
+        }
+      ],
+      "say": "How do you ask, Excuse me, how much is this, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "market",
+        "spot"
+      ],
+      "say": "Here are the words.| 이거, this. 얼마, how much. 이다, to be.",
+      "tokens": [
+        {
+          "id": "igeo",
+          "ko": "이거",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "eolma",
+          "ko": "얼마",
+          "en": "how much",
+          "kind": "noun"
+        },
+        {
+          "id": "be",
+          "ko": "이다",
+          "en": "to be",
+          "kind": "ending"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "owner",
+        "wave"
+      ],
+      "say": "First, the ending. 얼마 ends in a vowel, so to be becomes| 예요. How much is it?",
+      "tokens": [
+        {
+          "id": "igeo",
+          "ko": "이거",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "eolma",
+          "ko": "얼마",
+          "en": "how much",
+          "kind": "noun"
+        },
+        {
+          "id": "be",
+          "ko": "예요",
+          "en": "is",
+          "kind": "ending",
+          "join": true
+        }
+      ],
+      "note": "after a vowel: 이에요 → 예요"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "hold",
+        "fingers"
+      ],
+      "say": "Last thing. In a shop, start with| 저기요. It means excuse me, and it's how you get someone's attention.",
+      "tokens": [
+        {
+          "id": "jeogi",
+          "ko": "저기요",
+          "en": "excuse me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "igeo",
+          "ko": "이거",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "eolma",
+          "ko": "얼마",
+          "en": "how much",
+          "kind": "noun"
+        },
+        {
+          "id": "be",
+          "ko": "예요",
+          "en": "is",
+          "kind": "ending",
+          "join": true
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "carry",
+        "kkjealous"
+      ],
+      "say": "And now you've said, 저기요, 이거 얼마예요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}
