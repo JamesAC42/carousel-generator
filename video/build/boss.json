@@ -4,11 +4,13 @@
   "voice": "cgSgspJ2msm6clMCkdW9",
   "tempo": 1.0,
   "voiceSettings": {
-    "stability": 0.35,
+    "stability": 0.5,
     "similarity_boost": 0.75,
     "style": 0.3,
-    "speed": 1.15
+    "speed": 1.1
   },
+  "pad": 0.45,
+  "gapStop": 0.3,
   "sfxScale": 0.35,
   "music": "music/caper-1.mp3",
   "musicVolume": 0.15,
@@ -164,7 +166,7 @@
         "nap",
         "kkfind"
       ],
-      "say": "Four words.| 까치, the magpie. 사장님, the boss. 문자, a text. 보내다, to send.",
+      "say": "Here are the words.| 까치, the magpie. 사장님, the boss. 문자, a text. 보내다, to send.",
       "tokens": [
         {
           "id": "kk",
@@ -198,7 +200,7 @@
         "send",
         "buzz"
       ],
-      "say": "Kkachi did it, so| 까치가.",
+      "say": "Now the particles. Kkachi is the one who did it, so 까치 gets| 가.",
       "tokens": [
         {
           "id": "kk",
@@ -239,7 +241,7 @@
         "bossread",
         "bossthink"
       ],
-      "say": "To the boss is| 사장님한테.",
+      "say": "The text went to the boss. To a person is 한테, so| 사장님한테.",
       "tokens": [
         {
           "id": "kk",
@@ -288,7 +290,7 @@
         "wake",
         "scream"
       ],
-      "say": "The text is what got sent, so| 문자를.",
+      "say": "And the text is the thing that got sent, so| 문자를.",
       "tokens": [
         {
           "id": "kk",
@@ -343,7 +345,7 @@
         "kkproud",
         "chase"
       ],
-      "say": "And it already happened.| 보냈어요.",
+      "say": "Last, the tense. It already happened, so 보내다 becomes| 보냈어요.",
       "tokens": [
         {
           "id": "kk",

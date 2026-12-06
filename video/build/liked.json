@@ -4,11 +4,13 @@
   "voice": "cgSgspJ2msm6clMCkdW9",
   "tempo": 1.0,
   "voiceSettings": {
-    "stability": 0.35,
+    "stability": 0.5,
     "similarity_boost": 0.75,
     "style": 0.3,
-    "speed": 1.15
+    "speed": 1.1
   },
+  "pad": 0.45,
+  "gapStop": 0.3,
   "sfxScale": 0.35,
   "music": "music/caper-1.mp3",
   "musicVolume": 0.15,
@@ -144,7 +146,7 @@
         "scroll",
         "oldpic"
       ],
-      "say": "Four words.| 전 남친, ex-boyfriend. 사진, photo. 좋아요, a like. And 누르다, to press.",
+      "say": "Here are the words.| 전 남친, ex-boyfriend. 사진, photo. 좋아요, a like. 누르다, to press.",
       "tokens": [
         {
           "id": "ex",
@@ -178,7 +180,7 @@
         "tap",
         "heart"
       ],
-      "say": "You press a like on the photo, so| 사진에, 좋아요를.",
+      "say": "Now the particles. You press the like on the photo.| So the photo gets 에, and the like gets 를.",
       "tokens": [
         {
           "id": "ex",
@@ -227,7 +229,7 @@
         "throw",
         "pillow"
       ],
-      "say": "It already happened, and 누르다 is irregular.| 눌렀어요.",
+      "say": "Next, the tense. This already happened, so 누르다 goes into the past. It's irregular:| 눌렀어요.",
       "tokens": [
         {
           "id": "ex",
@@ -276,7 +278,7 @@
         "kkwake",
         "explain"
       ],
-      "say": "And it was an accident.| 실수로. By mistake.",
+      "say": "Last thing. It was an accident. By mistake is| 실수로, and it goes at the front.",
       "tokens": [
         {
           "id": "oops",

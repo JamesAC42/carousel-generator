@@ -1,0 +1,244 @@
+{
+  "slug": "alittle",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "한국어 조금 할 수 있어요.",
+    "en": "I can speak a little Korean."
+  },
+  "scenes": {
+    "shock": {
+      "shape": "wide",
+      "image": "build/alittle/shock.jpg",
+      "prompt": "Comedic: a Korean cafe worker gasps with sparkly eyes and both hands on his cheeks while the girl at the counter shyly holds up her thumb and finger a tiny bit apart.",
+      "sora": "neutral"
+    },
+    "study": {
+      "shape": "wide",
+      "image": "build/alittle/study.jpg",
+      "prompt": "At night, the girl studies Korean at her desk with flashcards and a laptop, determined, Kkachi asleep on a book.",
+      "sora": "determined",
+      "kkachi": true
+    },
+    "cafe": {
+      "shape": "wide",
+      "image": "build/alittle/cafe.jpg",
+      "prompt": "The girl walks into a cozy Seoul cafe, nervous, clutching her phone.",
+      "sora": "worried"
+    },
+    "worker": {
+      "shape": "tall",
+      "image": "build/alittle/worker.jpg",
+      "prompt": "A young Korean cafe worker behind the counter starts speaking slowly in English, a bit awkward, sweat drop."
+    },
+    "tiny": {
+      "shape": "square",
+      "image": "build/alittle/tiny.jpg",
+      "prompt": "Close-up: the girl's hand holding her thumb and finger a tiny bit apart, 'a little'."
+    },
+    "gasp": {
+      "shape": "tall",
+      "image": "build/alittle/gasp.jpg",
+      "prompt": "The same cafe worker from the reference gasps happily, sparkles, impressed.",
+      "refs": [
+        "build/alittle/worker.jpg"
+      ]
+    },
+    "chat": {
+      "shape": "wide",
+      "image": "build/alittle/chat.jpg",
+      "prompt": "The girl and the same cafe worker from the reference chat happily across the counter.",
+      "sora": "happy",
+      "refs": [
+        "build/alittle/worker.jpg"
+      ]
+    },
+    "free": {
+      "shape": "square",
+      "image": "build/alittle/free.jpg",
+      "prompt": "The same cafe worker from the reference hands over a free cookie with a wink.",
+      "refs": [
+        "build/alittle/worker.jpg"
+      ]
+    },
+    "proud": {
+      "shape": "wide",
+      "image": "build/alittle/proud.jpg",
+      "prompt": "Outside the cafe the girl walks with a coffee and a cookie, chest puffed out, very proud.",
+      "sora": "happy"
+    },
+    "kkcookie": {
+      "shape": "tall",
+      "image": "build/alittle/kkcookie.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi eyes a cookie on the table, plotting.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "shock"
+      ],
+      "tokens": [
+        {
+          "id": "hg",
+          "ko": "한국어",
+          "en": "Korean",
+          "kind": "noun"
+        },
+        {
+          "id": "jogeum",
+          "ko": "조금",
+          "en": "a little",
+          "kind": "adverb"
+        },
+        {
+          "id": "do",
+          "ko": "할",
+          "en": "speak",
+          "kind": "verb"
+        },
+        {
+          "id": "can",
+          "ko": "수 있어요",
+          "en": "can",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "say": "How do you say, I can speak a little Korean, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "study",
+        "cafe"
+      ],
+      "say": "Here are the words.| 한국어, Korean. 조금, a little. 하다, to do. With a language, 하다 means to speak it.",
+      "tokens": [
+        {
+          "id": "hg",
+          "ko": "한국어",
+          "en": "Korean",
+          "kind": "noun"
+        },
+        {
+          "id": "jogeum",
+          "ko": "조금",
+          "en": "a little",
+          "kind": "adverb"
+        },
+        {
+          "id": "do",
+          "ko": "하다",
+          "en": "to do / speak",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "worker",
+        "tiny"
+      ],
+      "say": "Now the key part. Can do is a pattern: 할 수 있다. 하다 becomes 할, then add 수 있다.| 할 수 있다.",
+      "tokens": [
+        {
+          "id": "hg",
+          "ko": "한국어",
+          "en": "Korean",
+          "kind": "noun"
+        },
+        {
+          "id": "jogeum",
+          "ko": "조금",
+          "en": "a little",
+          "kind": "adverb"
+        },
+        {
+          "id": "do",
+          "ko": "할",
+          "en": "speak",
+          "kind": "verb"
+        },
+        {
+          "id": "can",
+          "ko": "수 있다",
+          "en": "can",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "-ㄹ 수 있다 = can"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "gasp",
+        "chat"
+      ],
+      "say": "Last, make it polite. 있다 becomes| 있어요.",
+      "tokens": [
+        {
+          "id": "hg",
+          "ko": "한국어",
+          "en": "Korean",
+          "kind": "noun"
+        },
+        {
+          "id": "jogeum",
+          "ko": "조금",
+          "en": "a little",
+          "kind": "adverb"
+        },
+        {
+          "id": "do",
+          "ko": "할",
+          "en": "speak",
+          "kind": "verb"
+        },
+        {
+          "id": "can",
+          "ko": "수 있어요",
+          "en": "can",
+          "kind": "ending",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "free",
+        "proud"
+      ],
+      "say": "And now you've said, 한국어 조금 할 수 있어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

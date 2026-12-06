@@ -4,10 +4,10 @@
   "voice": "cgSgspJ2msm6clMCkdW9",
   "tempo": 1.0,
   "voiceSettings": {
-    "stability": 0.35,
+    "stability": 0.5,
     "similarity_boost": 0.75,
     "style": 0.3,
-    "speed": 1.15
+    "speed": 1.1
   },
   "sfxScale": 0.35,
   "music": "music/caper-1.mp3",
@@ -178,7 +178,7 @@
         "store",
         "line"
       ],
-      "say": "Start with two words.| 김밥, and 데우다, to heat up.",
+      "say": "Here are the words.| 김밥, kimbap. 데우다, to heat up.",
       "tokens": [
         {
           "id": "kim",
@@ -200,7 +200,7 @@
         "clerk",
         "hope"
       ],
-      "say": "It's this kimbap, so put| 이 in front.",
+      "say": "Now, which kimbap? This one. So put| 이, this, in front.",
       "tokens": [
         {
           "id": "this",
@@ -230,7 +230,7 @@
         "press",
         "ding"
       ],
-      "say": "He's doing it for you, so it's| 데워 주다.",
+      "say": "Next, you want him to do it for you. For that, 데우다 becomes 데워, and you add 주다.| 데워 주다.",
       "tokens": [
         {
           "id": "this",
@@ -266,7 +266,7 @@
         "clap",
         "lineclap"
       ],
-      "say": "Make it polite.| 주세요.",
+      "say": "You're asking a stranger, so make it polite. 주다 becomes| 주세요.",
       "tokens": [
         {
           "id": "this",
@@ -302,7 +302,7 @@
         "offer",
         "bench"
       ],
-      "say": "And soften it with| 좀. Just a small favor.",
+      "say": "Last, to make it sound softer, add| 좀. It turns it into a small favor.",
       "tokens": [
         {
           "id": "this",
@@ -356,5 +356,7 @@
       ]
     }
   ],
-  "endCard": 1.6
+  "endCard": 1.6,
+  "pad": 0.45,
+  "gapStop": 0.3
 }
