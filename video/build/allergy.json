@@ -1,0 +1,282 @@
+{
+  "slug": "allergy",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "저는 땅콩 알레르기가 있어요.",
+    "en": "I'm allergic to peanuts."
+  },
+  "scenes": {
+    "pnut": {
+      "shape": "wide",
+      "image": "build/allergy/pnut.jpg",
+      "prompt": "Comedic: a giant cartoon peanut chases the girl down a street, she runs in panic with motion lines, cute not scary.",
+      "sora": "surprised"
+    },
+    "order": {
+      "shape": "wide",
+      "image": "build/allergy/order.jpg",
+      "prompt": "The girl at a Korean street food stall points at a pastry, happy.",
+      "sora": "happy"
+    },
+    "seller": {
+      "shape": "tall",
+      "image": "build/allergy/seller.jpg",
+      "prompt": "A cheerful Korean street food seller sprinkles crushed peanuts on top of a pastry."
+    },
+    "freeze": {
+      "shape": "square",
+      "image": "build/allergy/freeze.jpg",
+      "prompt": "Comedic close-up: the girl freezes in horror, face pale, a single sweat drop.",
+      "sora": "surprised"
+    },
+    "cross": {
+      "shape": "tall",
+      "image": "build/allergy/cross.jpg",
+      "prompt": "The girl makes a big X with her arms toward the same seller from the reference, serious.",
+      "sora": "determined",
+      "refs": [
+        "build/allergy/seller.jpg"
+      ]
+    },
+    "new": {
+      "shape": "wide",
+      "image": "build/allergy/new.jpg",
+      "prompt": "The same seller from the reference makes a fresh pastry without peanuts, giving a thumbs up.",
+      "refs": [
+        "build/allergy/seller.jpg"
+      ]
+    },
+    "eat": {
+      "shape": "square",
+      "image": "build/allergy/eat.jpg",
+      "prompt": "The girl happily bites the safe pastry, sparkles.",
+      "sora": "happy"
+    },
+    "walk": {
+      "shape": "wide",
+      "image": "build/allergy/walk.jpg",
+      "prompt": "The girl walks home happily with the pastry; Kkachi carries a little bag of peanuts far away from her.",
+      "sora": "happy",
+      "kkachi": true
+    },
+    "kkguard": {
+      "shape": "tall",
+      "image": "build/allergy/kkguard.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi stands guard with a tiny sign showing a crossed-out peanut drawing.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "pnut"
+      ],
+      "tokens": [
+        {
+          "id": "me",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "neun",
+          "ko": "는",
+          "en": "as for",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pn",
+          "ko": "땅콩",
+          "en": "peanut",
+          "kind": "noun"
+        },
+        {
+          "id": "al",
+          "ko": "알레르기",
+          "en": "allergy",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "subject",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "have",
+          "ko": "있어요",
+          "en": "have",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you say, I'm allergic to peanuts, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "order",
+        "seller"
+      ],
+      "say": "Here are the words.| 저, me. 땅콩, peanut. 알레르기, allergy. 있다, to have.",
+      "tokens": [
+        {
+          "id": "me",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "pn",
+          "ko": "땅콩",
+          "en": "peanut",
+          "kind": "noun"
+        },
+        {
+          "id": "al",
+          "ko": "알레르기",
+          "en": "allergy",
+          "kind": "noun"
+        },
+        {
+          "id": "have",
+          "ko": "있다",
+          "en": "to have",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "freeze",
+        "cross"
+      ],
+      "say": "Now the particles. You're talking about yourself, so 저 gets 는. And the allergy is the thing you have, so it gets 가.| 저는, 알레르기가.",
+      "tokens": [
+        {
+          "id": "me",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "neun",
+          "ko": "는",
+          "en": "as for",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pn",
+          "ko": "땅콩",
+          "en": "peanut",
+          "kind": "noun"
+        },
+        {
+          "id": "al",
+          "ko": "알레르기",
+          "en": "allergy",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "subject",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "have",
+          "ko": "있다",
+          "en": "to have",
+          "kind": "verb"
+        }
+      ],
+      "note": "는 = as for me, 가 = subject"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "new",
+        "eat"
+      ],
+      "say": "Last, make it polite.| 있어요. Korean says an allergy exists for you.",
+      "tokens": [
+        {
+          "id": "me",
+          "ko": "저",
+          "en": "me",
+          "kind": "pronoun"
+        },
+        {
+          "id": "neun",
+          "ko": "는",
+          "en": "as for",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pn",
+          "ko": "땅콩",
+          "en": "peanut",
+          "kind": "noun"
+        },
+        {
+          "id": "al",
+          "ko": "알레르기",
+          "en": "allergy",
+          "kind": "noun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "subject",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "have",
+          "ko": "있어요",
+          "en": "have",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "walk",
+        "kkguard"
+      ],
+      "say": "And now you've said, 저는 땅콩 알레르기가 있어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

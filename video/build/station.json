@@ -1,0 +1,257 @@
+{
+  "slug": "station",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "지하철역이 어디에 있어요?",
+    "en": "Where is the subway station?"
+  },
+  "scenes": {
+    "map": {
+      "shape": "wide",
+      "image": "build/station/map.jpg",
+      "prompt": "Comedic: the girl on a Seoul street holds a paper map upside down and sideways, completely tangled in it, while people walk past.",
+      "sora": "worried"
+    },
+    "lost": {
+      "shape": "wide",
+      "image": "build/station/lost.jpg",
+      "prompt": "The girl walks through a maze of small Seoul alleys, confused, question marks above her.",
+      "sora": "worried"
+    },
+    "phone": {
+      "shape": "square",
+      "image": "build/station/phone.jpg",
+      "prompt": "Close-up: the girl's phone screen shows a red empty battery icon."
+    },
+    "student": {
+      "shape": "tall",
+      "image": "build/station/student.jpg",
+      "prompt": "A friendly Korean college student with headphones around his neck notices her and smiles."
+    },
+    "ask": {
+      "shape": "wide",
+      "image": "build/station/ask.jpg",
+      "prompt": "The girl politely asks the same student from the reference for directions, hands together.",
+      "sora": "neutral",
+      "refs": [
+        "build/station/student.jpg"
+      ]
+    },
+    "point": {
+      "shape": "tall",
+      "image": "build/station/point.jpg",
+      "prompt": "The same student from the reference points down the road toward a subway entrance sign with a train icon.",
+      "refs": [
+        "build/station/student.jpg"
+      ]
+    },
+    "stairs": {
+      "shape": "wide",
+      "image": "build/station/stairs.jpg",
+      "prompt": "The girl happily runs down the stairs into a Seoul subway station, sparkles.",
+      "sora": "happy"
+    },
+    "train": {
+      "shape": "wide",
+      "image": "build/station/train.jpg",
+      "prompt": "The girl sits on a Seoul subway train, relieved, Kkachi asleep on her lap.",
+      "sora": "happy",
+      "kkachi": true
+    },
+    "kkmap": {
+      "shape": "tall",
+      "image": "build/station/kkmap.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi holds a tiny map perfectly the right way up, smug.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "map"
+      ],
+      "tokens": [
+        {
+          "id": "st",
+          "ko": "지하철역",
+          "en": "subway station",
+          "kind": "noun"
+        },
+        {
+          "id": "i",
+          "ko": "이",
+          "en": "subject",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "eodi",
+          "ko": "어디",
+          "en": "where",
+          "kind": "pronoun"
+        },
+        {
+          "id": "e",
+          "ko": "에",
+          "en": "at",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "have",
+          "ko": "있어요?",
+          "en": "is it?",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you ask, Where is the subway station, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "lost",
+        "phone"
+      ],
+      "say": "Here are the words.| 지하철역, subway station. 어디, where. 있다, to be somewhere.",
+      "tokens": [
+        {
+          "id": "st",
+          "ko": "지하철역",
+          "en": "subway station",
+          "kind": "noun"
+        },
+        {
+          "id": "eodi",
+          "ko": "어디",
+          "en": "where",
+          "kind": "pronoun"
+        },
+        {
+          "id": "have",
+          "ko": "있다",
+          "en": "to be (at)",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "student",
+        "ask"
+      ],
+      "say": "Now the particles. The station is what you're asking about, so it gets| 이. And where at is 어디에.",
+      "tokens": [
+        {
+          "id": "st",
+          "ko": "지하철역",
+          "en": "subway station",
+          "kind": "noun"
+        },
+        {
+          "id": "i",
+          "ko": "이",
+          "en": "subject",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "eodi",
+          "ko": "어디",
+          "en": "where",
+          "kind": "pronoun"
+        },
+        {
+          "id": "e",
+          "ko": "에",
+          "en": "at",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "have",
+          "ko": "있다",
+          "en": "to be (at)",
+          "kind": "verb"
+        }
+      ],
+      "note": "이 = subject, 에 = at"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "point",
+        "stairs"
+      ],
+      "say": "Last, make it polite and ask it.| 있어요?",
+      "tokens": [
+        {
+          "id": "st",
+          "ko": "지하철역",
+          "en": "subway station",
+          "kind": "noun"
+        },
+        {
+          "id": "i",
+          "ko": "이",
+          "en": "subject",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "eodi",
+          "ko": "어디",
+          "en": "where",
+          "kind": "pronoun"
+        },
+        {
+          "id": "e",
+          "ko": "에",
+          "en": "at",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "have",
+          "ko": "있어요?",
+          "en": "is it?",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "train",
+        "kkmap"
+      ],
+      "say": "And now you've said, 지하철역이 어디에 있어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

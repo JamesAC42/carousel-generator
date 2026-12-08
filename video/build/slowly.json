@@ -1,0 +1,212 @@
+{
+  "slug": "slowly",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "천천히 말해 주세요.",
+    "en": "Please speak slowly."
+  },
+  "scenes": {
+    "speed": {
+      "shape": "wide",
+      "image": "build/slowly/speed.jpg",
+      "prompt": "Comedic: a Korean shop clerk talks so fast that speech lines and wind blow the girl's hair straight back; she grips the counter with dot eyes.",
+      "sora": "surprised"
+    },
+    "shop": {
+      "shape": "wide",
+      "image": "build/slowly/shop.jpg",
+      "prompt": "The girl walks into a small Korean phone shop, cheerful, holding her phone.",
+      "sora": "happy"
+    },
+    "clerk": {
+      "shape": "tall",
+      "image": "build/slowly/clerk.jpg",
+      "prompt": "An energetic young Korean phone shop clerk talking a mile a minute, gesturing, friendly."
+    },
+    "spin": {
+      "shape": "square",
+      "image": "build/slowly/spin.jpg",
+      "prompt": "Comedic close-up: the girl's eyes turn into spirals, dizzy.",
+      "sora": "surprised"
+    },
+    "palm": {
+      "shape": "tall",
+      "image": "build/slowly/palm.jpg",
+      "prompt": "The girl gently raises both palms toward the same clerk from the reference, asking him to slow down, polite smile.",
+      "sora": "neutral",
+      "refs": [
+        "build/slowly/clerk.jpg"
+      ]
+    },
+    "turtle": {
+      "shape": "wide",
+      "image": "build/slowly/turtle.jpg",
+      "prompt": "The same clerk from the reference now speaks very slowly, with a tiny cartoon turtle drawn beside him as a joke, smiling.",
+      "refs": [
+        "build/slowly/clerk.jpg"
+      ]
+    },
+    "nod": {
+      "shape": "square",
+      "image": "build/slowly/nod.jpg",
+      "prompt": "The girl nods along happily, a lightbulb above her head.",
+      "sora": "happy"
+    },
+    "done": {
+      "shape": "wide",
+      "image": "build/slowly/done.jpg",
+      "prompt": "The girl leaves the shop holding a new phone case, very pleased.",
+      "sora": "happy"
+    },
+    "kksnail": {
+      "shape": "tall",
+      "image": "build/slowly/kksnail.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi walks extremely slowly behind a snail on a sidewalk, impatient.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "speed"
+      ],
+      "tokens": [
+        {
+          "id": "slow",
+          "ko": "천천히",
+          "en": "slowly",
+          "kind": "adverb"
+        },
+        {
+          "id": "say",
+          "ko": "말해",
+          "en": "speak",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "say": "How do you say, Please speak slowly, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "shop",
+        "clerk"
+      ],
+      "say": "Here are the words.| 천천히, slowly. 말하다, to speak.",
+      "tokens": [
+        {
+          "id": "slow",
+          "ko": "천천히",
+          "en": "slowly",
+          "kind": "adverb"
+        },
+        {
+          "id": "say",
+          "ko": "말하다",
+          "en": "to speak",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "spin",
+        "palm"
+      ],
+      "say": "Now the key part. You want them to do it for you. So 말하다 becomes 말해, and you add 주다.| 말해 주다.",
+      "tokens": [
+        {
+          "id": "slow",
+          "ko": "천천히",
+          "en": "slowly",
+          "kind": "adverb"
+        },
+        {
+          "id": "say",
+          "ko": "말해",
+          "en": "speak",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주다",
+          "en": "for me",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "-어 주다 = do it for me"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "turtle",
+        "nod"
+      ],
+      "say": "Last, make it polite. 주다 becomes| 주세요. Please.",
+      "tokens": [
+        {
+          "id": "slow",
+          "ko": "천천히",
+          "en": "slowly",
+          "kind": "adverb"
+        },
+        {
+          "id": "say",
+          "ko": "말해",
+          "en": "speak",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "done",
+        "kksnail"
+      ],
+      "say": "And now you've said, 천천히 말해 주세요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

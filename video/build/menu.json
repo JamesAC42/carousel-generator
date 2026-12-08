@@ -1,0 +1,215 @@
+{
+  "slug": "menu",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "영어 메뉴 있어요?",
+    "en": "Do you have an English menu?"
+  },
+  "scenes": {
+    "wall": {
+      "shape": "wide",
+      "image": "build/menu/wall.jpg",
+      "prompt": "Comedic: the girl in a Korean restaurant stares at a huge wall menu covered in Korean handwriting, her soul leaving her body as a little ghost. The menu is squiggles, no readable text.",
+      "sora": "surprised"
+    },
+    "enter": {
+      "shape": "wide",
+      "image": "build/menu/enter.jpg",
+      "prompt": "The girl enters a cozy, busy Korean restaurant, hungry, sniffing the air happily.",
+      "sora": "happy"
+    },
+    "stare": {
+      "shape": "square",
+      "image": "build/menu/stare.jpg",
+      "prompt": "Comedic close-up: the girl squints hard, a big sweat drop.",
+      "sora": "worried"
+    },
+    "ajumma": {
+      "shape": "tall",
+      "image": "build/menu/ajumma.jpg",
+      "prompt": "A warm Korean restaurant owner lady in an apron walks over with a notepad, smiling."
+    },
+    "ask": {
+      "shape": "wide",
+      "image": "build/menu/ask.jpg",
+      "prompt": "The girl asks the same owner lady from the reference a question, pointing at the menu, hopeful.",
+      "sora": "neutral",
+      "refs": [
+        "build/menu/ajumma.jpg"
+      ]
+    },
+    "hand": {
+      "shape": "tall",
+      "image": "build/menu/hand.jpg",
+      "prompt": "The same owner lady from the reference proudly hands over a laminated picture menu.",
+      "refs": [
+        "build/menu/ajumma.jpg"
+      ]
+    },
+    "pics": {
+      "shape": "square",
+      "image": "build/menu/pics.jpg",
+      "prompt": "Close-up of a laminated menu with photos of food: stew, rice, pancakes. No readable text."
+    },
+    "feast": {
+      "shape": "wide",
+      "image": "build/menu/feast.jpg",
+      "prompt": "The girl happily eats a big Korean meal with many side dishes, sparkles.",
+      "sora": "happy"
+    },
+    "kkpoint": {
+      "shape": "tall",
+      "image": "build/menu/kkpoint.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi points its wing at a picture on a menu with great seriousness.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "wall"
+      ],
+      "tokens": [
+        {
+          "id": "eng",
+          "ko": "영어",
+          "en": "English",
+          "kind": "noun"
+        },
+        {
+          "id": "menu",
+          "ko": "메뉴",
+          "en": "menu",
+          "kind": "noun"
+        },
+        {
+          "id": "have",
+          "ko": "있어요?",
+          "en": "is there?",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you ask, Do you have an English menu, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "enter",
+        "stare"
+      ],
+      "say": "Here are the words.| 영어, English. 메뉴, menu. 있다, to have, or to exist.",
+      "tokens": [
+        {
+          "id": "eng",
+          "ko": "영어",
+          "en": "English",
+          "kind": "noun"
+        },
+        {
+          "id": "menu",
+          "ko": "메뉴",
+          "en": "menu",
+          "kind": "noun"
+        },
+        {
+          "id": "have",
+          "ko": "있다",
+          "en": "to have",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "ajumma",
+        "ask"
+      ],
+      "say": "Now the ending. Make 있다 polite.| 있어요. It means there is, or I have.",
+      "tokens": [
+        {
+          "id": "eng",
+          "ko": "영어",
+          "en": "English",
+          "kind": "noun"
+        },
+        {
+          "id": "menu",
+          "ko": "메뉴",
+          "en": "menu",
+          "kind": "noun"
+        },
+        {
+          "id": "have",
+          "ko": "있어요",
+          "en": "is there",
+          "kind": "verb"
+        }
+      ],
+      "note": "있다 → 있어요"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "hand",
+        "pics"
+      ],
+      "say": "Last, the question. In Korean, you don't change the words. You just raise your voice at the end.| 있어요?",
+      "tokens": [
+        {
+          "id": "eng",
+          "ko": "영어",
+          "en": "English",
+          "kind": "noun"
+        },
+        {
+          "id": "menu",
+          "ko": "메뉴",
+          "en": "menu",
+          "kind": "noun"
+        },
+        {
+          "id": "have",
+          "ko": "있어요?",
+          "en": "is there?",
+          "kind": "verb"
+        }
+      ],
+      "note": "question = same words, rising voice"
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "feast",
+        "kkpoint"
+      ],
+      "say": "And now you've said, 영어 메뉴 있어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

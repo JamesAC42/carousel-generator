@@ -1,0 +1,225 @@
+{
+  "slug": "card",
+  "style": "manga",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "카드로 계산해도 돼요?",
+    "en": "Can I pay by card?"
+  },
+  "scenes": {
+    "coins": {
+      "shape": "wide",
+      "image": "build/card/coins.jpg",
+      "prompt": "Comedic: at a Korean market stall the girl dumps a mountain of foreign coins and a seashell on the counter while the seller stares.",
+      "sora": "neutral"
+    },
+    "pick": {
+      "shape": "wide",
+      "image": "build/card/pick.jpg",
+      "prompt": "The girl picks out snacks at a small Korean market stall, arms full, happy.",
+      "sora": "happy"
+    },
+    "wallet": {
+      "shape": "square",
+      "image": "build/card/wallet.jpg",
+      "prompt": "Close-up: the girl opens an almost empty wallet; a moth flies out, comedic."
+    },
+    "seller": {
+      "shape": "tall",
+      "image": "build/card/seller.jpg",
+      "prompt": "A calm older Korean market seller waits behind the counter with a card reader."
+    },
+    "hold": {
+      "shape": "wide",
+      "image": "build/card/hold.jpg",
+      "prompt": "The girl holds up a bank card toward the same seller from the reference, hopeful.",
+      "sora": "neutral",
+      "refs": [
+        "build/card/seller.jpg"
+      ]
+    },
+    "okay": {
+      "shape": "tall",
+      "image": "build/card/okay.jpg",
+      "prompt": "The same seller from the reference smiles and makes an OK sign.",
+      "refs": [
+        "build/card/seller.jpg"
+      ]
+    },
+    "tap": {
+      "shape": "square",
+      "image": "build/card/tap.jpg",
+      "prompt": "ONE single image, not a comic page. Close-up: a hand taps a plain blue bank card with no picture on it onto a card reader, a little beep sparkle. No people's faces."
+    },
+    "happy": {
+      "shape": "wide",
+      "image": "build/card/happy.jpg",
+      "prompt": "The girl walks away hugging her snacks, very happy.",
+      "sora": "happy"
+    },
+    "kkcoins": {
+      "shape": "tall",
+      "image": "build/card/kkcoins.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. At the same Korean market stall counter (indoors, snacks on shelves behind, NO beach, NO ocean), Kkachi scoops up the pile of coins and the seashell into a tiny bag, pleased.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "coins"
+      ],
+      "tokens": [
+        {
+          "id": "card",
+          "ko": "카드",
+          "en": "card",
+          "kind": "noun"
+        },
+        {
+          "id": "ro",
+          "ko": "로",
+          "en": "with",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pay",
+          "ko": "계산해도",
+          "en": "even if I pay",
+          "kind": "verb"
+        },
+        {
+          "id": "ok",
+          "ko": "돼요?",
+          "en": "is it okay?",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "say": "How do you ask, Can I pay by card, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "pick",
+        "wallet"
+      ],
+      "say": "Here are the words.| 카드, card. 계산하다, to pay.",
+      "tokens": [
+        {
+          "id": "card",
+          "ko": "카드",
+          "en": "card",
+          "kind": "noun"
+        },
+        {
+          "id": "pay",
+          "ko": "계산하다",
+          "en": "to pay",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "seller",
+        "hold"
+      ],
+      "say": "Now the particle. You pay with a card, so 카드 gets| 로. With.",
+      "tokens": [
+        {
+          "id": "card",
+          "ko": "카드",
+          "en": "card",
+          "kind": "noun"
+        },
+        {
+          "id": "ro",
+          "ko": "로",
+          "en": "with",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pay",
+          "ko": "계산하다",
+          "en": "to pay",
+          "kind": "verb"
+        }
+      ],
+      "note": "로 = with, by"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "okay",
+        "tap"
+      ],
+      "say": "Now the key part. Asking for permission is a pattern: 해도 돼요. Is it okay if I do it?| 계산해도 돼요?",
+      "tokens": [
+        {
+          "id": "card",
+          "ko": "카드",
+          "en": "card",
+          "kind": "noun"
+        },
+        {
+          "id": "ro",
+          "ko": "로",
+          "en": "with",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "pay",
+          "ko": "계산해도",
+          "en": "even if I pay",
+          "kind": "verb"
+        },
+        {
+          "id": "ok",
+          "ko": "돼요?",
+          "en": "is it okay?",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "-어도 돼요? = may I?"
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "happy",
+        "kkcoins"
+      ],
+      "say": "And now you've said, 카드로 계산해도 돼요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}
