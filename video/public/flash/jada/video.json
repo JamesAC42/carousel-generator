@@ -1,0 +1,189 @@
+{
+  "slug": "jada",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "자다",
+    "en": "to sleep"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "자요",
+      "hl": "요",
+      "en": "I sleep",
+      "sora": "neutral",
+      "prompt": "The girl sleeps peacefully in bed, drooling a little, with a sleep bubble from her nose.",
+      "image": "flash/jada/item-1.jpg",
+      "start": 4.249,
+      "end": 6.641,
+      "audio": [
+        {
+          "src": "flash/jada/vo-a98a879c7a.mp3",
+          "at": 4.289
+        }
+      ]
+    },
+    {
+      "ko": "잤어요",
+      "hl": "어요",
+      "en": "I slept",
+      "sora": "happy",
+      "prompt": "The girl stretches by a sunny window in the morning with messy bed hair, fully rested and glowing.",
+      "image": "flash/jada/item-2.jpg",
+      "start": 6.641,
+      "end": 9.056,
+      "audio": [
+        {
+          "src": "flash/jada/vo-8658f1d050.mp3",
+          "at": 6.681
+        }
+      ]
+    },
+    {
+      "ko": "잘 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to sleep",
+      "sora": "determined",
+      "prompt": "The girl in pajamas holds a pillow and points at her bed with determination, clock showing 9 o'clock.",
+      "image": "flash/jada/item-3.jpg",
+      "start": 9.056,
+      "end": 11.447,
+      "audio": [
+        {
+          "src": "flash/jada/vo-d38313224f.mp3",
+          "at": 9.095999999999998
+        }
+      ]
+    },
+    {
+      "ko": "자고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to sleep",
+      "sora": "worried",
+      "prompt": "The girl falls asleep standing up in a crowded subway car, holding the handle, eyes half closed, comedic.",
+      "image": "flash/jada/item-4.jpg",
+      "start": 11.447,
+      "end": 13.862,
+      "audio": [
+        {
+          "src": "flash/jada/vo-152ad8dacb.mp3",
+          "at": 11.486999999999998
+        }
+      ]
+    },
+    {
+      "ko": "못 자요",
+      "hl": "못",
+      "en": "I can't sleep",
+      "sora": "worried",
+      "prompt": "The girl lies wide awake in bed at 3am, eyes huge and bloodshot, staring at the ceiling, comedic.",
+      "image": "flash/jada/item-5.jpg",
+      "start": 13.862,
+      "end": 16.254,
+      "audio": [
+        {
+          "src": "flash/jada/vo-6ca307d17c.mp3",
+          "at": 13.902
+        }
+      ]
+    },
+    {
+      "ko": "자지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't sleep",
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie pokes the girl, who is falling asleep on her desk during study time, with a feather.",
+      "kkachi": true,
+      "image": "flash/jada/item-6.jpg",
+      "start": 16.254,
+      "end": 18.646,
+      "audio": [
+        {
+          "src": "flash/jada/vo-d6758ffc2c.mp3",
+          "at": 16.294
+        }
+      ]
+    },
+    {
+      "ko": "자자!",
+      "hl": "자!",
+      "en": "Let's sleep!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie snuggle into a big cozy bed together, both yawning, lights off.",
+      "kkachi": true,
+      "image": "flash/jada/item-7.jpg",
+      "start": 18.646,
+      "end": 21.06,
+      "audio": [
+        {
+          "src": "flash/jada/vo-0467aa36f0.mp3",
+          "at": 18.686
+        }
+      ]
+    }
+  ],
+  "beats": [
+    0.65,
+    1.254,
+    1.858,
+    2.461,
+    3.042,
+    3.646,
+    4.249,
+    4.853,
+    5.457,
+    6.06,
+    6.641,
+    7.245,
+    7.848,
+    8.452,
+    9.056,
+    9.66,
+    10.263,
+    10.867,
+    11.447,
+    12.051,
+    12.655,
+    13.259,
+    13.862,
+    14.443,
+    15.047,
+    15.65,
+    16.254,
+    16.858,
+    17.461,
+    18.065,
+    18.646,
+    19.249,
+    19.853,
+    20.457,
+    21.06,
+    21.641,
+    22.245,
+    22.848,
+    23.452,
+    24.056,
+    24.66,
+    25.263,
+    25.844,
+    26.448,
+    27.051,
+    27.655,
+    28.259
+  ],
+  "introAudio": [
+    {
+      "src": "flash/jada/vo-222956e03a.mp3",
+      "at": 0.1
+    }
+  ],
+  "outroStart": 21.06,
+  "duration": 25.844
+}

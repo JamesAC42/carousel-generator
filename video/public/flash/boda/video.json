@@ -1,0 +1,189 @@
+{
+  "slug": "boda",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "보다",
+    "en": "to see / watch"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "봐요",
+      "hl": "요",
+      "en": "I watch",
+      "sora": "neutral",
+      "prompt": "The girl watches TV on the couch wrapped in a blanket, holding a bowl of popcorn.",
+      "image": "flash/boda/item-1.jpg",
+      "start": 4.249,
+      "end": 6.641,
+      "audio": [
+        {
+          "src": "flash/boda/vo-fa05b7f563.mp3",
+          "at": 4.289
+        }
+      ]
+    },
+    {
+      "ko": "봤어요",
+      "hl": "어요",
+      "en": "I saw it",
+      "sora": "surprised",
+      "prompt": "The girl stands frozen in shock with her mouth open in front of a laptop screen, having just seen a drama plot twist.",
+      "image": "flash/boda/item-2.jpg",
+      "start": 6.641,
+      "end": 9.056,
+      "audio": [
+        {
+          "src": "flash/boda/vo-0982e84a2c.mp3",
+          "at": 6.681
+        }
+      ]
+    },
+    {
+      "ko": "볼 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to watch",
+      "sora": "determined",
+      "prompt": "The girl sits at a movie theater with 3D glasses on and a giant bucket of popcorn, excited, before the movie starts.",
+      "image": "flash/boda/item-3.jpg",
+      "start": 9.056,
+      "end": 11.447,
+      "audio": [
+        {
+          "src": "flash/boda/vo-a6c625c7ef.mp3",
+          "at": 9.095999999999998
+        }
+      ]
+    },
+    {
+      "ko": "보고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I miss you / I want to see",
+      "sora": "worried",
+      "prompt": "The girl hugs a pillow and looks sadly at a phone photo of her friends back home, sitting by a rainy window.",
+      "image": "flash/boda/item-4.jpg",
+      "start": 11.447,
+      "end": 13.862,
+      "audio": [
+        {
+          "src": "flash/boda/vo-15c7662438.mp3",
+          "at": 11.486999999999998
+        }
+      ]
+    },
+    {
+      "ko": "못 봐요",
+      "hl": "못",
+      "en": "I can't watch",
+      "sora": "worried",
+      "prompt": "The girl hides behind a cushion, covering her eyes while a scary movie plays on TV, comedic.",
+      "image": "flash/boda/item-5.jpg",
+      "start": 13.862,
+      "end": 16.254,
+      "audio": [
+        {
+          "src": "flash/boda/vo-74038da0a0.mp3",
+          "at": 13.902
+        }
+      ]
+    },
+    {
+      "ko": "보지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't look",
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie covers its eyes with its wings in embarrassment while the girl hides a messy diary behind her back.",
+      "kkachi": true,
+      "image": "flash/boda/item-6.jpg",
+      "start": 16.254,
+      "end": 18.646,
+      "audio": [
+        {
+          "src": "flash/boda/vo-76b117f22a.mp3",
+          "at": 16.294
+        }
+      ]
+    },
+    {
+      "ko": "보자!",
+      "hl": "자!",
+      "en": "Let's watch!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie sit together on the couch under one blanket, pointing excitedly at the TV.",
+      "kkachi": true,
+      "image": "flash/boda/item-7.jpg",
+      "start": 18.646,
+      "end": 21.06,
+      "audio": [
+        {
+          "src": "flash/boda/vo-1474f1e432.mp3",
+          "at": 18.686
+        }
+      ]
+    }
+  ],
+  "beats": [
+    0.65,
+    1.254,
+    1.858,
+    2.461,
+    3.042,
+    3.646,
+    4.249,
+    4.853,
+    5.457,
+    6.06,
+    6.641,
+    7.245,
+    7.848,
+    8.452,
+    9.056,
+    9.66,
+    10.263,
+    10.867,
+    11.447,
+    12.051,
+    12.655,
+    13.259,
+    13.862,
+    14.443,
+    15.047,
+    15.65,
+    16.254,
+    16.858,
+    17.461,
+    18.065,
+    18.646,
+    19.249,
+    19.853,
+    20.457,
+    21.06,
+    21.641,
+    22.245,
+    22.848,
+    23.452,
+    24.056,
+    24.66,
+    25.263,
+    25.844,
+    26.448,
+    27.051,
+    27.655,
+    28.259
+  ],
+  "introAudio": [
+    {
+      "src": "flash/boda/vo-222956e03a.mp3",
+      "at": 0.1
+    }
+  ],
+  "outroStart": 21.06,
+  "duration": 25.844
+}

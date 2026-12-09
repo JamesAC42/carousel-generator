@@ -1,0 +1,69 @@
+{
+  "slug": "jada",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "자다",
+    "en": "to sleep"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "자요",
+      "hl": "요",
+      "en": "I sleep",
+      "sora": "neutral",
+      "prompt": "The girl sleeps peacefully in bed, drooling a little, with a sleep bubble from her nose."
+    },
+    {
+      "ko": "잤어요",
+      "hl": "어요",
+      "en": "I slept",
+      "sora": "happy",
+      "prompt": "The girl stretches by a sunny window in the morning with messy bed hair, fully rested and glowing."
+    },
+    {
+      "ko": "잘 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to sleep",
+      "sora": "determined",
+      "prompt": "The girl in pajamas holds a pillow and points at her bed with determination, clock showing 9 o'clock."
+    },
+    {
+      "ko": "자고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to sleep",
+      "sora": "worried",
+      "prompt": "The girl falls asleep standing up in a crowded subway car, holding the handle, eyes half closed, comedic."
+    },
+    {
+      "ko": "못 자요",
+      "hl": "못",
+      "en": "I can't sleep",
+      "sora": "worried",
+      "prompt": "The girl lies wide awake in bed at 3am, eyes huge and bloodshot, staring at the ceiling, comedic."
+    },
+    {
+      "ko": "자지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't sleep",
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie pokes the girl, who is falling asleep on her desk during study time, with a feather.",
+      "kkachi": true
+    },
+    {
+      "ko": "자자!",
+      "hl": "자!",
+      "en": "Let's sleep!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie snuggle into a big cozy bed together, both yawning, lights off.",
+      "kkachi": true
+    }
+  ]
+}

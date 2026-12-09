@@ -1,0 +1,144 @@
+{
+  "slug": "hocheong",
+  "mode": "list",
+  "title": "What to call people in Korean",
+  "intro": "What to call people in Korean, so you don't sound rude.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.12,
+  "outro": "Comment 언니 for part 2",
+  "outroSay": "Want part two? Comment below.",
+  "items": [
+    {
+      "label": "Older guy (if you're a girl)",
+      "ko": "오빠",
+      "en": "oppa",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a cute sweater, calling out to a taller older guy friend who is carrying her heavy boxes.",
+      "image": "flash/hocheong/item-1.jpg",
+      "start": 3.948163,
+      "audio": [
+        {
+          "src": "flash/hocheong/vo-1ea147c866.mp3",
+          "at": 4.248163
+        },
+        {
+          "src": "flash/hocheong/vo-d6417bd40e.mp3",
+          "at": 6.507346999999999
+        }
+      ],
+      "end": 7.934285999999999
+    },
+    {
+      "label": "Older girl (if you're a girl)",
+      "ko": "언니",
+      "en": "unnie",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a matching outfit with an older girl friend, both taking a selfie at a cafe.",
+      "image": "flash/hocheong/item-2.jpg",
+      "start": 7.934285999999999,
+      "audio": [
+        {
+          "src": "flash/hocheong/vo-4569f8a2ae.mp3",
+          "at": 8.234285999999999
+        },
+        {
+          "src": "flash/hocheong/vo-dcc923204a.mp3",
+          "at": 10.415102
+        }
+      ],
+      "end": 11.815918
+    },
+    {
+      "label": "Someone above you at school or work",
+      "ko": "선배",
+      "en": "sunbae",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a university hoodie, bowing slightly to an older student in the campus library.",
+      "image": "flash/hocheong/item-3.jpg",
+      "start": 11.815918,
+      "audio": [
+        {
+          "src": "flash/hocheong/vo-09b28df8f1.mp3",
+          "at": 12.115918
+        },
+        {
+          "src": "flash/hocheong/vo-12936cccdf.mp3",
+          "at": 14.819183
+        }
+      ],
+      "end": 16.219999
+    },
+    {
+      "label": "A shop or restaurant owner",
+      "ko": "사장님",
+      "en": "boss / owner",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a casual jacket, calling to a friendly restaurant owner behind a grill.",
+      "image": "flash/hocheong/item-4.jpg",
+      "start": 16.219999,
+      "audio": [
+        {
+          "src": "flash/hocheong/vo-21f66f2d7c.mp3",
+          "at": 16.519999000000002
+        },
+        {
+          "src": "flash/hocheong/vo-ac9d979517.mp3",
+          "at": 18.570203000000003
+        }
+      ],
+      "end": 20.127754000000003
+    },
+    {
+      "label": "A middle-aged man",
+      "ko": "아저씨",
+      "en": "ajusshi",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a raincoat, asking a middle-aged taxi driver something through the window.",
+      "image": "flash/hocheong/item-5.jpg",
+      "start": 20.127754000000003,
+      "audio": [
+        {
+          "src": "flash/hocheong/vo-6df43cfaa0.mp3",
+          "at": 20.427754000000004
+        },
+        {
+          "src": "flash/hocheong/vo-f9b2b466f0.mp3",
+          "at": 21.981632000000005
+        }
+      ],
+      "end": 23.513061000000004
+    },
+    {
+      "label": "The auntie at a restaurant",
+      "ko": "이모",
+      "en": "imo (auntie)",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a hoodie, sitting at a small Korean restaurant table, raising her hand to call a smiling middle-aged server.",
+      "image": "flash/hocheong/item-6.jpg",
+      "start": 23.513061000000004,
+      "audio": [
+        {
+          "src": "flash/hocheong/vo-a8b869101d.mp3",
+          "at": 23.813061000000005
+        },
+        {
+          "src": "flash/hocheong/vo-d155945227.mp3",
+          "at": 25.784898000000005
+        },
+        {
+          "src": "flash/hocheong/vo-aceb6361dc.mp3",
+          "at": 27.70734700000001
+        }
+      ],
+      "end": 27.107347000000008
+    }
+  ],
+  "introAudio": [
+    {
+      "src": "flash/hocheong/vo-7c794523f2.mp3",
+      "at": 0.15
+    }
+  ],
+  "outroStart": 27.107347000000008,
+  "duration": 31.91877600000001
+}

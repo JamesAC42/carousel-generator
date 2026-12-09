@@ -1,0 +1,69 @@
+{
+  "slug": "gada",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "가다",
+    "en": "to go"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "가요",
+      "hl": "요",
+      "en": "I go",
+      "sora": "happy",
+      "prompt": "The girl walks cheerfully down a Seoul street with a small backpack, mid-stride."
+    },
+    {
+      "ko": "갔어요",
+      "hl": "어요",
+      "en": "I went",
+      "sora": "happy",
+      "prompt": "The girl shows off a pile of souvenir bags and a photo of herself in front of a palace, proud and tired."
+    },
+    {
+      "ko": "갈 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to go",
+      "sora": "determined",
+      "prompt": "The girl stands at a train station platform with a suitcase, pointing dramatically at the incoming train, eyes sparkling."
+    },
+    {
+      "ko": "가고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to go",
+      "sora": "surprised",
+      "prompt": "The girl presses her face against a travel agency window full of posters of Jeju island beaches, dreamy."
+    },
+    {
+      "ko": "못 가요",
+      "hl": "못",
+      "en": "I can't go",
+      "sora": "worried",
+      "prompt": "The girl sits buried under a mountain of homework papers at her desk, crying comically as friends wave outside the window."
+    },
+    {
+      "ko": "가지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't go",
+      "sora": "worried",
+      "prompt": "Kkachi the magpie clings desperately to the girl's leg as she tries to leave the apartment with her coat on, comedic.",
+      "kkachi": true
+    },
+    {
+      "ko": "가자!",
+      "hl": "자!",
+      "en": "Let's go!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie run out the front door together, both pointing forward, full of energy.",
+      "kkachi": true
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "sada",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "사다",
+    "en": "to buy"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "사요",
+      "hl": "요",
+      "en": "I buy",
+      "sora": "happy",
+      "prompt": "The girl happily hands money to a street food vendor and receives a fish-shaped bungeoppang."
+    },
+    {
+      "ko": "샀어요",
+      "hl": "어요",
+      "en": "I bought it",
+      "sora": "happy",
+      "prompt": "The girl proudly shows off a huge stack of shopping bags in a busy Myeongdong street, arms full."
+    },
+    {
+      "ko": "살 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to buy it",
+      "sora": "determined",
+      "prompt": "The girl stands at a store entrance holding her wallet up high like a sword, ready to shop, eyes sparkling."
+    },
+    {
+      "ko": "사고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to buy it",
+      "sora": "surprised",
+      "prompt": "The girl stares longingly through a shop window at a giant plush toy, drooling a little, comedic."
+    },
+    {
+      "ko": "못 사요",
+      "hl": "못",
+      "en": "I can't buy it",
+      "sora": "worried",
+      "prompt": "The girl opens her wallet and only a moth flies out, while she looks at an expensive price tag, comedic."
+    },
+    {
+      "ko": "사지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't buy it",
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie blocks a shop counter with its wings while the girl tries to buy a fifth identical plush toy.",
+      "kkachi": true
+    },
+    {
+      "ko": "사자!",
+      "hl": "자!",
+      "en": "Let's buy it!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie both point excitedly at a shiny new rice cooker in a store, cheering.",
+      "kkachi": true
+    }
+  ]
+}

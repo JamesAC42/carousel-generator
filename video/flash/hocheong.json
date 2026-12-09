@@ -1,0 +1,54 @@
+{
+  "slug": "hocheong",
+  "mode": "list",
+  "title": "What to call people in Korean",
+  "intro": "What to call people in Korean, so you don't sound rude.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.12,
+  "outro": "Comment 언니 for part 2",
+  "outroSay": "Want part two? Comment below.",
+  "items": [
+    {
+      "label": "Older guy (if you're a girl)",
+      "ko": "오빠",
+      "en": "oppa",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a cute sweater, calling out to a taller older guy friend who is carrying her heavy boxes."
+    },
+    {
+      "label": "Older girl (if you're a girl)",
+      "ko": "언니",
+      "en": "unnie",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a matching outfit with an older girl friend, both taking a selfie at a cafe."
+    },
+    {
+      "label": "Someone above you at school or work",
+      "ko": "선배",
+      "en": "sunbae",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a university hoodie, bowing slightly to an older student in the campus library."
+    },
+    {
+      "label": "A shop or restaurant owner",
+      "ko": "사장님",
+      "en": "boss / owner",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a casual jacket, calling to a friendly restaurant owner behind a grill."
+    },
+    {
+      "label": "A middle-aged man",
+      "ko": "아저씨",
+      "en": "ajusshi",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a raincoat, asking a middle-aged taxi driver something through the window."
+    },
+    {
+      "label": "The auntie at a restaurant",
+      "ko": "이모",
+      "en": "imo (auntie)",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a hoodie, sitting at a small Korean restaurant table, raising her hand to call a smiling middle-aged server."
+    }
+  ]
+}

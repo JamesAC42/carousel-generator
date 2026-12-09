@@ -1,0 +1,69 @@
+{
+  "slug": "hada",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "하다",
+    "en": "to do"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "해요",
+      "hl": "요",
+      "en": "I do",
+      "sora": "neutral",
+      "prompt": "The girl calmly does stretching exercises on a yoga mat in her room."
+    },
+    {
+      "ko": "했어요",
+      "hl": "어요",
+      "en": "I did",
+      "sora": "happy",
+      "prompt": "The girl proudly holds up a finished homework notebook covered in gold star stickers."
+    },
+    {
+      "ko": "할 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to do it",
+      "sora": "determined",
+      "prompt": "The girl ties a headband around her forehead, rolling up her sleeves in front of a huge pile of dishes, determined."
+    },
+    {
+      "ko": "하고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to do it",
+      "sora": "surprised",
+      "prompt": "The girl stares longingly at people dancing K-pop choreography in a dance studio window."
+    },
+    {
+      "ko": "못 해요",
+      "hl": "못",
+      "en": "I can't do it",
+      "sora": "worried",
+      "prompt": "The girl is tangled up in a knot on a yoga mat, completely stuck, sweating, comedic."
+    },
+    {
+      "ko": "하지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't do it",
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie frantically waves its wings to stop the girl, who is about to press a big red button on a machine.",
+      "kkachi": true
+    },
+    {
+      "ko": "하자!",
+      "hl": "자!",
+      "en": "Let's do it!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie high-five in front of a whiteboard full of plans, both fired up.",
+      "kkachi": true
+    }
+  ]
+}
