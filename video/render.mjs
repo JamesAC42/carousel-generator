@@ -17,7 +17,7 @@ import path from 'path';
 const [sceneFile, outFile = 'out/lesson.mp4'] = process.argv.slice(2);
 // RENDER_COMPOSITION=BuildSentence renders a "build the sentence" video (scripts/make-build.mjs sets it).
 const compositionId = process.env.RENDER_COMPOSITION || 'LessonVideo';
-const propName = compositionId === 'BuildSentence' ? 'video' : 'scene';
+const propName = ['LessonVideo', 'Thumbnail'].includes(compositionId) ? 'scene' : 'video';
 const inputProps = sceneFile ? { [propName]: JSON.parse(fs.readFileSync(sceneFile, 'utf8')) } : undefined;
 const browserExecutable = process.env.CHROME_PATH || null;
 

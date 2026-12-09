@@ -7,6 +7,8 @@ import sample from './sample-scene.json';
 import { BuildSentence } from './build/BuildSentence';
 import type { BuildVideo } from './build/types';
 import buildSample from '../build/seagull.json';
+import { Flash } from './flash/Flash';
+import type { FlashVideo } from './flash/types';
 
 const FPS = 30;
 
@@ -38,6 +40,16 @@ export const Root: React.FC = () => (<>
     fps={FPS}
     durationInFrames={FPS * 10}
     defaultProps={{ video: buildSample as unknown as BuildVideo }}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props.video.duration ?? 10) * FPS) })}
+  />
+  <Composition
+    id="Flash"
+    component={Flash}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={FPS * 10}
+    defaultProps={{ video: { slug: 'sample', mode: 'list', title: 'Sample', items: [{ ko: '안녕', en: 'hi' }] } as FlashVideo }}
     calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props.video.duration ?? 10) * FPS) })}
   />
 </>);

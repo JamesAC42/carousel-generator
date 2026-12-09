@@ -1,0 +1,69 @@
+{
+  "slug": "meokda",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "먹다",
+    "en": "to eat"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-1.mp3",
+  "musicVolume": 0.55,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "먹어요",
+      "hl": "어요",
+      "en": "I eat",
+      "sora": "happy",
+      "prompt": "The girl happily eats a big spoonful of rice from a bowl at a small table, cheeks puffed."
+    },
+    {
+      "ko": "먹었어요",
+      "hl": "었어요",
+      "en": "I ate",
+      "sora": "happy",
+      "prompt": "The girl leans back in her chair with a blissful, dreamy face and a grain of rice on her cheek, next to a tall tower of empty bowls. Her hands rest on the table. Comedic."
+    },
+    {
+      "ko": "먹을 거예요",
+      "hl": "을 거예요",
+      "en": "I'm going to eat",
+      "sora": "determined",
+      "prompt": "The girl sits at a table with a fork and knife raised, eyes sparkling, staring at a covered dish that is about to be opened."
+    },
+    {
+      "ko": "먹고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to eat",
+      "sora": "surprised",
+      "prompt": "The girl presses her face against a bakery window, drooling at the pastries inside, comedic."
+    },
+    {
+      "ko": "못 먹어요",
+      "hl": "못",
+      "en": "I can't eat it",
+      "sora": "worried",
+      "prompt": "The girl's face is bright red and teary after one bite of very spicy red tteokbokki, steam coming from her ears, comedic."
+    },
+    {
+      "ko": "먹지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't eat it",
+      "kkachi": true,
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie stands guard in front of a strawberry cake on a table, wings spread to block it, while the girl sneaks toward it with a fork."
+    },
+    {
+      "ko": "먹자!",
+      "hl": "자!",
+      "en": "Let's eat!",
+      "kkachi": true,
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie sit side by side at a table with a big bowl of bibimbap, both cheering with spoons raised."
+    }
+  ]
+}

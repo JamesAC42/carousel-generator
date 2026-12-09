@@ -9,11 +9,12 @@
 // 4. Renders BuildSentence to out/build/<slug>.mp4 (and a cover, out/build/<slug>.jpg).
 //
 // Flags: --no-render (stop after the timed JSON), --redraw <scene> (draw that scene again).
-// Env: BUILD_VOICE (ElevenLabs voice id), BUILD_TTS_MODEL, OPENAI_IMAGE_MODEL.
+// Env: BUILD_VOICE (ElevenLabs voice id), BUILD_TTS_MODEL, OPENAI_IMAGE_MODEL, OPENAI_IMAGE_QUALITY (or imageModel / imageQuality in the json).
 import './env.mjs';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
 import { execFileSync } from 'child_process';
 
 const args = process.argv.slice(2);
@@ -27,7 +28,11 @@ fs.mkdirSync(dir, { recursive: true });
 
 const VOICE = process.env.BUILD_VOICE || video.voice || 'iP95p4xoKVk53GoZ742B'; // "Chris": calm, dry narrator
 const TTS_MODEL = process.env.BUILD_TTS_MODEL || 'eleven_v4';
-const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2';
+// gpt-image-2.5-flare at low quality with 512px references looks the same as gpt-image-2 medium in these panels
+// and costs about a sixth as much (~$0.01 a panel against ~$0.06, Dec 2026 prices).
+const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || video.imageModel || 'gpt-image-2.5-flare';
+const IMAGE_QUALITY = process.env.OPENAI_IMAGE_QUALITY || video.imageQuality || 'low';
+const REF_MAX = 512; // references are shrunk to this many pixels on the long side: they only need to show the character
 const ELEVEN = { 'xi-api-key': process.env.ELEVENLABS_API_KEY || 'proxy' };
 const OPENAI = { Authorization: `Bearer ${process.env.OPENAI_API_KEY || 'proxy'}` };
 
@@ -82,11 +87,12 @@ async function draw(key, art) {
     : ' No magpie, no penguin, no mascot bird in this panel.';
   form.append('prompt', `${STYLE.text}${video.style === 'manga' ? kkachi : ''} ${art.prompt}`);
   form.append('size', art.shape === 'wide' ? '1536x1024' : art.shape === 'square' ? '1024x1024' : '1024x1536');
-  form.append('quality', 'medium');
+  form.append('quality', IMAGE_QUALITY);
   // art.refs: extra references, e.g. an earlier scene so a creature or room stays the same
   for (const ref of [...(art.sora ? [`build/refs/sora-${art.sora}.png`] : STYLE.refs), ...(art.kkachi ? ['build/refs/kkachi-manga.jpg'] : []), ...(art.refs ?? [])]) {
-    const ext = path.extname(ref).slice(1).replace('jpg', 'jpeg');
-    form.append('image[]', new Blob([fs.readFileSync(path.join(PUB, ref))], { type: `image/${ext}` }), path.basename(ref));
+    const small = path.join(os.tmpdir(), `ref${REF_MAX}-${ref.replace(/[\/]/g, '_')}.png`);
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', path.join(PUB, ref), '-vf', `scale=${REF_MAX}:${REF_MAX}:force_original_aspect_ratio=decrease`, small]);
+    form.append('image[]', new Blob([fs.readFileSync(small)], { type: 'image/png' }), `${path.basename(ref)}.png`);
   }
   const res = await ok(await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: OPENAI, body: form }));
   const png = path.join(dir, `${key}.png`);

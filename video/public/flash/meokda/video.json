@@ -1,0 +1,188 @@
+{
+  "slug": "meokda",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "먹다",
+    "en": "to eat"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-1.mp3",
+  "musicVolume": 0.55,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "먹어요",
+      "hl": "어요",
+      "en": "I eat",
+      "sora": "happy",
+      "prompt": "The girl happily eats a big spoonful of rice from a bowl at a small table, cheeks puffed.",
+      "image": "flash/meokda/item-1.jpg",
+      "start": 2.786,
+      "end": 4.969,
+      "audio": [
+        {
+          "src": "flash/meokda/vo-c42b1c1560.mp3",
+          "at": 2.826
+        }
+      ]
+    },
+    {
+      "ko": "먹었어요",
+      "hl": "었어요",
+      "en": "I ate",
+      "sora": "happy",
+      "prompt": "The girl leans back in her chair with a blissful, dreamy face and a grain of rice on her cheek, next to a tall tower of empty bowls. Her hands rest on the table. Comedic.",
+      "image": "flash/meokda/item-2.jpg",
+      "start": 4.969,
+      "end": 7.152,
+      "audio": [
+        {
+          "src": "flash/meokda/vo-4271b20b53.mp3",
+          "at": 5.009
+        }
+      ]
+    },
+    {
+      "ko": "먹을 거예요",
+      "hl": "을 거예요",
+      "en": "I'm going to eat",
+      "sora": "determined",
+      "prompt": "The girl sits at a table with a fork and knife raised, eyes sparkling, staring at a covered dish that is about to be opened.",
+      "image": "flash/meokda/item-3.jpg",
+      "start": 7.152,
+      "end": 9.334,
+      "audio": [
+        {
+          "src": "flash/meokda/vo-4f21a88308.mp3",
+          "at": 7.192
+        }
+      ]
+    },
+    {
+      "ko": "먹고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to eat",
+      "sora": "surprised",
+      "prompt": "The girl presses her face against a bakery window, drooling at the pastries inside, comedic.",
+      "image": "flash/meokda/item-4.jpg",
+      "start": 9.334,
+      "end": 11.517,
+      "audio": [
+        {
+          "src": "flash/meokda/vo-5c424905a6.mp3",
+          "at": 9.373999999999999
+        }
+      ]
+    },
+    {
+      "ko": "못 먹어요",
+      "hl": "못",
+      "en": "I can't eat it",
+      "sora": "worried",
+      "prompt": "The girl's face is bright red and teary after one bite of very spicy red tteokbokki, steam coming from her ears, comedic.",
+      "image": "flash/meokda/item-5.jpg",
+      "start": 11.517,
+      "end": 13.7,
+      "audio": [
+        {
+          "src": "flash/meokda/vo-153eef2fe1.mp3",
+          "at": 11.556999999999999
+        }
+      ]
+    },
+    {
+      "ko": "먹지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't eat it",
+      "kkachi": true,
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie stands guard in front of a strawberry cake on a table, wings spread to block it, while the girl sneaks toward it with a fork.",
+      "image": "flash/meokda/item-6.jpg",
+      "start": 13.7,
+      "end": 15.882,
+      "audio": [
+        {
+          "src": "flash/meokda/vo-58fcdebd60.mp3",
+          "at": 13.739999999999998
+        }
+      ]
+    },
+    {
+      "ko": "먹자!",
+      "hl": "자!",
+      "en": "Let's eat!",
+      "kkachi": true,
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie sit side by side at a table with a big bowl of bibimbap, both cheering with spoons raised.",
+      "image": "flash/meokda/item-7.jpg",
+      "start": 15.882,
+      "end": 18.065,
+      "audio": [
+        {
+          "src": "flash/meokda/vo-98665b841d.mp3",
+          "at": 15.921999999999999
+        }
+      ]
+    }
+  ],
+  "beats": [
+    0.604,
+    1.138,
+    1.695,
+    2.229,
+    2.786,
+    3.32,
+    3.878,
+    4.412,
+    4.969,
+    5.526,
+    6.06,
+    6.594,
+    7.152,
+    7.686,
+    8.243,
+    8.8,
+    9.334,
+    9.868,
+    10.426,
+    10.96,
+    11.517,
+    12.051,
+    12.608,
+    13.142,
+    13.7,
+    14.234,
+    14.791,
+    15.325,
+    15.882,
+    16.417,
+    16.974,
+    17.508,
+    18.065,
+    18.599,
+    19.156,
+    19.691,
+    20.248,
+    20.782,
+    21.339,
+    21.873,
+    22.43,
+    22.965,
+    23.522,
+    24.056,
+    24.613,
+    25.147
+  ],
+  "introAudio": [
+    {
+      "src": "flash/meokda/vo-034a384b26.mp3",
+      "at": 0.1
+    }
+  ],
+  "outroStart": 18.065,
+  "duration": 22.43
+}

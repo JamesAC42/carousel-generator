@@ -94,3 +94,15 @@ See `build/subway.json` and the batch scripts (`bangs`, `microwave`, `popular`, 
   in-between sentences don't have to be correct Korean (that's the point of the fixes), but every
   claim the narrator makes does.
 - Plain copy. No "let's dive in", no AI-sounding lines.
+
+## Image cost
+
+Panels are drawn with `gpt-image-2.5-flare` at `low` quality, and the reference images are shrunk to 512px first. In side-by-side tests this looked the same as `gpt-image-2` at medium, at about $0.01 a panel instead of $0.06 (December 2026 prices). Set `OPENAI_IMAGE_MODEL` / `OPENAI_IMAGE_QUALITY`, or `imageModel` / `imageQuality` in the json, to change it. Nano Banana 3 costs about $0.05 a panel once its thinking tokens are counted, so it isn't the cheaper option.
+
+## Flash videos (`scripts/make-flash.mjs`, composition `Flash`)
+
+These are short list videos, written as `flash/<slug>.json` (see `src/flash/types.ts`):
+- `mode: "beat"`: one verb and its forms, cut hard to a music beat. Beat times come from librosa (`pip install librosa`); each form lasts `beatsPerItem` beats, and the part that changed (`hl`) is shown in red.
+- `mode: "list"`: one list, with the character in a new outfit for each item, paced by the narration (an English `label`, then the Korean).
+
+Both open on a grid of every picture and end on a recap card. Run `node scripts/make-flash.mjs flash/meokda.json` to make one.
