@@ -95,8 +95,14 @@ if (video.mode === 'beat') {
     const py = `import librosa,json,sys\ny,sr=librosa.load(sys.argv[1])\nt,b=librosa.beat.beat_track(y=y,sr=sr,units='time')\nprint(json.dumps([round(float(x),3) for x in b]))`;
     video.beats = JSON.parse(execFileSync('python3', ['-c', py, path.join(PUB, video.music)]).toString());
   }
-  const B = video.beats, per = video.beatsPerItem ?? 4, intro = video.introBeats ?? 4;
-  if (video.intro) { const a = await tts(video.intro, 'en'); video.introAudio = [{ src: a.src, at: 0.1 }]; }
+  const B = video.beats, per = video.beatsPerItem ?? 4;
+  let intro = video.introBeats ?? 4;
+  if (video.intro) {
+    const a = await tts(video.intro, 'en');
+    video.introAudio = [{ src: a.src, at: 0.1 }];
+    // leave a breath (about 0.6s) after the intro line before the first form, rounded up to the next half bar
+    while (B[intro] < 0.1 + a.len + 0.6) intro += 2;
+  }
   for (const [i, it] of video.items.entries()) {
     it.start = B[intro + i * per];
     it.end = B[intro + (i + 1) * per];

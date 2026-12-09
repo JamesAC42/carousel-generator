@@ -21,12 +21,12 @@
       "sora": "happy",
       "prompt": "The girl happily eats a big spoonful of rice from a bowl at a small table, cheeks puffed.",
       "image": "flash/meokda/item-1.jpg",
-      "start": 3.042,
-      "end": 5.457,
+      "start": 4.249,
+      "end": 6.641,
       "audio": [
         {
           "src": "flash/meokda/vo-84c902a2d3.mp3",
-          "at": 3.082
+          "at": 4.289
         }
       ]
     },
@@ -37,12 +37,12 @@
       "sora": "happy",
       "prompt": "The girl leans back in her chair with a blissful, dreamy face and a grain of rice on her cheek, next to a tall tower of empty bowls. Her hands rest on the table. Comedic.",
       "image": "flash/meokda/item-2.jpg",
-      "start": 5.457,
-      "end": 7.848,
+      "start": 6.641,
+      "end": 9.056,
       "audio": [
         {
           "src": "flash/meokda/vo-bc86c9aa00.mp3",
-          "at": 5.497
+          "at": 6.681
         }
       ]
     },
@@ -53,12 +53,12 @@
       "sora": "determined",
       "prompt": "The girl sits at a table with a fork and knife raised, eyes sparkling, staring at a covered dish that is about to be opened.",
       "image": "flash/meokda/item-3.jpg",
-      "start": 7.848,
-      "end": 10.263,
+      "start": 9.056,
+      "end": 11.447,
       "audio": [
         {
           "src": "flash/meokda/vo-365a791b3d.mp3",
-          "at": 7.888
+          "at": 9.095999999999998
         }
       ]
     },
@@ -69,12 +69,12 @@
       "sora": "surprised",
       "prompt": "The girl presses her face against a bakery window, drooling at the pastries inside, comedic.",
       "image": "flash/meokda/item-4.jpg",
-      "start": 10.263,
-      "end": 12.655,
+      "start": 11.447,
+      "end": 13.862,
       "audio": [
         {
           "src": "flash/meokda/vo-74f3143dc5.mp3",
-          "at": 10.302999999999999
+          "at": 11.486999999999998
         }
       ]
     },
@@ -85,12 +85,12 @@
       "sora": "worried",
       "prompt": "The girl's face is bright red and teary after one bite of very spicy red tteokbokki, steam coming from her ears, comedic.",
       "image": "flash/meokda/item-5.jpg",
-      "start": 12.655,
-      "end": 15.047,
+      "start": 13.862,
+      "end": 16.254,
       "audio": [
         {
           "src": "flash/meokda/vo-34cc0c584e.mp3",
-          "at": 12.694999999999999
+          "at": 13.902
         }
       ]
     },
@@ -102,12 +102,12 @@
       "sora": "scheming",
       "prompt": "Kkachi the magpie stands guard in front of a strawberry cake on a table, wings spread to block it, while the girl sneaks toward it with a fork.",
       "image": "flash/meokda/item-6.jpg",
-      "start": 15.047,
-      "end": 17.461,
+      "start": 16.254,
+      "end": 18.646,
       "audio": [
         {
           "src": "flash/meokda/vo-aa8391998e.mp3",
-          "at": 15.087
+          "at": 16.294
         }
       ]
     },
@@ -119,12 +119,12 @@
       "sora": "happy",
       "prompt": "The girl and Kkachi the magpie sit side by side at a table with a big bowl of bibimbap, both cheering with spoons raised.",
       "image": "flash/meokda/item-7.jpg",
-      "start": 17.461,
-      "end": 19.853,
+      "start": 18.646,
+      "end": 21.06,
       "audio": [
         {
           "src": "flash/meokda/vo-c552a0a366.mp3",
-          "at": 17.500999999999998
+          "at": 18.686
         }
       ]
     }
@@ -184,6 +184,6 @@
       "at": 0.1
     }
   ],
-  "outroStart": 19.853,
-  "duration": 24.66
+  "outroStart": 21.06,
+  "duration": 25.844
 }
