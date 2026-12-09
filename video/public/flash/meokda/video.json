@@ -7,8 +7,8 @@
     "en": "to eat"
   },
   "intro": "One Korean verb, seven ways to use it.",
-  "music": "music/beat-1.mp3",
-  "musicVolume": 0.55,
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
   "beatsPerItem": 4,
   "introBeats": 4,
   "outroBeats": 8,
@@ -21,12 +21,12 @@
       "sora": "happy",
       "prompt": "The girl happily eats a big spoonful of rice from a bowl at a small table, cheeks puffed.",
       "image": "flash/meokda/item-1.jpg",
-      "start": 2.786,
-      "end": 4.969,
+      "start": 3.042,
+      "end": 5.457,
       "audio": [
         {
-          "src": "flash/meokda/vo-c42b1c1560.mp3",
-          "at": 2.826
+          "src": "flash/meokda/vo-84c902a2d3.mp3",
+          "at": 3.082
         }
       ]
     },
@@ -37,12 +37,12 @@
       "sora": "happy",
       "prompt": "The girl leans back in her chair with a blissful, dreamy face and a grain of rice on her cheek, next to a tall tower of empty bowls. Her hands rest on the table. Comedic.",
       "image": "flash/meokda/item-2.jpg",
-      "start": 4.969,
-      "end": 7.152,
+      "start": 5.457,
+      "end": 7.848,
       "audio": [
         {
-          "src": "flash/meokda/vo-4271b20b53.mp3",
-          "at": 5.009
+          "src": "flash/meokda/vo-bc86c9aa00.mp3",
+          "at": 5.497
         }
       ]
     },
@@ -53,12 +53,12 @@
       "sora": "determined",
       "prompt": "The girl sits at a table with a fork and knife raised, eyes sparkling, staring at a covered dish that is about to be opened.",
       "image": "flash/meokda/item-3.jpg",
-      "start": 7.152,
-      "end": 9.334,
+      "start": 7.848,
+      "end": 10.263,
       "audio": [
         {
-          "src": "flash/meokda/vo-4f21a88308.mp3",
-          "at": 7.192
+          "src": "flash/meokda/vo-365a791b3d.mp3",
+          "at": 7.888
         }
       ]
     },
@@ -69,12 +69,12 @@
       "sora": "surprised",
       "prompt": "The girl presses her face against a bakery window, drooling at the pastries inside, comedic.",
       "image": "flash/meokda/item-4.jpg",
-      "start": 9.334,
-      "end": 11.517,
+      "start": 10.263,
+      "end": 12.655,
       "audio": [
         {
-          "src": "flash/meokda/vo-5c424905a6.mp3",
-          "at": 9.373999999999999
+          "src": "flash/meokda/vo-74f3143dc5.mp3",
+          "at": 10.302999999999999
         }
       ]
     },
@@ -85,12 +85,12 @@
       "sora": "worried",
       "prompt": "The girl's face is bright red and teary after one bite of very spicy red tteokbokki, steam coming from her ears, comedic.",
       "image": "flash/meokda/item-5.jpg",
-      "start": 11.517,
-      "end": 13.7,
+      "start": 12.655,
+      "end": 15.047,
       "audio": [
         {
-          "src": "flash/meokda/vo-153eef2fe1.mp3",
-          "at": 11.556999999999999
+          "src": "flash/meokda/vo-34cc0c584e.mp3",
+          "at": 12.694999999999999
         }
       ]
     },
@@ -102,12 +102,12 @@
       "sora": "scheming",
       "prompt": "Kkachi the magpie stands guard in front of a strawberry cake on a table, wings spread to block it, while the girl sneaks toward it with a fork.",
       "image": "flash/meokda/item-6.jpg",
-      "start": 13.7,
-      "end": 15.882,
+      "start": 15.047,
+      "end": 17.461,
       "audio": [
         {
-          "src": "flash/meokda/vo-58fcdebd60.mp3",
-          "at": 13.739999999999998
+          "src": "flash/meokda/vo-aa8391998e.mp3",
+          "at": 15.087
         }
       ]
     },
@@ -119,70 +119,71 @@
       "sora": "happy",
       "prompt": "The girl and Kkachi the magpie sit side by side at a table with a big bowl of bibimbap, both cheering with spoons raised.",
       "image": "flash/meokda/item-7.jpg",
-      "start": 15.882,
-      "end": 18.065,
+      "start": 17.461,
+      "end": 19.853,
       "audio": [
         {
-          "src": "flash/meokda/vo-98665b841d.mp3",
-          "at": 15.921999999999999
+          "src": "flash/meokda/vo-c552a0a366.mp3",
+          "at": 17.500999999999998
         }
       ]
     }
   ],
   "beats": [
-    0.604,
-    1.138,
-    1.695,
-    2.229,
-    2.786,
-    3.32,
-    3.878,
-    4.412,
-    4.969,
-    5.526,
+    0.65,
+    1.254,
+    1.858,
+    2.461,
+    3.042,
+    3.646,
+    4.249,
+    4.853,
+    5.457,
     6.06,
-    6.594,
-    7.152,
-    7.686,
-    8.243,
-    8.8,
-    9.334,
-    9.868,
-    10.426,
-    10.96,
-    11.517,
+    6.641,
+    7.245,
+    7.848,
+    8.452,
+    9.056,
+    9.66,
+    10.263,
+    10.867,
+    11.447,
     12.051,
-    12.608,
-    13.142,
-    13.7,
-    14.234,
-    14.791,
-    15.325,
-    15.882,
-    16.417,
-    16.974,
-    17.508,
+    12.655,
+    13.259,
+    13.862,
+    14.443,
+    15.047,
+    15.65,
+    16.254,
+    16.858,
+    17.461,
     18.065,
-    18.599,
-    19.156,
-    19.691,
-    20.248,
-    20.782,
-    21.339,
-    21.873,
-    22.43,
-    22.965,
-    23.522,
+    18.646,
+    19.249,
+    19.853,
+    20.457,
+    21.06,
+    21.641,
+    22.245,
+    22.848,
+    23.452,
     24.056,
-    24.613,
-    25.147
+    24.66,
+    25.263,
+    25.844,
+    26.448,
+    27.051,
+    27.655,
+    28.259
   ],
   "introAudio": [
     {
-      "src": "flash/meokda/vo-034a384b26.mp3",
+      "src": "flash/meokda/vo-222956e03a.mp3",
       "at": 0.1
     }
   ],
-  "outroStart": 18.065,
-  "duration": 22.43
+  "outroStart": 19.853,
+  "duration": 24.66
 }

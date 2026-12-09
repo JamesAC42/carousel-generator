@@ -21,7 +21,7 @@ fs.mkdirSync(dir, { recursive: true });
 
 const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || video.imageModel || 'gpt-image-2.5-flare';
 const IMAGE_QUALITY = process.env.OPENAI_IMAGE_QUALITY || video.imageQuality || 'low';
-const VOICE = process.env.FLASH_VOICE || video.voice || 'cgSgspJ2msm6clMCkdW9'; // Jessica
+const VOICE = process.env.FLASH_VOICE || video.voice || 'PStJ2DzQnh8zxG5PDf1s'; // Lyan: warm, casual (James's pick, Dec 9)
 const OPENAI = { Authorization: `Bearer ${process.env.OPENAI_API_KEY || 'proxy'}` };
 const ELEVEN = { 'xi-api-key': process.env.ELEVENLABS_API_KEY || 'proxy' };
 

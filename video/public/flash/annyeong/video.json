@@ -14,18 +14,18 @@
       "sora": "happy",
       "prompt": "Instead of her usual hanbok, the girl wears a big cozy hoodie, jeans and sneakers. She waves casually at a friend on a street corner, relaxed.",
       "image": "flash/annyeong/item-1.jpg",
-      "start": 3.739184,
+      "start": 4.000408,
       "audio": [
         {
-          "src": "flash/annyeong/vo-b7c42c0d05.mp3",
-          "at": 4.039184
+          "src": "flash/annyeong/vo-d7bbe4944d.mp3",
+          "at": 4.300408
         },
         {
-          "src": "flash/annyeong/vo-b7f72134f0.mp3",
-          "at": 5.096735
+          "src": "flash/annyeong/vo-529f1d2953.mp3",
+          "at": 5.697551
         }
       ],
-      "end": 6.863265999999999
+      "end": 7.437958999999999
     },
     {
       "label": "To someone older",
@@ -34,18 +34,18 @@
       "sora": "neutral",
       "prompt": "The girl wears her cream jeogori and slate-blue chima hanbok and bows politely to a kind grandmother in a neighborhood alley.",
       "image": "flash/annyeong/item-2.jpg",
-      "start": 6.863265999999999,
+      "start": 7.437958999999999,
       "audio": [
         {
-          "src": "flash/annyeong/vo-e74a69320e.mp3",
-          "at": 7.163265999999999
+          "src": "flash/annyeong/vo-2809022362.mp3",
+          "at": 7.737958999999999
         },
         {
-          "src": "flash/annyeong/vo-600653054d.mp3",
-          "at": 8.560409
+          "src": "flash/annyeong/vo-ad794e81db.mp3",
+          "at": 9.187346999999999
         }
       ],
-      "end": 10.170205000000001
+      "end": 10.87551
     },
     {
       "label": "Meeting for the first time",
@@ -54,18 +54,18 @@
       "sora": "determined",
       "prompt": "Instead of her usual hanbok, the girl wears a neat navy business suit with a white blouse, holding a business card in both hands and bowing deeply in an office lobby, very serious.",
       "image": "flash/annyeong/item-3.jpg",
-      "start": 10.170205000000001,
+      "start": 10.87551,
       "audio": [
         {
-          "src": "flash/annyeong/vo-a1f3b2db76.mp3",
-          "at": 10.470205000000002
+          "src": "flash/annyeong/vo-9d255bcc3d.mp3",
+          "at": 11.175510000000001
         },
         {
-          "src": "flash/annyeong/vo-c311c70235.mp3",
-          "at": 12.180817000000001
+          "src": "flash/annyeong/vo-b477bc5a89.mp3",
+          "at": 13.382449000000001
         }
       ],
-      "end": 14.182450000000001
+      "end": 15.331837000000002
     },
     {
       "label": "On the phone",
@@ -74,18 +74,18 @@
       "sora": "neutral",
       "prompt": "Instead of her usual hanbok, the girl wears fuzzy pajamas with a sleep mask pushed up on her forehead, half asleep in bed, answering a ringing phone.",
       "image": "flash/annyeong/item-4.jpg",
-      "start": 14.182450000000001,
+      "start": 15.331837000000002,
       "audio": [
         {
-          "src": "flash/annyeong/vo-c5b19569cb.mp3",
-          "at": 14.482450000000002
+          "src": "flash/annyeong/vo-bb559ed9a4.mp3",
+          "at": 15.631837000000003
         },
         {
-          "src": "flash/annyeong/vo-8e9de35c5d.mp3",
-          "at": 15.513879000000001
+          "src": "flash/annyeong/vo-738d3b49a8.mp3",
+          "at": 16.689388
         }
       ],
-      "end": 16.940818
+      "end": 18.116327000000002
     },
     {
       "label": "Someone you haven't seen in ages",
@@ -94,18 +94,18 @@
       "sora": "surprised",
       "prompt": "Instead of her usual hanbok, the girl wears a puffy winter coat, scarf and beanie, running with open arms toward someone at an airport arrivals gate, tears of joy.",
       "image": "flash/annyeong/item-5.jpg",
-      "start": 16.940818,
+      "start": 18.116327000000002,
       "audio": [
         {
-          "src": "flash/annyeong/vo-0740ff5d42.mp3",
-          "at": 17.240818
+          "src": "flash/annyeong/vo-42a9672541.mp3",
+          "at": 18.416327000000003
         },
         {
-          "src": "flash/annyeong/vo-454e632a22.mp3",
-          "at": 19.787349
+          "src": "flash/annyeong/vo-f3e3a26aed.mp3",
+          "at": 21.197960000000002
         }
       ],
-      "end": 21.788982
+      "end": 23.121225000000003
     },
     {
       "label": "To customers, at work",
@@ -114,31 +114,31 @@
       "sora": "happy",
       "prompt": "Instead of her usual hanbok, the girl wears a cafe apron and a cap, standing behind a cafe counter, greeting customers with a big smile and both hands raised.",
       "image": "flash/annyeong/item-6.jpg",
-      "start": 21.788982,
+      "start": 23.121225000000003,
       "audio": [
         {
-          "src": "flash/annyeong/vo-930d3e13b1.mp3",
-          "at": 22.088982
+          "src": "flash/annyeong/vo-38a6facc97.mp3",
+          "at": 23.421225000000003
         },
         {
-          "src": "flash/annyeong/vo-59699dbdc2.mp3",
-          "at": 24.269798
+          "src": "flash/annyeong/vo-73f4c11214.mp3",
+          "at": 25.602041000000003
         },
         {
-          "src": "flash/annyeong/vo-29992b7804.mp3",
-          "at": 26.584084000000004
+          "src": "flash/annyeong/vo-aceb6361dc.mp3",
+          "at": 27.890204000000004
         }
       ],
-      "end": 25.984084000000003
+      "end": 27.290204000000003
     }
   ],
   "outroSay": "Want part two? Comment below.",
   "introAudio": [
     {
-      "src": "flash/annyeong/vo-370d52ef8d.mp3",
+      "src": "flash/annyeong/vo-8d82db048b.mp3",
       "at": 0.15
     }
   ],
-  "outroStart": 25.984084000000003,
-  "duration": 30.664900000000003
+  "outroStart": 27.290204000000003,
+  "duration": 32.07551
 }
