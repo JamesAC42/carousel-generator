@@ -1,0 +1,206 @@
+{
+  "slug": "sithere",
+  "style": "manga",
+  "voice": "PStJ2DzQnh8zxG5PDf1s",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "여기 앉아도 돼요?",
+    "en": "Can I sit here?"
+  },
+  "scenes": {
+    "cafe": {
+      "shape": "wide",
+      "image": "build/sithere/cafe.jpg",
+      "prompt": "Comedic: the girl stands frozen in a packed cafe holding a tray with a drink, every seat taken, a spotlight on one empty chair next to a stranger.",
+      "sora": "worried"
+    },
+    "enter": {
+      "shape": "wide",
+      "image": "build/sithere/enter.jpg",
+      "prompt": "The girl walks into a busy Korean cafe holding an iced coffee and a pastry on a tray.",
+      "sora": "happy"
+    },
+    "look": {
+      "shape": "square",
+      "image": "build/sithere/look.jpg",
+      "prompt": "Close-up: the girl scans the room, sweat drop, nervous.",
+      "sora": "worried"
+    },
+    "student": {
+      "shape": "tall",
+      "image": "build/sithere/student.jpg",
+      "prompt": "A calm Korean university student studying at a cafe table with a laptop, an empty chair across from him."
+    },
+    "ask": {
+      "shape": "wide",
+      "image": "build/sithere/ask.jpg",
+      "prompt": "The girl points at the empty chair across from the same student from the reference, asking politely.",
+      "sora": "neutral",
+      "refs": [
+        "build/sithere/student.jpg"
+      ]
+    },
+    "nod": {
+      "shape": "tall",
+      "image": "build/sithere/nod.jpg",
+      "prompt": "The same student from the reference smiles and gestures to the chair, welcoming.",
+      "refs": [
+        "build/sithere/student.jpg"
+      ]
+    },
+    "sit": {
+      "shape": "wide",
+      "image": "build/sithere/sit.jpg",
+      "prompt": "The girl sits happily with her drink and pastry, relieved, sparkles.",
+      "sora": "happy"
+    },
+    "kkchair": {
+      "shape": "tall",
+      "image": "build/sithere/kkchair.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi sits proudly on a tall cafe chair, feet dangling, sipping a tiny drink.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "cafe"
+      ],
+      "tokens": [
+        {
+          "id": "yeogi",
+          "ko": "여기",
+          "en": "here",
+          "kind": "pronoun"
+        },
+        {
+          "id": "v",
+          "ko": "앉아도",
+          "en": "even if I sit",
+          "kind": "verb"
+        },
+        {
+          "id": "ok",
+          "ko": "돼요?",
+          "en": "is it okay?",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "say": "How do you ask, Can I sit here, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "enter",
+        "look"
+      ],
+      "say": "Here are the words.| 여기, here. 앉다, to sit.",
+      "tokens": [
+        {
+          "id": "yeogi",
+          "ko": "여기",
+          "en": "here",
+          "kind": "pronoun"
+        },
+        {
+          "id": "v",
+          "ko": "앉다",
+          "en": "to sit",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "student",
+        "ask"
+      ],
+      "say": "Now the key part. To ask permission, Korean uses a pattern: 아도 돼요. Is it okay if I.| 앉아도 돼요?",
+      "tokens": [
+        {
+          "id": "yeogi",
+          "ko": "여기",
+          "en": "here",
+          "kind": "pronoun"
+        },
+        {
+          "id": "v",
+          "ko": "앉아도",
+          "en": "even if I sit",
+          "kind": "verb"
+        },
+        {
+          "id": "ok",
+          "ko": "돼요?",
+          "en": "is it okay?",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "-아도 돼요? = may I?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "nod",
+        "look"
+      ],
+      "say": "So the whole thing is, here, is it okay if I sit?| 여기 앉아도 돼요?",
+      "tokens": [
+        {
+          "id": "yeogi",
+          "ko": "여기",
+          "en": "here",
+          "kind": "pronoun"
+        },
+        {
+          "id": "v",
+          "ko": "앉아도",
+          "en": "even if I sit",
+          "kind": "verb"
+        },
+        {
+          "id": "ok",
+          "ko": "돼요?",
+          "en": "is it okay?",
+          "kind": "ending",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "sit",
+        "kkchair"
+      ],
+      "say": "And now you've said, 여기 앉아도 돼요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

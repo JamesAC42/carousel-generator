@@ -1,0 +1,207 @@
+{
+  "slug": "whatsgood",
+  "style": "manga",
+  "voice": "PStJ2DzQnh8zxG5PDf1s",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "뭐가 맛있어요?",
+    "en": "What's good here?"
+  },
+  "scenes": {
+    "menu": {
+      "shape": "wide",
+      "image": "build/whatsgood/menu.jpg",
+      "prompt": "Comedic: the girl sits at a Korean restaurant holding a gigantic menu taller than her, totally lost, tiny dot eyes.",
+      "sora": "surprised"
+    },
+    "sit": {
+      "shape": "wide",
+      "image": "build/whatsgood/sit.jpg",
+      "prompt": "The girl sits down at a cozy Korean restaurant table, excited and hungry.",
+      "sora": "happy"
+    },
+    "think": {
+      "shape": "square",
+      "image": "build/whatsgood/think.jpg",
+      "prompt": "Close-up: the girl taps her chin, thinking hard, many food thought bubbles.",
+      "sora": "neutral"
+    },
+    "owner": {
+      "shape": "tall",
+      "image": "build/whatsgood/owner.jpg",
+      "prompt": "A cheerful middle-aged Korean restaurant owner in an apron, arms crossed proudly."
+    },
+    "ask": {
+      "shape": "wide",
+      "image": "build/whatsgood/ask.jpg",
+      "prompt": "The girl asks the same owner from the reference a question, pointing at the menu, curious.",
+      "sora": "neutral",
+      "refs": [
+        "build/whatsgood/owner.jpg"
+      ]
+    },
+    "thumbs": {
+      "shape": "tall",
+      "image": "build/whatsgood/thumbs.jpg",
+      "prompt": "The same owner from the reference gives a big thumbs up, holding a steaming pot of kimchi stew.",
+      "refs": [
+        "build/whatsgood/owner.jpg"
+      ]
+    },
+    "eat": {
+      "shape": "wide",
+      "image": "build/whatsgood/eat.jpg",
+      "prompt": "The girl eats kimchi stew with rice, eyes sparkling, delighted.",
+      "sora": "happy"
+    },
+    "kkspoon": {
+      "shape": "tall",
+      "image": "build/whatsgood/kkspoon.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi holds a tiny spoon and taste-tests a bowl of stew like a serious food critic.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "menu"
+      ],
+      "tokens": [
+        {
+          "id": "mwo",
+          "ko": "뭐",
+          "en": "what",
+          "kind": "pronoun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "subject",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "v",
+          "ko": "맛있어요?",
+          "en": "is tasty?",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you ask, What's good here, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "sit",
+        "think"
+      ],
+      "say": "Here are the words.| 뭐, what. 맛있다, to be tasty.",
+      "tokens": [
+        {
+          "id": "mwo",
+          "ko": "뭐",
+          "en": "what",
+          "kind": "pronoun"
+        },
+        {
+          "id": "v",
+          "ko": "맛있다",
+          "en": "to be tasty",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "owner",
+        "ask"
+      ],
+      "say": "Now the particle. What is the thing that's tasty, so 뭐 gets| 가.",
+      "tokens": [
+        {
+          "id": "mwo",
+          "ko": "뭐",
+          "en": "what",
+          "kind": "pronoun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "subject",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "v",
+          "ko": "맛있다",
+          "en": "to be tasty",
+          "kind": "verb"
+        }
+      ],
+      "note": "가 = the subject"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "thumbs",
+        "think"
+      ],
+      "say": "Last, make it polite, and raise your voice to ask.| 맛있어요? What's tasty here?",
+      "tokens": [
+        {
+          "id": "mwo",
+          "ko": "뭐",
+          "en": "what",
+          "kind": "pronoun"
+        },
+        {
+          "id": "ga",
+          "ko": "가",
+          "en": "subject",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "v",
+          "ko": "맛있어요?",
+          "en": "is tasty?",
+          "kind": "verb"
+        }
+      ],
+      "note": "question = rising voice"
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "eat",
+        "kkspoon"
+      ],
+      "say": "And now you've said, 뭐가 맛있어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

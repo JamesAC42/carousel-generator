@@ -1,0 +1,206 @@
+{
+  "slug": "togo",
+  "style": "manga",
+  "voice": "PStJ2DzQnh8zxG5PDf1s",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "이거 포장해 주세요.",
+    "en": "This to go, please."
+  },
+  "scenes": {
+    "stack": {
+      "shape": "wide",
+      "image": "build/togo/stack.jpg",
+      "prompt": "Comedic: the girl at a bakery counter tries to carry ten pastries in her bare arms, wobbling, pastries falling.",
+      "sora": "surprised"
+    },
+    "bakery": {
+      "shape": "wide",
+      "image": "build/togo/bakery.jpg",
+      "prompt": "The girl looks at a glass case full of cute Korean bakery pastries, delighted.",
+      "sora": "happy"
+    },
+    "choose": {
+      "shape": "square",
+      "image": "build/togo/choose.jpg",
+      "prompt": "Close-up: the girl points at a strawberry cream bun behind glass.",
+      "sora": "happy"
+    },
+    "baker": {
+      "shape": "tall",
+      "image": "build/togo/baker.jpg",
+      "prompt": "A friendly young Korean bakery worker in a white cap and apron behind the counter."
+    },
+    "ask": {
+      "shape": "wide",
+      "image": "build/togo/ask.jpg",
+      "prompt": "The girl points at a pastry and makes a carrying gesture toward the same worker from the reference.",
+      "sora": "neutral",
+      "refs": [
+        "build/togo/baker.jpg"
+      ]
+    },
+    "box": {
+      "shape": "tall",
+      "image": "build/togo/box.jpg",
+      "prompt": "The same worker from the reference places the pastry in a cute paper box and ties a ribbon.",
+      "refs": [
+        "build/togo/baker.jpg"
+      ]
+    },
+    "walk": {
+      "shape": "wide",
+      "image": "build/togo/walk.jpg",
+      "prompt": "The girl walks home hugging a pastry box, humming happily.",
+      "sora": "happy"
+    },
+    "kkbox": {
+      "shape": "tall",
+      "image": "build/togo/kkbox.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi peeks inside a small bakery box, eyes sparkling.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "stack"
+      ],
+      "tokens": [
+        {
+          "id": "igeo",
+          "ko": "이거",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "v",
+          "ko": "포장해",
+          "en": "pack",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "say": "How do you say, This to go, please, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "bakery",
+        "choose"
+      ],
+      "say": "Here are the words.| 이거, this. 포장하다, to pack, or to wrap to go.",
+      "tokens": [
+        {
+          "id": "igeo",
+          "ko": "이거",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "v",
+          "ko": "포장하다",
+          "en": "to pack",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "baker",
+        "ask"
+      ],
+      "say": "Now the key part. You want them to do it for you. So 포장하다 becomes 포장해, and you add 주다.| 포장해 주다.",
+      "tokens": [
+        {
+          "id": "igeo",
+          "ko": "이거",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "v",
+          "ko": "포장해",
+          "en": "pack",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주다",
+          "en": "for me",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "-해 주다 = do it for me"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "box",
+        "choose"
+      ],
+      "say": "Last, make it polite.| 주세요. Please.",
+      "tokens": [
+        {
+          "id": "igeo",
+          "ko": "이거",
+          "en": "this",
+          "kind": "pronoun"
+        },
+        {
+          "id": "v",
+          "ko": "포장해",
+          "en": "pack",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "walk",
+        "kkbox"
+      ],
+      "say": "And now you've said, 이거 포장해 주세요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

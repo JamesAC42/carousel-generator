@@ -39,7 +39,7 @@ async function ok(res) {
 }
 
 function small(ref) {
-  const out = path.join(os.tmpdir(), `ref512-${ref.replace(/[\\/]/g, '_')}.png`);
+  const out = path.join(os.tmpdir(), `ref512-${process.pid}-${Math.random().toString(36).slice(2)}.png`); // unique: parallel runs must not share it
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', path.join(PUB, ref), '-vf', 'scale=512:512:force_original_aspect_ratio=decrease', out]);
   return out;
 }
