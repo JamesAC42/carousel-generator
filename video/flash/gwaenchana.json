@@ -1,0 +1,47 @@
+{
+  "slug": "gwaenchana",
+  "mode": "list",
+  "title": "How to say are you okay in Korean",
+  "intro": "How to ask are you okay in Korean, and how to answer.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.12,
+  "outro": "Comment 괜찮아 for part 2",
+  "outroSay": "Want part two? Comment below.",
+  "items": [
+    {
+      "label": "To a friend",
+      "ko": "괜찮아?",
+      "en": "You okay?",
+      "sora": "worried",
+      "prompt": "Instead of her usual hanbok, the girl wears a hoodie, crouching to help a friend who tripped on the sidewalk."
+    },
+    {
+      "label": "Politely",
+      "ko": "괜찮아요?",
+      "en": "Are you okay?",
+      "sora": "worried",
+      "prompt": "Instead of her usual hanbok, the girl wears a cardigan and long skirt, offering a tissue to a classmate who is crying at a desk."
+    },
+    {
+      "label": "To an older stranger",
+      "ko": "괜찮으세요?",
+      "en": "Are you all right? (honorific)",
+      "sora": "worried",
+      "prompt": "Instead of her usual hanbok, the girl wears a coat, helping an elderly man pick up apples that spilled from his bag on the street."
+    },
+    {
+      "label": "I'm fine",
+      "ko": "괜찮아",
+      "en": "I'm fine",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a bandage on her forehead and a sports jersey with track pants, giving a shaky thumbs up after falling off a bicycle, comedic."
+    },
+    {
+      "label": "No thanks, formally",
+      "ko": "괜찮습니다",
+      "en": "I'm all right, thank you",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a business suit, politely declining a third glass of soda from her boss at a company dinner, hands raised."
+    }
+  ]
+}

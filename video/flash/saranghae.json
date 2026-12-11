@@ -1,0 +1,47 @@
+{
+  "slug": "saranghae",
+  "mode": "list",
+  "title": "How to say I love you in Korean",
+  "intro": "How to say I love you in Korean, depending on who it is.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.12,
+  "outro": "Comment 사랑해 for part 2",
+  "outroSay": "Want part two? Comment below.",
+  "items": [
+    {
+      "label": "To your crush",
+      "ko": "좋아해",
+      "en": "I like you",
+      "sora": "worried",
+      "prompt": "Instead of her usual hanbok, the girl wears a school uniform with a cardigan, blushing bright red and holding out a letter with both hands under a cherry blossom tree."
+    },
+    {
+      "label": "To your partner",
+      "ko": "사랑해",
+      "en": "I love you",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a cozy oversized sweater, making a finger heart with a warm smile at a cafe table for two."
+    },
+    {
+      "label": "To your parents",
+      "ko": "사랑해요",
+      "en": "I love you (polite)",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a neat dress and coat, hugging her smiling mother at the front door of a family home."
+    },
+    {
+      "label": "To your fans",
+      "ko": "사랑합니다",
+      "en": "I love you (formal)",
+      "sora": "determined",
+      "prompt": "Instead of her usual hanbok, the girl wears a sparkly idol stage outfit with a long-sleeve jacket and trousers, making a big heart with her arms on a concert stage, lights behind her."
+    },
+    {
+      "label": "After a long time apart",
+      "ko": "보고 싶었어",
+      "en": "I missed you",
+      "sora": "surprised",
+      "prompt": "Instead of her usual hanbok, the girl wears a winter parka and scarf, running toward someone at a train station with tears of joy."
+    }
+  ]
+}

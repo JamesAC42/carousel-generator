@@ -1,0 +1,48 @@
+{
+  "slug": "chukha",
+  "mode": "list",
+  "title": "How to say happy birthday in Korean",
+  "intro": "How to say happy birthday in Korean, depending on who it is.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.12,
+  "outro": "Comment 축하해 for part 2",
+  "outroSay": "Want part two? Comment below.",
+  "items": [
+    {
+      "label": "To a friend",
+      "ko": "생일 축하해!",
+      "en": "Happy birthday!",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a party hat and striped sweater, holding a birthday cake with candles for a friend."
+    },
+    {
+      "label": "Politely",
+      "ko": "생일 축하해요",
+      "en": "Happy birthday (polite)",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears an office cardigan, handing a small gift bag to a smiling coworker at her desk."
+    },
+    {
+      "label": "To your grandparents",
+      "ko": "생신 축하드려요",
+      "en": "Happy birthday (honorific)",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a formal pink hanbok, bowing deeply to her grandparents at a big family birthday table."
+    },
+    {
+      "label": "To a crowd",
+      "ko": "생일 축하합니다",
+      "en": "Happy birthday (formal)",
+      "sora": "determined",
+      "prompt": "Instead of her usual hanbok, the girl wears a smart blazer, leading a room of people singing with a microphone, a big banner with balloons behind her, no text."
+    },
+    {
+      "label": "Congrats in general",
+      "ko": "축하해!",
+      "en": "Congrats!",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a graduation gown and cap, throwing confetti with Kkachi the magpie.",
+      "kkachi": true
+    }
+  ]
+}
