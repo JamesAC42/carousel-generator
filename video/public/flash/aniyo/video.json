@@ -1,0 +1,125 @@
+{
+  "slug": "aniyo",
+  "mode": "list",
+  "title": "How to say no in Korean",
+  "intro": "How to say no in Korean, without sounding rude.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.12,
+  "outro": "Comment 아니요 for part 2",
+  "outroSay": "Want part two? Comment below.",
+  "items": [
+    {
+      "label": "To a friend",
+      "ko": "아니",
+      "en": "Nope",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a big hoodie, shaking her head at a friend offering her a weird-looking snack.",
+      "image": "flash/aniyo/item-1.jpg",
+      "start": 4.287755,
+      "audio": [
+        {
+          "src": "flash/aniyo/vo-d7bbe4944d.mp3",
+          "at": 4.587755
+        },
+        {
+          "src": "flash/aniyo/vo-3c9d9e3d22.mp3",
+          "at": 5.645306
+        }
+      ],
+      "end": 7.02
+    },
+    {
+      "label": "To anyone, politely",
+      "ko": "아니요",
+      "en": "No",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a cardigan, politely shaking her head to a cashier asking if she needs a bag.",
+      "image": "flash/aniyo/item-2.jpg",
+      "start": 7.02,
+      "audio": [
+        {
+          "src": "flash/aniyo/vo-a8f10fd8f2.mp3",
+          "at": 7.319999999999999
+        },
+        {
+          "src": "flash/aniyo/vo-318d44a9e1.mp3",
+          "at": 9.474694
+        }
+      ],
+      "end": 10.849388000000001
+    },
+    {
+      "label": "No thanks",
+      "ko": "괜찮아요",
+      "en": "I'm okay, thanks",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a cozy sweater, waving her hands politely as a restaurant auntie offers a second helping of rice.",
+      "image": "flash/aniyo/item-3.jpg",
+      "start": 10.849388000000001,
+      "audio": [
+        {
+          "src": "flash/aniyo/vo-8a0e3dd449.mp3",
+          "at": 11.149388000000002
+        },
+        {
+          "src": "flash/aniyo/vo-0db1c7efd4.mp3",
+          "at": 12.337551000000001
+        }
+      ],
+      "end": 14.051837000000003
+    },
+    {
+      "label": "Firm, to a friend",
+      "ko": "됐어",
+      "en": "I'm good / forget it",
+      "sora": "worried",
+      "prompt": "Instead of her usual hanbok, the girl wears a leather jacket and sunglasses, turning away from a friend with arms crossed, comedic.",
+      "image": "flash/aniyo/item-4.jpg",
+      "start": 14.051837000000003,
+      "audio": [
+        {
+          "src": "flash/aniyo/vo-c9c7c6422c.mp3",
+          "at": 14.351837000000003
+        },
+        {
+          "src": "flash/aniyo/vo-e9da7cd21e.mp3",
+          "at": 16.323674000000004
+        }
+      ],
+      "end": 17.776735000000006
+    },
+    {
+      "label": "I don't want to",
+      "ko": "싫어",
+      "en": "I don't want to",
+      "sora": "worried",
+      "prompt": "Instead of her usual hanbok, the girl wears pajamas, clinging to her bed while Kkachi the magpie tries to pull her out to go jogging, comedic.",
+      "kkachi": true,
+      "image": "flash/aniyo/item-5.jpg",
+      "start": 17.776735000000006,
+      "audio": [
+        {
+          "src": "flash/aniyo/vo-6a82aa8dce.mp3",
+          "at": 18.076735000000006
+        },
+        {
+          "src": "flash/aniyo/vo-52e63a81c9.mp3",
+          "at": 19.630613000000007
+        },
+        {
+          "src": "flash/aniyo/vo-aceb6361dc.mp3",
+          "at": 21.631429000000008
+        }
+      ],
+      "end": 21.031429000000006
+    }
+  ],
+  "introAudio": [
+    {
+      "src": "flash/aniyo/vo-11a8e5d8af.mp3",
+      "at": 0.15
+    }
+  ],
+  "outroStart": 21.031429000000006,
+  "duration": 25.895102000000005
+}

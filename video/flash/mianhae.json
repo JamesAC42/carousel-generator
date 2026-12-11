@@ -1,0 +1,47 @@
+{
+  "slug": "mianhae",
+  "mode": "list",
+  "title": "How to say sorry in Korean",
+  "intro": "How to say sorry in Korean, depending on who it is.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.12,
+  "outro": "Comment 미안해 for part 2",
+  "outroSay": "Want part two? Comment below.",
+  "items": [
+    {
+      "label": "To a friend",
+      "ko": "미안해",
+      "en": "Sorry",
+      "sora": "worried",
+      "prompt": "Instead of her usual hanbok, the girl wears a hoodie, holding out a melting ice cream she accidentally dropped on her friend's shoe, apologetic."
+    },
+    {
+      "label": "To someone you know",
+      "ko": "미안해요",
+      "en": "I'm sorry",
+      "sora": "worried",
+      "prompt": "Instead of her usual hanbok, the girl wears a raincoat and rain boots, apologizing to a neighbor after splashing them with a puddle."
+    },
+    {
+      "label": "To your boss or a customer",
+      "ko": "죄송합니다",
+      "en": "I'm very sorry",
+      "sora": "worried",
+      "prompt": "Instead of her usual hanbok, the girl wears a cafe server's outfit: a plain white long-sleeve shirt, black trousers and a simple green apron. She bows deeply after spilling a drink on a cafe table, sweating."
+    },
+    {
+      "label": "Polite but softer",
+      "ko": "죄송해요",
+      "en": "I'm sorry (polite)",
+      "sora": "worried",
+      "prompt": "Instead of her usual hanbok, the girl wears a school uniform, arriving late to class out of breath and bowing to the teacher."
+    },
+    {
+      "label": "Squeezing past someone",
+      "ko": "실례합니다",
+      "en": "Excuse me",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a puffy winter coat, squeezing through a packed subway car with an awkward smile."
+    }
+  ]
+}

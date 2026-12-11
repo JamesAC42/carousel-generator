@@ -1,0 +1,69 @@
+{
+  "slug": "masida",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "마시다",
+    "en": "to drink"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "마셔요",
+      "hl": "요",
+      "en": "I drink",
+      "sora": "happy",
+      "prompt": "The girl sips a big iced coffee through a straw in a cute cafe, relaxed."
+    },
+    {
+      "ko": "마셨어요",
+      "hl": "어요",
+      "en": "I drank",
+      "sora": "surprised",
+      "prompt": "The girl sits wide-eyed and jittery next to five empty coffee cups, hair sticking up, comedic."
+    },
+    {
+      "ko": "마실 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to drink",
+      "sora": "determined",
+      "prompt": "The girl holds a giant bubble tea with both hands, about to take the first sip, eyes sparkling."
+    },
+    {
+      "ko": "마시고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to drink",
+      "sora": "worried",
+      "prompt": "The girl crawls through a hot sunny street, sweating, reaching toward a vending machine full of cold drinks, comedic."
+    },
+    {
+      "ko": "못 마셔요",
+      "hl": "못",
+      "en": "I can't drink it",
+      "sora": "worried",
+      "prompt": "The girl recoils from a cup of very bitter dark herbal medicine tea, face scrunched up, comedic."
+    },
+    {
+      "ko": "마시지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't drink it",
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie blocks a glass of murky mystery juice with its wing as the girl reaches for it with a straw.",
+      "kkachi": true
+    },
+    {
+      "ko": "마시자!",
+      "hl": "자!",
+      "en": "Let's drink!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie clink two glasses of banana milk together at a table, cheering.",
+      "kkachi": true
+    }
+  ]
+}

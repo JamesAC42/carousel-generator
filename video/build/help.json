@@ -1,0 +1,182 @@
+{
+  "slug": "help",
+  "style": "manga",
+  "voice": "PStJ2DzQnh8zxG5PDf1s",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "도와주세요!",
+    "en": "Please help me!"
+  },
+  "scenes": {
+    "stuck": {
+      "shape": "wide",
+      "image": "build/help/stuck.jpg",
+      "prompt": "Comedic: the girl is stuck halfway through a subway turnstile, legs flailing, her backpack caught.",
+      "sora": "surprised"
+    },
+    "station": {
+      "shape": "wide",
+      "image": "build/help/station.jpg",
+      "prompt": "The girl hurries through a Seoul subway station with a big rolling suitcase.",
+      "sora": "neutral"
+    },
+    "heavy": {
+      "shape": "square",
+      "image": "build/help/heavy.jpg",
+      "prompt": "Close-up: the girl strains to lift her huge suitcase up a staircase, red-faced, comedic.",
+      "sora": "worried"
+    },
+    "staff": {
+      "shape": "tall",
+      "image": "build/help/staff.jpg",
+      "prompt": "A friendly young Korean subway station staff member in uniform, standing ready."
+    },
+    "ask": {
+      "shape": "wide",
+      "image": "build/help/ask.jpg",
+      "prompt": "The girl waves for help toward the same staff member from the reference, suitcase beside her.",
+      "sora": "worried",
+      "refs": [
+        "build/help/staff.jpg"
+      ]
+    },
+    "carry": {
+      "shape": "tall",
+      "image": "build/help/carry.jpg",
+      "prompt": "The same staff member from the reference carries the giant suitcase up the stairs with ease.",
+      "refs": [
+        "build/help/staff.jpg"
+      ]
+    },
+    "bow": {
+      "shape": "wide",
+      "image": "build/help/bow.jpg",
+      "prompt": "The girl bows deeply in thanks at the top of the stairs, happy.",
+      "sora": "happy"
+    },
+    "kkpush": {
+      "shape": "tall",
+      "image": "build/help/kkpush.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi pushes a tiny suitcase with all its strength, sweating.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "stuck"
+      ],
+      "tokens": [
+        {
+          "id": "v",
+          "ko": "도와",
+          "en": "help",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요!",
+          "en": "please",
+          "kind": "ending",
+          "join": true
+        }
+      ],
+      "say": "How do you say, Please help me, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "station",
+        "heavy"
+      ],
+      "say": "Here is the word.| 돕다, to help.",
+      "tokens": [
+        {
+          "id": "v",
+          "ko": "돕다",
+          "en": "to help",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "staff",
+        "ask"
+      ],
+      "say": "Now the key part. You want them to do it for you. 돕다 changes to 도와, and you add 주다.| 도와주다.",
+      "tokens": [
+        {
+          "id": "v",
+          "ko": "도와",
+          "en": "help",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주다",
+          "en": "for me",
+          "kind": "ending",
+          "join": true
+        }
+      ],
+      "note": "돕다 → 도와 (ㅂ becomes 오/우)"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "carry",
+        "heavy"
+      ],
+      "say": "Last, make it polite.| 도와주세요! Please help me!",
+      "tokens": [
+        {
+          "id": "v",
+          "ko": "도와",
+          "en": "help",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요!",
+          "en": "please",
+          "kind": "ending",
+          "join": true
+        }
+      ]
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "bow",
+        "kkpush"
+      ],
+      "say": "And now you've said, 도와주세요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "slug": "howlong",
+  "style": "manga",
+  "voice": "PStJ2DzQnh8zxG5PDf1s",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "얼마나 걸려요?",
+    "en": "How long does it take?"
+  },
+  "scenes": {
+    "wait": {
+      "shape": "wide",
+      "image": "build/howlong/wait.jpg",
+      "prompt": "Comedic: the girl has waited at a bus stop so long that she is covered in cobwebs, dry autumn leaves piled up to her knees, a tiny spider hanging from her bangs, deadpan exhausted face. She is the only person in the picture.",
+      "sora": "neutral"
+    },
+    "stop": {
+      "shape": "wide",
+      "image": "build/howlong/stop.jpg",
+      "prompt": "The girl arrives at a Seoul bus stop, checking the time on her phone.",
+      "sora": "neutral"
+    },
+    "clock": {
+      "shape": "square",
+      "image": "build/howlong/clock.jpg",
+      "prompt": "Close-up: the girl stares at her wristwatch, sweat drop, impatient.",
+      "sora": "worried"
+    },
+    "grandpa": {
+      "shape": "tall",
+      "image": "build/howlong/grandpa.jpg",
+      "prompt": "A kind elderly Korean man in a flat cap waiting at the bus stop, holding a newspaper."
+    },
+    "ask": {
+      "shape": "wide",
+      "image": "build/howlong/ask.jpg",
+      "prompt": "The girl politely asks the same elderly man from the reference a question, pointing down the road.",
+      "sora": "neutral",
+      "refs": [
+        "build/howlong/grandpa.jpg"
+      ]
+    },
+    "fingers": {
+      "shape": "tall",
+      "image": "build/howlong/fingers.jpg",
+      "prompt": "The same elderly man from the reference holds up five fingers with a gentle smile.",
+      "refs": [
+        "build/howlong/grandpa.jpg"
+      ]
+    },
+    "bus": {
+      "shape": "wide",
+      "image": "build/howlong/bus.jpg",
+      "prompt": "A green Seoul city bus pulls up and the girl hops on, relieved and happy.",
+      "sora": "happy"
+    },
+    "kksnail": {
+      "shape": "tall",
+      "image": "build/howlong/kksnail.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi rides on the back of a snail, tapping a tiny wristwatch impatiently.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "wait"
+      ],
+      "tokens": [
+        {
+          "id": "eolmana",
+          "ko": "얼마나",
+          "en": "how long",
+          "kind": "adverb"
+        },
+        {
+          "id": "v",
+          "ko": "걸려요?",
+          "en": "does it take?",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you ask, How long does it take, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "stop",
+        "clock"
+      ],
+      "say": "Here are the words.| 얼마나, how much, or how long. 걸리다, to take time.",
+      "tokens": [
+        {
+          "id": "eolmana",
+          "ko": "얼마나",
+          "en": "how long",
+          "kind": "adverb"
+        },
+        {
+          "id": "v",
+          "ko": "걸리다",
+          "en": "to take time",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "grandpa",
+        "ask"
+      ],
+      "say": "Now make it polite. 걸리다 becomes| 걸려요.",
+      "tokens": [
+        {
+          "id": "eolmana",
+          "ko": "얼마나",
+          "en": "how long",
+          "kind": "adverb"
+        },
+        {
+          "id": "v",
+          "ko": "걸려요",
+          "en": "takes",
+          "kind": "verb"
+        }
+      ],
+      "note": "걸리다 → 걸려요"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "fingers",
+        "clock"
+      ],
+      "say": "Last, raise your voice to ask.| 얼마나 걸려요? How long does it take?",
+      "tokens": [
+        {
+          "id": "eolmana",
+          "ko": "얼마나",
+          "en": "how long",
+          "kind": "adverb"
+        },
+        {
+          "id": "v",
+          "ko": "걸려요?",
+          "en": "does it take?",
+          "kind": "verb"
+        }
+      ],
+      "note": "question = rising voice"
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "bus",
+        "kksnail"
+      ],
+      "say": "And now you've said, 얼마나 걸려요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

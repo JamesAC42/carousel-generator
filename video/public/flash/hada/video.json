@@ -1,0 +1,189 @@
+{
+  "slug": "hada",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "하다",
+    "en": "to do"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "해요",
+      "hl": "요",
+      "en": "I do",
+      "sora": "neutral",
+      "prompt": "The girl calmly does stretching exercises on a yoga mat in her room.",
+      "image": "flash/hada/item-1.jpg",
+      "start": 4.249,
+      "end": 6.641,
+      "audio": [
+        {
+          "src": "flash/hada/vo-99d001097d.mp3",
+          "at": 4.289
+        }
+      ]
+    },
+    {
+      "ko": "했어요",
+      "hl": "어요",
+      "en": "I did",
+      "sora": "happy",
+      "prompt": "The girl proudly holds up a finished homework notebook covered in gold star stickers.",
+      "image": "flash/hada/item-2.jpg",
+      "start": 6.641,
+      "end": 9.056,
+      "audio": [
+        {
+          "src": "flash/hada/vo-392bf58525.mp3",
+          "at": 6.681
+        }
+      ]
+    },
+    {
+      "ko": "할 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to do it",
+      "sora": "determined",
+      "prompt": "The girl ties a headband around her forehead, rolling up her sleeves in front of a huge pile of dishes, determined.",
+      "image": "flash/hada/item-3.jpg",
+      "start": 9.056,
+      "end": 11.447,
+      "audio": [
+        {
+          "src": "flash/hada/vo-95fa25768a.mp3",
+          "at": 9.095999999999998
+        }
+      ]
+    },
+    {
+      "ko": "하고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to do it",
+      "sora": "surprised",
+      "prompt": "The girl stares longingly at people dancing K-pop choreography in a dance studio window.",
+      "image": "flash/hada/item-4.jpg",
+      "start": 11.447,
+      "end": 13.862,
+      "audio": [
+        {
+          "src": "flash/hada/vo-62d329a6f3.mp3",
+          "at": 11.486999999999998
+        }
+      ]
+    },
+    {
+      "ko": "못 해요",
+      "hl": "못",
+      "en": "I can't do it",
+      "sora": "worried",
+      "prompt": "The girl is tangled up in a knot on a yoga mat, completely stuck, sweating, comedic.",
+      "image": "flash/hada/item-5.jpg",
+      "start": 13.862,
+      "end": 16.254,
+      "audio": [
+        {
+          "src": "flash/hada/vo-fb362f4175.mp3",
+          "at": 13.902
+        }
+      ]
+    },
+    {
+      "ko": "하지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't do it",
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie frantically waves its wings to stop the girl, who is about to press a big red button on a machine.",
+      "kkachi": true,
+      "image": "flash/hada/item-6.jpg",
+      "start": 16.254,
+      "end": 18.646,
+      "audio": [
+        {
+          "src": "flash/hada/vo-d459ad2040.mp3",
+          "at": 16.294
+        }
+      ]
+    },
+    {
+      "ko": "하자!",
+      "hl": "자!",
+      "en": "Let's do it!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie high-five in front of a whiteboard full of plans, both fired up.",
+      "kkachi": true,
+      "image": "flash/hada/item-7.jpg",
+      "start": 18.646,
+      "end": 21.06,
+      "audio": [
+        {
+          "src": "flash/hada/vo-056863852b.mp3",
+          "at": 18.686
+        }
+      ]
+    }
+  ],
+  "beats": [
+    0.65,
+    1.254,
+    1.858,
+    2.461,
+    3.042,
+    3.646,
+    4.249,
+    4.853,
+    5.457,
+    6.06,
+    6.641,
+    7.245,
+    7.848,
+    8.452,
+    9.056,
+    9.66,
+    10.263,
+    10.867,
+    11.447,
+    12.051,
+    12.655,
+    13.259,
+    13.862,
+    14.443,
+    15.047,
+    15.65,
+    16.254,
+    16.858,
+    17.461,
+    18.065,
+    18.646,
+    19.249,
+    19.853,
+    20.457,
+    21.06,
+    21.641,
+    22.245,
+    22.848,
+    23.452,
+    24.056,
+    24.66,
+    25.263,
+    25.844,
+    26.448,
+    27.051,
+    27.655,
+    28.259
+  ],
+  "introAudio": [
+    {
+      "src": "flash/hada/vo-222956e03a.mp3",
+      "at": 0.1
+    }
+  ],
+  "outroStart": 21.06,
+  "duration": 25.844
+}

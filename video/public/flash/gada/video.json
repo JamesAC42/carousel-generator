@@ -1,0 +1,189 @@
+{
+  "slug": "gada",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "가다",
+    "en": "to go"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "가요",
+      "hl": "요",
+      "en": "I go",
+      "sora": "happy",
+      "prompt": "The girl walks cheerfully down a Seoul street with a small backpack, mid-stride.",
+      "image": "flash/gada/item-1.jpg",
+      "start": 4.249,
+      "end": 6.641,
+      "audio": [
+        {
+          "src": "flash/gada/vo-e6da26e075.mp3",
+          "at": 4.289
+        }
+      ]
+    },
+    {
+      "ko": "갔어요",
+      "hl": "어요",
+      "en": "I went",
+      "sora": "happy",
+      "prompt": "The girl shows off a pile of souvenir bags and a photo of herself in front of a palace, proud and tired.",
+      "image": "flash/gada/item-2.jpg",
+      "start": 6.641,
+      "end": 9.056,
+      "audio": [
+        {
+          "src": "flash/gada/vo-49b41d1249.mp3",
+          "at": 6.681
+        }
+      ]
+    },
+    {
+      "ko": "갈 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to go",
+      "sora": "determined",
+      "prompt": "The girl stands at a train station platform with a suitcase, pointing dramatically at the incoming train, eyes sparkling.",
+      "image": "flash/gada/item-3.jpg",
+      "start": 9.056,
+      "end": 11.447,
+      "audio": [
+        {
+          "src": "flash/gada/vo-cd531aa985.mp3",
+          "at": 9.095999999999998
+        }
+      ]
+    },
+    {
+      "ko": "가고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to go",
+      "sora": "surprised",
+      "prompt": "The girl presses her face against a travel agency window full of posters of Jeju island beaches, dreamy.",
+      "image": "flash/gada/item-4.jpg",
+      "start": 11.447,
+      "end": 13.862,
+      "audio": [
+        {
+          "src": "flash/gada/vo-f876fd5c8b.mp3",
+          "at": 11.486999999999998
+        }
+      ]
+    },
+    {
+      "ko": "못 가요",
+      "hl": "못",
+      "en": "I can't go",
+      "sora": "worried",
+      "prompt": "The girl sits buried under a mountain of homework papers at her desk, crying comically as friends wave outside the window.",
+      "image": "flash/gada/item-5.jpg",
+      "start": 13.862,
+      "end": 16.254,
+      "audio": [
+        {
+          "src": "flash/gada/vo-48d29eaa06.mp3",
+          "at": 13.902
+        }
+      ]
+    },
+    {
+      "ko": "가지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't go",
+      "sora": "worried",
+      "prompt": "Kkachi the magpie clings desperately to the girl's leg as she tries to leave the apartment with her coat on, comedic.",
+      "kkachi": true,
+      "image": "flash/gada/item-6.jpg",
+      "start": 16.254,
+      "end": 18.646,
+      "audio": [
+        {
+          "src": "flash/gada/vo-5677829f2b.mp3",
+          "at": 16.294
+        }
+      ]
+    },
+    {
+      "ko": "가자!",
+      "hl": "자!",
+      "en": "Let's go!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie run out the front door together, both pointing forward, full of energy.",
+      "kkachi": true,
+      "image": "flash/gada/item-7.jpg",
+      "start": 18.646,
+      "end": 21.06,
+      "audio": [
+        {
+          "src": "flash/gada/vo-76e995eaa8.mp3",
+          "at": 18.686
+        }
+      ]
+    }
+  ],
+  "beats": [
+    0.65,
+    1.254,
+    1.858,
+    2.461,
+    3.042,
+    3.646,
+    4.249,
+    4.853,
+    5.457,
+    6.06,
+    6.641,
+    7.245,
+    7.848,
+    8.452,
+    9.056,
+    9.66,
+    10.263,
+    10.867,
+    11.447,
+    12.051,
+    12.655,
+    13.259,
+    13.862,
+    14.443,
+    15.047,
+    15.65,
+    16.254,
+    16.858,
+    17.461,
+    18.065,
+    18.646,
+    19.249,
+    19.853,
+    20.457,
+    21.06,
+    21.641,
+    22.245,
+    22.848,
+    23.452,
+    24.056,
+    24.66,
+    25.263,
+    25.844,
+    26.448,
+    27.051,
+    27.655,
+    28.259
+  ],
+  "introAudio": [
+    {
+      "src": "flash/gada/vo-222956e03a.mp3",
+      "at": 0.1
+    }
+  ],
+  "outroStart": 21.06,
+  "duration": 25.844
+}

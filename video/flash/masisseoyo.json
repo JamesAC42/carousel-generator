@@ -1,0 +1,54 @@
+{
+  "slug": "masisseoyo",
+  "mode": "list",
+  "title": "What to say at a Korean meal",
+  "intro": "What to say at a Korean meal, from start to finish.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.12,
+  "outro": "Comment 맛있어 for part 2",
+  "outroSay": "Want part two? Comment below.",
+  "items": [
+    {
+      "label": "Before you eat",
+      "ko": "잘 먹겠습니다",
+      "en": "I'll enjoy this meal",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a cute striped sweater, putting her hands together politely in front of a big Korean home-cooked meal with family."
+    },
+    {
+      "label": "To a friend",
+      "ko": "맛있어!",
+      "en": "It's good!",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a hoodie, eating tteokbokki at a street food stall with a friend, cheeks puffed, giving a thumbs up."
+    },
+    {
+      "label": "To the cook",
+      "ko": "맛있어요",
+      "en": "It's delicious",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a cardigan, smiling at a restaurant owner auntie while eating soup."
+    },
+    {
+      "label": "Pleasantly surprised",
+      "ko": "맛있네요!",
+      "en": "Oh, this is good!",
+      "sora": "surprised",
+      "prompt": "Instead of her usual hanbok, the girl wears a blouse and skirt, eyes wide with surprise after tasting a strange-looking dish at a fancy restaurant."
+    },
+    {
+      "label": "To yourself",
+      "ko": "진짜 맛있다",
+      "en": "So good...",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears pajamas, eating instant ramyeon alone at midnight in her kitchen, blissful, steam rising."
+    },
+    {
+      "label": "After you eat",
+      "ko": "잘 먹었습니다",
+      "en": "Thanks for the meal",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a puffy vest, bowing politely to a restaurant owner while leaving, patting her full tummy over her clothes."
+    }
+  ]
+}

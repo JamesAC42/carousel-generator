@@ -1,0 +1,218 @@
+{
+  "slug": "photo",
+  "style": "manga",
+  "voice": "PStJ2DzQnh8zxG5PDf1s",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "사진 좀 찍어 주세요.",
+    "en": "Could you take a photo, please?"
+  },
+  "scenes": {
+    "selfie": {
+      "shape": "wide",
+      "image": "build/photo/selfie.jpg",
+      "prompt": "Comedic: the girl tries to take a selfie in front of a palace with her arm stretched impossibly long like rubber, struggling.",
+      "sora": "worried"
+    },
+    "palace": {
+      "shape": "wide",
+      "image": "build/photo/palace.jpg",
+      "prompt": "The girl stands in front of Gyeongbokgung palace, admiring it, holding her phone.",
+      "sora": "happy"
+    },
+    "fail": {
+      "shape": "square",
+      "image": "build/photo/fail.jpg",
+      "prompt": "Close-up of a phone screen showing a blurry photo of only half the girl's face, comedic. No text."
+    },
+    "tourist": {
+      "shape": "tall",
+      "image": "build/photo/tourist.jpg",
+      "prompt": "A friendly young Korean woman with LONG BROWN hair in a ponytail, wearing a pink rental hanbok, walking by a palace, smiling."
+    },
+    "ask": {
+      "shape": "wide",
+      "image": "build/photo/ask.jpg",
+      "prompt": "The girl holds out her phone to the same woman from the reference, asking politely with a small bow.",
+      "sora": "neutral",
+      "refs": [
+        "build/photo/tourist.jpg"
+      ]
+    },
+    "snap": {
+      "shape": "tall",
+      "image": "build/photo/snap.jpg",
+      "prompt": "The same long-brown-haired woman from the reference crouches and takes a photo with a phone held sideways, focused. She is alone in this panel.",
+      "refs": [
+        "build/photo/tourist.jpg"
+      ]
+    },
+    "pose": {
+      "shape": "wide",
+      "image": "build/photo/pose.jpg",
+      "prompt": "The girl does a cute V-sign pose in front of the palace, beaming.",
+      "sora": "happy"
+    },
+    "kkpose": {
+      "shape": "tall",
+      "image": "build/photo/kkpose.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi strikes a dramatic model pose in front of a palace wall.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "selfie"
+      ],
+      "tokens": [
+        {
+          "id": "sajin",
+          "ko": "사진",
+          "en": "photo",
+          "kind": "noun"
+        },
+        {
+          "id": "jom",
+          "ko": "좀",
+          "en": "please (softener)",
+          "kind": "adverb"
+        },
+        {
+          "id": "v",
+          "ko": "찍어",
+          "en": "take",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "say": "How do you ask, Could you take a photo, please, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "palace",
+        "fail"
+      ],
+      "say": "Here are the words.| 사진, photo. 찍다, to take.",
+      "tokens": [
+        {
+          "id": "sajin",
+          "ko": "사진",
+          "en": "photo",
+          "kind": "noun"
+        },
+        {
+          "id": "v",
+          "ko": "찍다",
+          "en": "to take",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "tourist",
+        "ask"
+      ],
+      "say": "Now the key part. You want them to do it for you. So 찍다 becomes 찍어, and you add| 주세요. Please.",
+      "tokens": [
+        {
+          "id": "sajin",
+          "ko": "사진",
+          "en": "photo",
+          "kind": "noun"
+        },
+        {
+          "id": "v",
+          "ko": "찍어",
+          "en": "take",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "-어 주세요 = please do it for me"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "snap",
+        "fail"
+      ],
+      "say": "Last, soften it. Add 좀 after the photo. It makes the ask gentle.| 사진 좀 찍어 주세요.",
+      "tokens": [
+        {
+          "id": "sajin",
+          "ko": "사진",
+          "en": "photo",
+          "kind": "noun"
+        },
+        {
+          "id": "jom",
+          "ko": "좀",
+          "en": "please (softener)",
+          "kind": "adverb"
+        },
+        {
+          "id": "v",
+          "ko": "찍어",
+          "en": "take",
+          "kind": "verb"
+        },
+        {
+          "id": "give",
+          "ko": "주세요",
+          "en": "please",
+          "kind": "ending",
+          "keep": true
+        }
+      ],
+      "note": "좀 = softens a request"
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "pose",
+        "kkpose"
+      ],
+      "say": "And now you've said, 사진 좀 찍어 주세요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

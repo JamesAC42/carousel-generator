@@ -1,0 +1,54 @@
+{
+  "slug": "jalga",
+  "mode": "list",
+  "title": "How to say goodbye in Korean",
+  "intro": "Korean has two ways to say goodbye. Here's when to use each.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.12,
+  "outro": "Comment 안녕 for part 2",
+  "outroSay": "Want part two? Comment below.",
+  "items": [
+    {
+      "label": "To a friend",
+      "ko": "안녕!",
+      "en": "Bye!",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a hoodie and jeans, waving bye to a friend at a bus stop."
+    },
+    {
+      "label": "When a friend leaves",
+      "ko": "잘 가!",
+      "en": "Get home safe!",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears pajamas, waving from her apartment door as a friend walks away down the hallway."
+    },
+    {
+      "label": "When THEY leave",
+      "ko": "안녕히 가세요",
+      "en": "Goodbye (go in peace)",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a shop apron, bowing goodbye to a customer leaving her flower shop."
+    },
+    {
+      "label": "When YOU leave",
+      "ko": "안녕히 계세요",
+      "en": "Goodbye (stay in peace)",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a coat and scarf, bowing goodbye to a shop owner as she walks out the door with a bag."
+    },
+    {
+      "label": "See you next time",
+      "ko": "다음에 봐요",
+      "en": "See you next time",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a cute sweater, waving goodbye to classmates outside a language school."
+    },
+    {
+      "label": "To coworkers after work",
+      "ko": "수고하셨습니다",
+      "en": "Thanks for your hard work",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears an office outfit with a lanyard, bowing to coworkers at their desks as she leaves in the evening."
+    }
+  ]
+}

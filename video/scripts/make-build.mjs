@@ -9,11 +9,12 @@
 // 4. Renders BuildSentence to out/build/<slug>.mp4 (and a cover, out/build/<slug>.jpg).
 //
 // Flags: --no-render (stop after the timed JSON), --redraw <scene> (draw that scene again).
-// Env: BUILD_VOICE (ElevenLabs voice id), BUILD_TTS_MODEL, OPENAI_IMAGE_MODEL.
+// Env: BUILD_VOICE (ElevenLabs voice id), BUILD_TTS_MODEL, OPENAI_IMAGE_MODEL, OPENAI_IMAGE_QUALITY (or imageModel / imageQuality in the json).
 import './env.mjs';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
 import { execFileSync } from 'child_process';
 
 const args = process.argv.slice(2);
@@ -27,7 +28,11 @@ fs.mkdirSync(dir, { recursive: true });
 
 const VOICE = process.env.BUILD_VOICE || video.voice || 'iP95p4xoKVk53GoZ742B'; // "Chris": calm, dry narrator
 const TTS_MODEL = process.env.BUILD_TTS_MODEL || 'eleven_v4';
-const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2';
+// gpt-image-2.5-flare at low quality with 512px references looks the same as gpt-image-2 medium in these panels
+// and costs about a sixth as much (~$0.01 a panel against ~$0.06, Dec 2026 prices).
+const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || video.imageModel || 'gpt-image-2.5-flare';
+const IMAGE_QUALITY = process.env.OPENAI_IMAGE_QUALITY || video.imageQuality || 'low';
+const REF_MAX = 512; // references are shrunk to this many pixels on the long side: they only need to show the character
 const ELEVEN = { 'xi-api-key': process.env.ELEVENLABS_API_KEY || 'proxy' };
 const OPENAI = { Authorization: `Bearer ${process.env.OPENAI_API_KEY || 'proxy'}` };
 
@@ -43,7 +48,7 @@ const STYLES = {
   // painted anime: clean cel-shaded characters over softly painted backgrounds
   anime: {
     refs: ['build/refs/sora-neutral.png'],
-    text: 'The girl is the character in the first reference image: keep her exact look (short black bob with bangs, cream jeogori with a slate-blue collar and bow, ' +
+    text: 'When the scene has the girl, she is the character in the first reference image: keep her exact look (short black bob with bangs, cream jeogori with a slate-blue collar and bow, ' +
       'slate-blue chima) unless the scene says otherwise. Draw a polished anime illustration in the same clean cel-shaded style, over a softly painted, ' +
       'detailed background with warm natural light, like a frame from a slice-of-life anime film. Expressive face and body language. ' +
       'Any other reference images show characters or objects that must look exactly the same. No text, no letters, no captions, no speech bubbles, no logos anywhere.'
@@ -56,9 +61,11 @@ STYLES.manga = {
     'flat cel colors with a light halftone screentone dot texture, simple loose backgrounds, soft pastel palette on off-white paper. Goofy, cute slice-of-life gag comedy. ' +
     'Reaction shots and close-ups use deformed comedic faces (dot eyes, blank stares, tiny or huge mouths, sweat drops, speed lines); in normal shots faces are drawn normally. ' +
     'Not glossy, not painterly, no airbrushed gradients, no 3D look, not generic digital art. ' +
-    'The girl is the character in the first reference (short black bob with bangs, cream jeogori with a slate-blue collar and bow, slate-blue chima) drawn in this manga style; ' +
+    'When the scene has the girl, she is the character in the first reference (short black bob with bangs, cream jeogori with a slate-blue collar and bow, slate-blue chima) drawn in this manga style; ' +
     'she is spacey, airheaded, sweet and deadpan. ' +
-    'Other reference images show characters that must look the same. No text, no letters, no speech bubbles, no sound-effect lettering, no panel borders or frames.'
+    'Other reference images show characters that must look the same. ' +
+    'ONE single image, not a comic page: no grid, no inset panels, no small extra heads or reaction faces around the edges. Only the characters the scene describes, each drawn once. ' +
+    'No text, no letters, no speech bubbles, no sound-effect lettering, no panel borders or frames.'
 };
 const STYLE = STYLES[video.style || 'sticker'];
 
@@ -73,6 +80,8 @@ async function draw(key, art) {
   const file = path.join(PUB, art.image);
   if (!art.prompt) throw new Error(`Scene "${key}" has no image at ${art.image} and no prompt to draw it from`);
   console.log(`Drawing scene "${key}"...`);
+  // The girl's reference only goes in when the scene has her; otherwise the model puts her in other people's panels.
+  const hasGirl = Boolean(art.sora) || /\bthe girl\b/i.test(art.prompt.replace(/the girl is NOT in this panel/i, ''));
   const form = new FormData();
   form.append('model', IMAGE_MODEL);
   // Kkachi, the magpie, only where a scene asks for it, locked to its manga sheet; elsewhere no mascot birds
@@ -80,15 +89,22 @@ async function draw(key, art) {
   const kkachi = art.kkachi
     ? ' Kkachi, the magpie, is in this panel, drawn exactly like the magpie on the character sheet reference: very round body, round black head with a small feather tuft, white face and belly, small grey beak, pink cheeks, NO long tail, a short scarf striped red, yellow and blue. Only one magpie. It never talks; it is the exasperated straight man.'
     : ' No magpie, no penguin, no mascot bird in this panel.';
-  form.append('prompt', `${STYLE.text}${video.style === 'manga' ? kkachi : ''} ${art.prompt}`);
+  form.append('prompt', `${STYLE.text}${video.style === 'manga' ? kkachi : ''}${hasGirl ? '' : ' The black-haired girl is NOT in this picture.'} ${art.prompt}`);
   form.append('size', art.shape === 'wide' ? '1536x1024' : art.shape === 'square' ? '1024x1024' : '1024x1536');
-  form.append('quality', 'medium');
+  form.append('quality', IMAGE_QUALITY);
   // art.refs: extra references, e.g. an earlier scene so a creature or room stays the same
-  for (const ref of [...(art.sora ? [`build/refs/sora-${art.sora}.png`] : STYLE.refs), ...(art.kkachi ? ['build/refs/kkachi-manga.jpg'] : []), ...(art.refs ?? [])]) {
-    const ext = path.extname(ref).slice(1).replace('jpg', 'jpeg');
-    form.append('image[]', new Blob([fs.readFileSync(path.join(PUB, ref))], { type: `image/${ext}` }), path.basename(ref));
+  const refs = [...(art.sora ? [`build/refs/sora-${art.sora}.png`] : hasGirl ? STYLE.refs : []), ...(art.kkachi ? ['build/refs/kkachi-manga.jpg'] : []), ...(art.refs ?? [])];
+  for (const ref of refs) {
+    const small = path.join(os.tmpdir(), `ref${REF_MAX}-${process.pid}-${key}-${ref.replace(/[\/]/g, '_')}.png`); // per process and scene: parallel runs must not share it
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', path.join(PUB, ref), '-vf', `scale=${REF_MAX}:${REF_MAX}:force_original_aspect_ratio=decrease`, small]);
+    form.append('image[]', new Blob([fs.readFileSync(small)], { type: 'image/png' }), `${path.basename(ref)}.png`);
+    fs.rmSync(small);
   }
-  const res = await ok(await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: OPENAI, body: form }));
+  // no references (a scene without our characters): plain generation
+  const res = await ok(refs.length
+    ? await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: OPENAI, body: form })
+    : await fetch('https://api.openai.com/v1/images/generations', { method: 'POST', headers: { ...OPENAI, 'content-type': 'application/json' },
+      body: JSON.stringify({ model: IMAGE_MODEL, prompt: form.get('prompt'), size: form.get('size'), quality: IMAGE_QUALITY }) }));
   const png = path.join(dir, `${key}.png`);
   fs.writeFileSync(png, Buffer.from((await res.json()).data[0].b64_json, 'base64'));
   fs.mkdirSync(path.dirname(file), { recursive: true });

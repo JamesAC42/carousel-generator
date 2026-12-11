@@ -1,0 +1,189 @@
+{
+  "slug": "masida",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "마시다",
+    "en": "to drink"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "마셔요",
+      "hl": "요",
+      "en": "I drink",
+      "sora": "happy",
+      "prompt": "The girl sips a big iced coffee through a straw in a cute cafe, relaxed.",
+      "image": "flash/masida/item-1.jpg",
+      "start": 4.249,
+      "end": 6.641,
+      "audio": [
+        {
+          "src": "flash/masida/vo-381267c4d1.mp3",
+          "at": 4.289
+        }
+      ]
+    },
+    {
+      "ko": "마셨어요",
+      "hl": "어요",
+      "en": "I drank",
+      "sora": "surprised",
+      "prompt": "The girl sits wide-eyed and jittery next to five empty coffee cups, hair sticking up, comedic.",
+      "image": "flash/masida/item-2.jpg",
+      "start": 6.641,
+      "end": 9.056,
+      "audio": [
+        {
+          "src": "flash/masida/vo-6212feffa3.mp3",
+          "at": 6.681
+        }
+      ]
+    },
+    {
+      "ko": "마실 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to drink",
+      "sora": "determined",
+      "prompt": "The girl holds a giant bubble tea with both hands, about to take the first sip, eyes sparkling.",
+      "image": "flash/masida/item-3.jpg",
+      "start": 9.056,
+      "end": 11.447,
+      "audio": [
+        {
+          "src": "flash/masida/vo-af3bff7c65.mp3",
+          "at": 9.095999999999998
+        }
+      ]
+    },
+    {
+      "ko": "마시고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I want to drink",
+      "sora": "worried",
+      "prompt": "The girl crawls through a hot sunny street, sweating, reaching toward a vending machine full of cold drinks, comedic.",
+      "image": "flash/masida/item-4.jpg",
+      "start": 11.447,
+      "end": 13.862,
+      "audio": [
+        {
+          "src": "flash/masida/vo-a771010f91.mp3",
+          "at": 11.486999999999998
+        }
+      ]
+    },
+    {
+      "ko": "못 마셔요",
+      "hl": "못",
+      "en": "I can't drink it",
+      "sora": "worried",
+      "prompt": "The girl recoils from a cup of very bitter dark herbal medicine tea, face scrunched up, comedic.",
+      "image": "flash/masida/item-5.jpg",
+      "start": 13.862,
+      "end": 16.254,
+      "audio": [
+        {
+          "src": "flash/masida/vo-4f11af5880.mp3",
+          "at": 13.902
+        }
+      ]
+    },
+    {
+      "ko": "마시지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't drink it",
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie blocks a glass of murky mystery juice with its wing as the girl reaches for it with a straw.",
+      "kkachi": true,
+      "image": "flash/masida/item-6.jpg",
+      "start": 16.254,
+      "end": 18.646,
+      "audio": [
+        {
+          "src": "flash/masida/vo-7ed87d0560.mp3",
+          "at": 16.294
+        }
+      ]
+    },
+    {
+      "ko": "마시자!",
+      "hl": "자!",
+      "en": "Let's drink!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie clink two glasses of banana milk together at a table, cheering.",
+      "kkachi": true,
+      "image": "flash/masida/item-7.jpg",
+      "start": 18.646,
+      "end": 21.06,
+      "audio": [
+        {
+          "src": "flash/masida/vo-5b2f26f4f1.mp3",
+          "at": 18.686
+        }
+      ]
+    }
+  ],
+  "beats": [
+    0.65,
+    1.254,
+    1.858,
+    2.461,
+    3.042,
+    3.646,
+    4.249,
+    4.853,
+    5.457,
+    6.06,
+    6.641,
+    7.245,
+    7.848,
+    8.452,
+    9.056,
+    9.66,
+    10.263,
+    10.867,
+    11.447,
+    12.051,
+    12.655,
+    13.259,
+    13.862,
+    14.443,
+    15.047,
+    15.65,
+    16.254,
+    16.858,
+    17.461,
+    18.065,
+    18.646,
+    19.249,
+    19.853,
+    20.457,
+    21.06,
+    21.641,
+    22.245,
+    22.848,
+    23.452,
+    24.056,
+    24.66,
+    25.263,
+    25.844,
+    26.448,
+    27.051,
+    27.655,
+    28.259
+  ],
+  "introAudio": [
+    {
+      "src": "flash/masida/vo-222956e03a.mp3",
+      "at": 0.1
+    }
+  ],
+  "outroStart": 21.06,
+  "duration": 25.844
+}

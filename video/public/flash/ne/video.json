@@ -1,0 +1,144 @@
+{
+  "slug": "ne",
+  "mode": "list",
+  "title": "How to say yes in Korean",
+  "intro": "How to say yes in Korean, depending on who it is.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.12,
+  "outro": "Comment 네 for part 2",
+  "outroSay": "Want part two? Comment below.",
+  "items": [
+    {
+      "label": "To a friend",
+      "ko": "응",
+      "en": "Yeah",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a big loose t-shirt and long sweatpants, slouched sitting on the couch, nodding lazily while texting on her phone.",
+      "image": "flash/ne/item-1.jpg",
+      "start": 4.0787759999999995,
+      "audio": [
+        {
+          "src": "flash/ne/vo-d7bbe4944d.mp3",
+          "at": 4.378775999999999
+        },
+        {
+          "src": "flash/ne/vo-aa69977657.mp3",
+          "at": 5.4363269999999995
+        }
+      ],
+      "end": 6.706530999999999
+    },
+    {
+      "label": "To anyone, politely",
+      "ko": "네",
+      "en": "Yes",
+      "sora": "neutral",
+      "prompt": "Instead of her usual hanbok, the girl wears a cardigan, nodding politely to a cashier at a convenience store counter.",
+      "image": "flash/ne/item-2.jpg",
+      "start": 6.706530999999999,
+      "audio": [
+        {
+          "src": "flash/ne/vo-a8f10fd8f2.mp3",
+          "at": 7.006530999999999
+        },
+        {
+          "src": "flash/ne/vo-3b5ed4d0e1.mp3",
+          "at": 9.187346999999999
+        }
+      ],
+      "end": 10.457551
+    },
+    {
+      "label": "Very formal",
+      "ko": "예",
+      "en": "Yes (formal)",
+      "sora": "determined",
+      "prompt": "Instead of her usual hanbok, the girl wears a military-style cadet uniform, standing at attention and saluting, very serious, comedic.",
+      "image": "flash/ne/item-3.jpg",
+      "start": 10.457551,
+      "audio": [
+        {
+          "src": "flash/ne/vo-75d865d778.mp3",
+          "at": 10.757551000000001
+        },
+        {
+          "src": "flash/ne/vo-e948e63d47.mp3",
+          "at": 12.128571
+        }
+      ],
+      "end": 13.398775000000002
+    },
+    {
+      "label": "Sure, okay",
+      "ko": "그래",
+      "en": "Sure",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a beanie and puffer vest, giving a thumbs up to a friend inviting her to eat.",
+      "image": "flash/ne/item-4.jpg",
+      "start": 13.398775000000002,
+      "audio": [
+        {
+          "src": "flash/ne/vo-c15d4a6501.mp3",
+          "at": 13.698775000000003
+        },
+        {
+          "src": "flash/ne/vo-2cb3b2788d.mp3",
+          "at": 15.278775000000003
+        }
+      ],
+      "end": 16.575102000000005
+    },
+    {
+      "label": "Sounds good",
+      "ko": "좋아요",
+      "en": "Sounds good",
+      "sora": "happy",
+      "prompt": "Instead of her usual hanbok, the girl wears a sundress, clapping happily at a picnic plan.",
+      "image": "flash/ne/item-5.jpg",
+      "start": 16.575102000000005,
+      "audio": [
+        {
+          "src": "flash/ne/vo-8786872482.mp3",
+          "at": 16.875102000000005
+        },
+        {
+          "src": "flash/ne/vo-eab85370ff.mp3",
+          "at": 17.958775000000006
+        }
+      ],
+      "end": 19.411836000000008
+    },
+    {
+      "label": "Of course",
+      "ko": "당연하죠",
+      "en": "Of course!",
+      "sora": "determined",
+      "prompt": "Instead of her usual hanbok, the girl wears a superhero cape over casual clothes, hands on hips, confidently agreeing.",
+      "image": "flash/ne/item-6.jpg",
+      "start": 19.411836000000008,
+      "audio": [
+        {
+          "src": "flash/ne/vo-5bcfc6e601.mp3",
+          "at": 19.71183600000001
+        },
+        {
+          "src": "flash/ne/vo-085fe0a2e1.mp3",
+          "at": 20.821632000000008
+        },
+        {
+          "src": "flash/ne/vo-aceb6361dc.mp3",
+          "at": 23.57999900000001
+        }
+      ],
+      "end": 22.97999900000001
+    }
+  ],
+  "introAudio": [
+    {
+      "src": "flash/ne/vo-7114c84742.mp3",
+      "at": 0.15
+    }
+  ],
+  "outroStart": 22.97999900000001,
+  "duration": 27.84367200000001
+}

@@ -1,0 +1,207 @@
+{
+  "slug": "lost",
+  "style": "manga",
+  "voice": "PStJ2DzQnh8zxG5PDf1s",
+  "tempo": 1.0,
+  "voiceSettings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "speed": 1.1
+  },
+  "pad": 0.45,
+  "gapStop": 0.3,
+  "sfxScale": 0.35,
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.15,
+  "endCard": 1.6,
+  "hook": "",
+  "target": {
+    "ko": "길을 잃었어요.",
+    "en": "I'm lost."
+  },
+  "scenes": {
+    "maze": {
+      "shape": "wide",
+      "image": "build/lost/maze.jpg",
+      "prompt": "Comedic: the girl stands in the middle of a giant maze of identical Seoul alleys, holding a map upside down, a question mark over her head.",
+      "sora": "surprised"
+    },
+    "walk": {
+      "shape": "wide",
+      "image": "build/lost/walk.jpg",
+      "prompt": "The girl happily explores a Seoul neighborhood with a paper map, sightseeing.",
+      "sora": "happy"
+    },
+    "spin": {
+      "shape": "square",
+      "image": "build/lost/spin.jpg",
+      "prompt": "Close-up: the girl turns the map around and around, dizzy, sweat drop.",
+      "sora": "worried"
+    },
+    "police": {
+      "shape": "tall",
+      "image": "build/lost/police.jpg",
+      "prompt": "A friendly young Korean police officer standing near a small police box, smiling."
+    },
+    "ask": {
+      "shape": "wide",
+      "image": "build/lost/ask.jpg",
+      "prompt": "The girl walks up to the same police officer from the reference, holding out her map, embarrassed.",
+      "sora": "worried",
+      "refs": [
+        "build/lost/police.jpg"
+      ]
+    },
+    "point": {
+      "shape": "tall",
+      "image": "build/lost/point.jpg",
+      "prompt": "The same police officer from the reference points helpfully down the street.",
+      "refs": [
+        "build/lost/police.jpg"
+      ]
+    },
+    "found": {
+      "shape": "wide",
+      "image": "build/lost/found.jpg",
+      "prompt": "The girl arrives at her destination, a pretty palace gate, cheering.",
+      "sora": "happy"
+    },
+    "kkmap": {
+      "shape": "tall",
+      "image": "build/lost/kkmap.jpg",
+      "prompt": "Kkachi is ALONE; the girl is NOT in this panel. Kkachi studies a tiny map very seriously while sitting on a bench, wearing small glasses.",
+      "kkachi": true
+    }
+  },
+  "beats": [
+    {
+      "open": true,
+      "page": "1",
+      "panels": [
+        "maze"
+      ],
+      "tokens": [
+        {
+          "id": "gil",
+          "ko": "길",
+          "en": "way, road",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "object",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "v",
+          "ko": "잃었어요",
+          "en": "lost",
+          "kind": "verb"
+        }
+      ],
+      "say": "How do you say, I'm lost, in Korean?"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "walk",
+        "spin"
+      ],
+      "say": "Here are the words.| 길, way or road. 잃다, to lose.",
+      "tokens": [
+        {
+          "id": "gil",
+          "ko": "길",
+          "en": "way, road",
+          "kind": "noun"
+        },
+        {
+          "id": "v",
+          "ko": "잃다",
+          "en": "to lose",
+          "kind": "verb"
+        }
+      ]
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "police",
+        "ask"
+      ],
+      "say": "Now the particle. The way is the thing you lost, so 길 gets| 을.",
+      "tokens": [
+        {
+          "id": "gil",
+          "ko": "길",
+          "en": "way, road",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "object",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "v",
+          "ko": "잃다",
+          "en": "to lose",
+          "kind": "verb"
+        }
+      ],
+      "note": "을 = the thing you lose"
+    },
+    {
+      "page": "2v",
+      "panels": [
+        "point",
+        "spin"
+      ],
+      "say": "Last, the tense. You already lost it, so use the past.| 잃었어요. Korean literally says, I lost the road.",
+      "tokens": [
+        {
+          "id": "gil",
+          "ko": "길",
+          "en": "way, road",
+          "kind": "noun"
+        },
+        {
+          "id": "eul",
+          "ko": "을",
+          "en": "object",
+          "kind": "particle",
+          "join": true
+        },
+        {
+          "id": "v",
+          "ko": "잃었어요",
+          "en": "lost",
+          "kind": "verb"
+        }
+      ],
+      "note": "past: -었어요"
+    },
+    {
+      "final": true,
+      "layout": "split",
+      "page": "2v",
+      "panels": [
+        "found",
+        "kkmap"
+      ],
+      "say": "And now you've said, 길을 잃었어요, in Korean.",
+      "sfx": [
+        {
+          "name": "chime",
+          "at": "end",
+          "volume": 0.25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "boda",
+  "mode": "beat",
+  "title": "1 Korean verb, 7 ways",
+  "base": {
+    "ko": "보다",
+    "en": "to see / watch"
+  },
+  "intro": "One Korean verb, seven ways to use it.",
+  "music": "music/beat-2.mp3",
+  "musicVolume": 0.5,
+  "beatsPerItem": 4,
+  "introBeats": 4,
+  "outroBeats": 8,
+  "outro": "Follow for the next verb",
+  "items": [
+    {
+      "ko": "봐요",
+      "hl": "요",
+      "en": "I watch",
+      "sora": "neutral",
+      "prompt": "The girl watches TV on the couch wrapped in a blanket, holding a bowl of popcorn."
+    },
+    {
+      "ko": "봤어요",
+      "hl": "어요",
+      "en": "I saw it",
+      "sora": "surprised",
+      "prompt": "The girl stands frozen in shock with her mouth open in front of a laptop screen, having just seen a drama plot twist."
+    },
+    {
+      "ko": "볼 거예요",
+      "hl": "ㄹ 거예요",
+      "en": "I'm going to watch",
+      "sora": "determined",
+      "prompt": "The girl sits at a movie theater with 3D glasses on and a giant bucket of popcorn, excited, before the movie starts."
+    },
+    {
+      "ko": "보고 싶어요",
+      "hl": "고 싶어요",
+      "en": "I miss you / I want to see",
+      "sora": "worried",
+      "prompt": "The girl hugs a pillow and looks sadly at a phone photo of her friends back home, sitting by a rainy window."
+    },
+    {
+      "ko": "못 봐요",
+      "hl": "못",
+      "en": "I can't watch",
+      "sora": "worried",
+      "prompt": "The girl hides behind a cushion, covering her eyes while a scary movie plays on TV, comedic."
+    },
+    {
+      "ko": "보지 마세요",
+      "hl": "지 마세요",
+      "en": "Please don't look",
+      "sora": "scheming",
+      "prompt": "Kkachi the magpie covers its eyes with its wings in embarrassment while the girl hides a messy diary behind her back.",
+      "kkachi": true
+    },
+    {
+      "ko": "보자!",
+      "hl": "자!",
+      "en": "Let's watch!",
+      "sora": "happy",
+      "prompt": "The girl and Kkachi the magpie sit together on the couch under one blanket, pointing excitedly at the TV.",
+      "kkachi": true
+    }
+  ]
+}
