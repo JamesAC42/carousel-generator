@@ -1,0 +1,60 @@
+{
+  "slug": "opposites-coffee",
+  "mode": "words",
+  "title": "8 opposites from one coffee run",
+  "outro": "Save this for later",
+  "outroSay": "Save this for later.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.1,
+  "shots": [
+    {
+      "caption": "Sora asked for a small coffee.",
+      "say": "Sora asked for a small coffee.",
+      "prompt": "Inside a cozy Seoul cafe. Sora stands at the counter staring up in shock at the iced coffee she was just handed: a plastic cup so gigantic it is taller than she is, with a huge straw, ice cubes the size of bricks. Kkachi sits on the counter next to her, beak wide open. Low angle so the cup looks enormous.",
+      "motion": "Sora slowly tilts her head back to look up at the giant cup, mouth falling open; Kkachi hops once in surprise; the ice in the cup clinks and shifts; slow camera tilt up the cup.",
+      "words": [{ "ko": "커요", "en": "big" }]
+    },
+    {
+      "caption": "Kkachi got hers.",
+      "prompt": "Close-up on the cafe counter. Kkachi the tiny magpie proudly holds a doll-sized coffee cup with both wings, the cup no bigger than a thimble, eyes closed in bliss. Sora's hand and her giant cup are blurry in the background.",
+      "motion": "Kkachi lifts the tiny cup and takes a dainty sip, then sighs happily with closed eyes; gentle camera push in.",
+      "words": [{ "ko": "작아요", "en": "small" }]
+    },
+    {
+      "caption": "Then she saw the price.",
+      "prompt": "Sora at the cafe counter holding a very long paper receipt that unrolls down to the floor, her face pale with shock, eyes wide, one hand on her cheek. Kkachi peeks at the receipt from her shoulder. The receipt shows only blurry marks, no readable writing.",
+      "motion": "The long receipt keeps unrolling onto the floor; Sora's jaw drops and she grips her cheek; Kkachi leans in to look.",
+      "words": [{ "ko": "비싸요", "en": "expensive" }]
+    },
+    {
+      "caption": "Kkachi paid with one coin.",
+      "prompt": "Kkachi the tiny magpie standing on the cafe counter, proudly sliding one shiny silver coin across the counter with its wing, chest puffed out. Sora behind it, staring in disbelief.",
+      "motion": "Kkachi slides the coin forward with a proud little bow; the coin spins and settles; Sora blinks twice.",
+      "words": [{ "ko": "싸요", "en": "cheap" }]
+    },
+    {
+      "caption": "The cafe AC was on full blast.",
+      "prompt": "Inside the cafe, Sora sits hugging her giant iced coffee, shivering, frost on her bangs and eyelashes, her breath visible, a cold blue tint. An air conditioner on the wall blows visible icy wind. Kkachi is puffed up into a perfectly round fluffy ball next to her.",
+      "motion": "Sora shivers hard, teeth chattering; frosty wind streams from the air conditioner; Kkachi puffs up even rounder.",
+      "words": [{ "ko": "추워요", "en": "cold" }]
+    },
+    {
+      "caption": "Outside, it was summer.",
+      "prompt": "Bright Seoul street in hot summer, heat shimmer rising from the pavement, blazing sun. Sora steps out of the cafe door and droops dramatically, sweating, squinting, holding the giant iced coffee to her forehead. Kkachi is flat and melting on top of her head.",
+      "motion": "Sora wilts slowly, pressing the cold cup to her forehead; heat shimmer ripples; Kkachi slides down her head like melting butter.",
+      "words": [{ "ko": "더워요", "en": "hot" }]
+    },
+    {
+      "caption": "The bus didn't wait.",
+      "prompt": "Seoul street, a city bus speeds away from the stop with motion streaks. Sora runs after it with one arm stretched out, the giant coffee in her other arm, hair flying. Kkachi clings to her shoulder, feathers blown back.",
+      "motion": "The bus zooms out of frame fast; Sora runs after it reaching out, then slows to a stop; dust swirls.",
+      "words": [{ "ko": "빨라요", "en": "fast" }]
+    },
+    {
+      "caption": "So they walked home. Kkachi walks slowly.",
+      "prompt": "Quiet sunset sidewalk in Seoul. Sora waits far ahead, arms crossed, foot tapping, sighing. In the foreground Kkachi waddles along very slowly, taking tiny steps, carrying its tiny coffee cup, completely content.",
+      "motion": "Kkachi takes slow, tiny waddling steps toward the camera; Sora taps her foot and sighs in the background; warm light flickers through trees.",
+      "words": [{ "ko": "느려요", "en": "slow" }]
+    }
+  ]
+}

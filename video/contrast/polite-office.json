@@ -1,0 +1,76 @@
+{
+  "slug": "polite-office",
+  "mode": "pairs",
+  "title": "Friend or boss? 4 lines from Sora's first day",
+  "pairLabels": [
+    "To a friend",
+    "To your boss"
+  ],
+  "outro": "Save this for later",
+  "outroSay": "Save this for later.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.1,
+  "shots": [
+    {
+      "caption": "Sora's first day. She asked her team lead: 밥 먹었어?",
+      "say": "Sora's first day at work.",
+      "prompt": "A bright modern Korean office at lunchtime. Sora stands next to her team lead's desk holding her lunch box, giving him a big casual wave and a friendly grin. The team lead, a stern middle-aged man with grey temples, rectangular glasses and a navy suit (he looks nothing like Sora), freezes mid-sip of his tea, eyes bulging. Two coworkers behind the partition, a young man with curly brown hair and a woman with a long brown ponytail, stare in horror.",
+      "motion": "Sora waves casually; the team lead freezes, then slowly lowers his tea cup, one eyebrow twitching; the coworkers duck behind the partition.",
+      "words": [
+        {
+          "ko": "밥 먹었어?",
+          "en": "Did you eat?"
+        },
+        {
+          "ko": "식사하셨어요?",
+          "en": "Did you eat?"
+        }
+      ]
+    },
+    {
+      "caption": "Then she asked what he was doing.",
+      "prompt": "Sora leans over the stern team lead's shoulder (middle-aged man, grey temples, rectangular glasses, navy suit) to peek at his computer screen, her face very close to his. He stiffens and slowly turns his eyes toward her. The screen shows only blurry colored blocks.",
+      "motion": "Sora leans in closer with curious eyes; the team lead's eyes slide sideways toward her and a bead of sweat rolls down his temple.",
+      "words": [
+        {
+          "ko": "뭐 해?",
+          "en": "What are you doing?"
+        },
+        {
+          "ko": "뭐 하세요?",
+          "en": "What are you doing?"
+        }
+      ]
+    },
+    {
+      "caption": "He said it was his birthday.",
+      "prompt": "The stern team lead (middle-aged man, grey temples, rectangular glasses, navy suit) holds up a tiny cupcake with one lit candle, looking awkward. Sora gasps with both hands on her cheeks, eyes sparkling. Kkachi peeks out from Sora's tote bag on the desk.",
+      "motion": "The candle flame flickers; Sora gasps and bounces on her toes; the team lead looks away shyly.",
+      "words": [
+        {
+          "ko": "진짜?",
+          "en": "Really?"
+        },
+        {
+          "ko": "정말요?",
+          "en": "Really?"
+        }
+      ]
+    },
+    {
+      "caption": "Then she spilled coffee on his desk.",
+      "prompt": "Office desk chaos: a coffee cup tipped over, coffee spreading across the stern team lead's papers and keyboard. Sora bows deeply over and over in panic. The team lead (middle-aged man, grey temples, rectangular glasses, navy suit) holds up one calm hand with a tired smile. Kkachi frantically mops with a tissue.",
+      "motion": "Coffee spreads across the desk; Sora bows again and again; the team lead raises a calm hand and gives a tired smile; Kkachi scrubs with a tissue.",
+      "words": [
+        {
+          "ko": "괜찮아?",
+          "en": "Are you okay?"
+        },
+        {
+          "ko": "괜찮으세요?",
+          "en": "Are you okay?"
+        }
+      ]
+    }
+  ]
+}

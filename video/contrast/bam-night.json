@@ -1,0 +1,56 @@
+{
+  "slug": "bam-night",
+  "mode": "words",
+  "title": "밤 means night AND chestnut",
+  "outro": "Save this for later",
+  "outroSay": "Save this for later.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.1,
+  "shots": [
+    {
+      "caption": "A cold winter night in Seoul.",
+      "say": "This Korean word means two things.",
+      "prompt": "A cozy Seoul alley on a cold winter night, warm street lights, a dark blue sky with stars. Sora walks with her hands tucked in her sleeves, breath puffing in the cold air. Kkachi rides on her shoulder.",
+      "motion": "Sora walks slowly and blows warm breath into her hands; her breath puffs into the cold air; street lights glow.",
+      "words": [
+        {
+          "ko": "밤",
+          "en": "night"
+        }
+      ]
+    },
+    {
+      "caption": "Then she smelled something.",
+      "prompt": "A small street cart roasting chestnuts in a big black pan over glowing coals, smoke curling up. The vendor, an old man with a grey flat cap and a thick brown padded jacket (he looks nothing like Sora), stirs them. Close-up on the shiny brown chestnuts. Sora leans in, sniffing, eyes closed. No writing on the cart.",
+      "motion": "The vendor stirs the chestnuts; smoke curls up; Sora leans closer, sniffing dreamily.",
+      "words": [
+        {
+          "ko": "밤",
+          "en": "chestnut"
+        }
+      ]
+    },
+    {
+      "caption": "Roasted ones.",
+      "prompt": "Sora holds a small paper bag full of roasted chestnuts with both hands, steam rising from it, her face glowing with happiness. Kkachi peeks into the bag. The street cart glows behind her. No writing on the bag.",
+      "motion": "Steam rises from the bag; Sora hugs it close and does a little happy hop; Kkachi pokes its head in.",
+      "words": [
+        {
+          "ko": "군밤",
+          "en": "roasted chestnuts"
+        }
+      ]
+    },
+    {
+      "caption": "Best part of winter.",
+      "prompt": "Sora and Kkachi sit on a bench under a street light at night, sharing roasted chestnuts, Sora peeling one and smiling, Kkachi holding a piece in its beak. Snowless clear night with stars.",
+      "motion": "Sora peels a chestnut and pops it in her mouth; Kkachi nibbles its piece; the street light hums softly.",
+      "words": [
+        {
+          "ko": "밤에 밤을 먹어요",
+          "en": "I eat chestnuts at night."
+        }
+      ]
+    }
+  ]
+}

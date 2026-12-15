@@ -1,0 +1,76 @@
+{
+  "slug": "polite-class",
+  "mode": "pairs",
+  "title": "Friend or teacher? 4 lines from Sora's first class",
+  "pairLabels": [
+    "To a friend",
+    "To your teacher"
+  ],
+  "outro": "Save this for later",
+  "outroSay": "Save this for later.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.1,
+  "shots": [
+    {
+      "caption": "Sora was late to her first Korean class.",
+      "say": "Sora's first Korean class.",
+      "prompt": "A bright classroom at a language school. Sora bursts through the door out of breath, hair messy, giving the teacher a big casual wave. The teacher, a tall young man with wavy brown hair, a neat short beard and a green sweater vest (he looks nothing like Sora), stands at the whiteboard frozen with a marker in hand. Two students at desks turn around. The whiteboard has only abstract scribbles, no readable text.",
+      "motion": "Sora waves wildly in the doorway; the teacher slowly turns his head, marker still raised; the students swivel around.",
+      "words": [
+        {
+          "ko": "안녕!",
+          "en": "Hi!"
+        },
+        {
+          "ko": "안녕하세요!",
+          "en": "Hello!"
+        }
+      ]
+    },
+    {
+      "caption": "Then she knocked over his coffee.",
+      "prompt": "At the teacher's desk, a coffee mug tips over and spills across a stack of papers. Sora bows deeply in panic. The teacher (tall young man, wavy brown hair, short beard, green sweater vest) holds up both hands, wincing. Kkachi pokes its head out of Sora's backpack.",
+      "motion": "Coffee spreads over the papers; Sora bows again and again; the teacher lifts the dripping papers with a grimace.",
+      "words": [
+        {
+          "ko": "미안해",
+          "en": "Sorry"
+        },
+        {
+          "ko": "죄송합니다",
+          "en": "I'm sorry"
+        }
+      ]
+    },
+    {
+      "caption": "But she got a perfect score.",
+      "prompt": "The teacher (tall young man, wavy brown hair, short beard, green sweater vest) hands Sora a test paper with a big red circle drawn on it and no readable writing. Sora holds it up with both hands, eyes sparkling, about to cry with joy. Kkachi throws confetti.",
+      "motion": "Sora lifts the paper high and bounces; confetti falls; the teacher gives a small proud nod.",
+      "words": [
+        {
+          "ko": "고마워",
+          "en": "Thanks"
+        },
+        {
+          "ko": "감사합니다",
+          "en": "Thank you"
+        }
+      ]
+    },
+    {
+      "caption": "Class over. She left, he stayed.",
+      "prompt": "Sora stands in the classroom doorway with her backpack on, waving goodbye with a big smile. The teacher (tall young man, wavy brown hair, short beard, green sweater vest) stays behind at his desk, waving back while wiping coffee off his papers. Sunset light through the windows.",
+      "motion": "Sora waves and steps backward out of the door; the teacher waves back with a coffee-stained paper; the door slowly closes.",
+      "words": [
+        {
+          "ko": "잘 있어",
+          "en": "Bye (you stay)"
+        },
+        {
+          "ko": "안녕히 계세요",
+          "en": "Goodbye (you stay)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "slug": "polite-grandma",
+  "mode": "pairs",
+  "title": "Friend or Grandma? 4 lines from one visit",
+  "pairLabels": [
+    "To a friend",
+    "To Grandma"
+  ],
+  "outro": "Save this for later",
+  "outroSay": "Save this for later.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.1,
+  "shots": [
+    {
+      "caption": "Sora visited Grandma and brought fruit.",
+      "say": "Sora visits her grandma.",
+      "prompt": "A warm traditional Korean countryside house with a wooden floor. Sora kneels and holds out a big plate of sliced apples and pears to her grandma, a small elderly Korean woman with silver hair in a low bun, a lavender knitted cardigan and a warm wrinkled smile (she looks nothing like Sora). Kkachi sits on the low table.",
+      "motion": "Sora pushes the plate forward with both hands; Grandma smiles and reaches for a slice; Kkachi eyes the fruit.",
+      "words": [
+        {
+          "ko": "먹어",
+          "en": "Eat"
+        },
+        {
+          "ko": "드세요",
+          "en": "Eat"
+        }
+      ]
+    },
+    {
+      "caption": "Grandma fell asleep in front of the TV.",
+      "prompt": "Grandma (small elderly woman, silver hair in a low bun, lavender cardigan) dozes sitting up on a floor cushion, head nodding, in front of a glowing old TV. Sora tiptoes up and leans in close to check, whispering. A blanket on Grandma's lap.",
+      "motion": "Grandma's head nods slowly; Sora leans in and tilts her head; the TV glow flickers on their faces.",
+      "words": [
+        {
+          "ko": "자?",
+          "en": "Are you sleeping?"
+        },
+        {
+          "ko": "주무세요?",
+          "en": "Are you sleeping?"
+        }
+      ]
+    },
+    {
+      "caption": "Then Grandma vanished.",
+      "prompt": "Sora stands in the middle of the empty traditional house holding her phone up to her ear, looking around confused. Through the open sliding door behind her, far away in a vegetable garden, Grandma (silver bun, lavender cardigan) happily pulls up a giant radish. Kkachi points at the garden with a wing.",
+      "motion": "Sora turns left and right looking around; far behind her Grandma tugs the giant radish out of the ground; Kkachi flaps and points.",
+      "words": [
+        {
+          "ko": "어디 있어?",
+          "en": "Where are you?"
+        },
+        {
+          "ko": "어디 계세요?",
+          "en": "Where are you?"
+        }
+      ]
+    },
+    {
+      "caption": "At 9 PM, Sora was done. Grandma was not.",
+      "prompt": "Night in the traditional house. Sora is half asleep under a thick blanket on a floor mattress, waving weakly. Grandma (silver bun, lavender cardigan) is wide awake, energetically knitting a giant scarf that trails across the room, a cup of tea beside her. Kkachi asleep on Sora's pillow.",
+      "motion": "Sora waves sleepily and sinks under the blanket; Grandma's needles click fast and the scarf grows; Kkachi snores.",
+      "words": [
+        {
+          "ko": "잘 자",
+          "en": "Good night"
+        },
+        {
+          "ko": "안녕히 주무세요",
+          "en": "Good night"
+        }
+      ]
+    }
+  ]
+}

@@ -6,3 +6,6 @@ public/gameplay/
 clips/
 public/build/*/vo-*
 public/build/*/video.json
+public/contrast/*/shot-*-full.png
+public/contrast/*/vo-*
+public/contrast/*/video.json

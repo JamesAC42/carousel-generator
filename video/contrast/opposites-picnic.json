@@ -1,0 +1,100 @@
+{
+  "slug": "opposites-picnic",
+  "mode": "words",
+  "title": "8 opposites from one picnic",
+  "outro": "Save this for later",
+  "outroSay": "Save this for later.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.1,
+  "shots": [
+    {
+      "caption": "Picnic at the Han River.",
+      "say": "Picnic day at the Han River.",
+      "prompt": "A sunny grassy riverbank in Seoul with the Han River and a bridge behind. Sora kneels on a picnic mat holding her rumbling stomach with both hands, eyes on a closed picnic basket. Kkachi and Horang unpack the basket.",
+      "motion": "Sora clutches her stomach as it rumbles and looks pleadingly at the basket; Horang slowly opens the lid; Kkachi peeks inside.",
+      "words": [
+        {
+          "ko": "배고파요",
+          "en": "hungry"
+        }
+      ]
+    },
+    {
+      "caption": "Sora made kimbap.",
+      "prompt": "Close-up of Sora on the picnic mat taking a big bite of a round kimbap roll, eyes closed in bliss, cheeks full, little sparkles around her. A neat lunch box of kimbap slices in front of her.",
+      "motion": "Sora chews happily with closed eyes and sways side to side; sparkles twinkle.",
+      "words": [
+        {
+          "ko": "맛있어요",
+          "en": "delicious"
+        }
+      ]
+    },
+    {
+      "caption": "Horang baked cookies.",
+      "prompt": "On the picnic mat, Horang proudly holds out a plate of lumpy, burnt black cookies. Sora is mid-bite on one, her face scrunched up, eyes watering, trying to be polite. Kkachi hides behind the basket.",
+      "motion": "Sora freezes mid-chew, her face slowly scrunches; Horang waits hopefully; Kkachi ducks behind the basket.",
+      "words": [
+        {
+          "ko": "맛없어요",
+          "en": "tastes bad"
+        }
+      ]
+    },
+    {
+      "caption": "She ate all the kimbap anyway.",
+      "prompt": "Sora lies flat on her back on the picnic mat, her belly round and full, a blissful sleepy smile, empty lunch boxes around her. Kkachi sits on her belly. Blue sky with fluffy clouds.",
+      "motion": "Sora pats her full belly and lets out a satisfied sigh; Kkachi bobs up and down on her belly as she breathes.",
+      "words": [
+        {
+          "ko": "배불러요",
+          "en": "full"
+        }
+      ]
+    },
+    {
+      "caption": "Then a busker set up next to them.",
+      "prompt": "On the riverbank, a young busker with spiky dyed-blond hair and a leather jacket (he looks nothing like Sora) plays an electric guitar into two huge speakers right next to the picnic mat. Sora, Horang and Kkachi cover their ears, hair blown back by the sound.",
+      "motion": "The busker strums hard; the speakers pulse; Sora's hair and the picnic mat edge flutter back; everyone squeezes their ears.",
+      "words": [
+        {
+          "ko": "시끄러워요",
+          "en": "noisy"
+        }
+      ]
+    },
+    {
+      "caption": "He left.",
+      "prompt": "The same riverbank, now peaceful at golden hour. Only the empty spot where the speakers were. Sora, Horang and Kkachi sit together on the mat looking at the calm water, relaxed. A single leaf drifts by.",
+      "motion": "A leaf drifts down slowly; the river shimmers; Sora closes her eyes and breathes out.",
+      "words": [
+        {
+          "ko": "조용해요",
+          "en": "quiet"
+        }
+      ]
+    },
+    {
+      "caption": "The sunset was so bright.",
+      "prompt": "A dazzling orange sunset over the Han River and a bridge, golden light everywhere. Sora, Horang and Kkachi sit on the mat seen from behind, shading their eyes from the bright light.",
+      "motion": "The sun glows and flares; light ripples on the water; Sora lifts a hand to shade her eyes.",
+      "words": [
+        {
+          "ko": "밝아요",
+          "en": "bright"
+        }
+      ]
+    },
+    {
+      "caption": "Then nobody could find the way home.",
+      "prompt": "The riverbank at night, very dark, only faint city lights far away. Sora, Horang and Kkachi huddle together, Kkachi holding up a tiny glowing phone screen as a flashlight, everyone squinting into the dark.",
+      "motion": "The tiny phone light flickers; the three of them shuffle forward together, peering into the dark.",
+      "words": [
+        {
+          "ko": "어두워요",
+          "en": "dark"
+        }
+      ]
+    }
+  ]
+}
