@@ -1,0 +1,100 @@
+{
+  "slug": "opposites-moving",
+  "mode": "words",
+  "title": "8 opposites from Sora's moving day",
+  "outro": "Save this for later",
+  "outroSay": "Save this for later.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.1,
+  "shots": [
+    {
+      "caption": "Moving day. Sora packed one box.",
+      "say": "Sora's moving day.",
+      "prompt": "A small Seoul apartment hallway on moving day. Sora strains to lift one enormous cardboard box taller than she is, knees wobbling, face red, cheeks puffed. Kkachi sits on top of the box. Low angle so the box looks huge.",
+      "motion": "Sora tries to lift the box, wobbles and lifts it only a few centimeters before setting it down with a gasp; Kkachi bounces on top.",
+      "words": [
+        {
+          "ko": "무거워요",
+          "en": "heavy"
+        }
+      ]
+    },
+    {
+      "caption": "Horang carried it with one paw.",
+      "prompt": "Horang the small round tiger with round glasses lifts a huge cardboard box high over his head with one paw, totally relaxed, a pillow poking out of the top flap. Sora stares with her jaw dropped. Apartment hallway.",
+      "motion": "Horang lifts the big box with one paw and twirls it; a pillow pops out of the top; Sora blinks in disbelief.",
+      "words": [
+        {
+          "ko": "가벼워요",
+          "en": "light"
+        }
+      ]
+    },
+    {
+      "caption": "Sora's stuff:",
+      "prompt": "A mountain of cardboard boxes, plants, lamps and stuffed toys piled up to the ceiling of a small empty Seoul apartment. Sora peeks out from behind the pile, sheepish. No writing on the boxes.",
+      "motion": "The pile of boxes sways slightly; one stuffed toy slides off the top; Sora peeks out and smiles awkwardly; slow camera tilt up the pile.",
+      "words": [
+        {
+          "ko": "많아요",
+          "en": "a lot"
+        }
+      ]
+    },
+    {
+      "caption": "Kkachi's stuff:",
+      "prompt": "Kkachi the tiny magpie stands proudly next to one matchbox-sized cardboard box on an empty wooden floor, wings on hips. Huge empty room behind it. No writing on the box.",
+      "motion": "Kkachi pats its tiny box with a wing and puffs out its chest; dust motes float in the sunlight.",
+      "words": [
+        {
+          "ko": "적어요",
+          "en": "few, little"
+        }
+      ]
+    },
+    {
+      "caption": "The hallway to her new door:",
+      "prompt": "An extremely long, narrow apartment building corridor stretching far into the distance, rows of identical doors on both sides, one door open at the very far end. Sora stands at the near end hugging a box, slumped, staring down the endless hallway. Kkachi flies easily ahead. No writing or numbers on the doors.",
+      "motion": "The camera slowly pushes down the endless corridor; Sora's shoulders drop and she sighs; Kkachi flutters ahead.",
+      "words": [
+        {
+          "ko": "길어요",
+          "en": "long"
+        }
+      ]
+    },
+    {
+      "caption": "Her new bed:",
+      "prompt": "A tiny bedroom. Sora lies on a bed that is far too short for her, her feet and ankles sticking out over the end, her face annoyed. Kkachi sits on her toes.",
+      "motion": "Sora wiggles her feet hanging off the end of the bed and sighs; Kkachi hops on her toes.",
+      "words": [
+        {
+          "ko": "짧아요",
+          "en": "short"
+        }
+      ]
+    },
+    {
+      "caption": "But she cleaned everything.",
+      "prompt": "The finished small apartment, spotless and sparkling, sunlight on the shiny wooden floor, neat shelves and plants. Sora stands proudly holding a mop, Horang and Kkachi beside her looking impressed.",
+      "motion": "Sparkles glint across the clean floor; Sora leans on the mop and nods proudly; Horang claps.",
+      "words": [
+        {
+          "ko": "깨끗해요",
+          "en": "clean"
+        }
+      ]
+    },
+    {
+      "caption": "After the pizza party:",
+      "prompt": "The same small apartment after a pizza party: pizza boxes, crumbs and soda cans everywhere, a pillow fort, Horang asleep on the floor holding a slice, Kkachi asleep in an empty pizza box, Sora on the sofa staring at the mess with a tired face. No writing on the boxes.",
+      "motion": "Horang snores and his belly rises and falls; Kkachi shifts in the pizza box; Sora slowly slides down the sofa.",
+      "words": [
+        {
+          "ko": "더러워요",
+          "en": "dirty"
+        }
+      ]
+    }
+  ]
+}

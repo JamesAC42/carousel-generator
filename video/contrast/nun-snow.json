@@ -1,0 +1,56 @@
+{
+  "slug": "nun-snow",
+  "mode": "words",
+  "title": "눈 means snow AND eye",
+  "outro": "Save this for later",
+  "outroSay": "Save this for later.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.1,
+  "shots": [
+    {
+      "caption": "First snow in Seoul.",
+      "say": "This Korean word means two things.",
+      "prompt": "A quiet Seoul street with a small palace gate in the background, big fluffy snowflakes falling. Sora in a red knitted scarf over her hanbok stands with her arms open wide and her face turned up, delighted. Kkachi in its scarf catches snowflakes.",
+      "motion": "Big snowflakes drift down; Sora spins slowly with her arms open; Kkachi snaps at a snowflake.",
+      "words": [
+        {
+          "ko": "눈",
+          "en": "snow"
+        }
+      ]
+    },
+    {
+      "caption": "Horang built a snowman: snow + person.",
+      "prompt": "Horang the small round tiger with round glasses proudly stands next to a big round snowman that looks just like him, with round glasses made of twigs and a scarf. Snow falling. Sora laughs in the background.",
+      "motion": "Horang pats the snowman's head and poses; a little snow slides off the snowman's head; snow keeps falling.",
+      "words": [
+        {
+          "ko": "눈사람",
+          "en": "snowman"
+        }
+      ]
+    },
+    {
+      "caption": "Sora looked up at the sky.",
+      "prompt": "Extreme close-up of Sora's face looking up, her big sparkling eyes reflecting the falling snow, snowflakes landing on her bangs and eyelashes.",
+      "motion": "Sora's eyes follow a snowflake falling toward her; she blinks slowly; snowflakes drift past.",
+      "words": [
+        {
+          "ko": "눈",
+          "en": "eye"
+        }
+      ]
+    },
+    {
+      "caption": "Bad idea.",
+      "prompt": "Sora squeezes one eye shut with a funny pained face, rubbing it with her mitten, a snowflake on her eyelashes. Kkachi and Horang next to her laughing so hard they are falling over in the snow.",
+      "motion": "Sora rubs her eye and stomps her foot; Kkachi rolls in the snow laughing; Horang holds his belly.",
+      "words": [
+        {
+          "ko": "눈에 눈이 들어갔어요",
+          "en": "Snow got in my eye."
+        }
+      ]
+    }
+  ]
+}
