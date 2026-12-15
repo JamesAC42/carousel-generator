@@ -1,0 +1,56 @@
+{
+  "slug": "bae-three",
+  "mode": "words",
+  "title": "배 means boat, pear AND stomach",
+  "outro": "Save this for later",
+  "outroSay": "Save this for later.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.1,
+  "shots": [
+    {
+      "caption": "Sora went out on a boat.",
+      "say": "This one Korean word means three different things.",
+      "prompt": "A small wooden rowboat on the Han River in Seoul on a sunny day, city skyline and a bridge behind. Sora sits in the boat smiling, holding the oars, a big paper bag of round Asian pears on the seat next to her. Kkachi perches on the front of the boat.",
+      "motion": "The boat bobs gently on the water; Sora rows once and smiles; sunlight glitters on the river; Kkachi flaps its wings once.",
+      "words": [
+        {
+          "ko": "배",
+          "en": "boat"
+        }
+      ]
+    },
+    {
+      "caption": "She brought pears. A lot of pears.",
+      "prompt": "In the rowboat, Sora happily bites into a big round golden Korean pear, cheeks full, juice sparkling, surrounded by a heap of pear cores. Kkachi stares at the pile of cores, worried.",
+      "motion": "Sora takes a big crunchy bite and chews happily; a pear core rolls across the boat floor; Kkachi's eyes follow it nervously.",
+      "words": [
+        {
+          "ko": "배",
+          "en": "pear"
+        }
+      ]
+    },
+    {
+      "caption": "Then her stomach started to hurt.",
+      "prompt": "In the rowboat, Sora is hunched over clutching her stomach, face a little green, eyes swirly, the empty paper bag at her feet. Kkachi gently pats her back with a wing. The boat rocks on small waves.",
+      "motion": "Sora groans and sways with the rocking boat, holding her stomach; Kkachi pats her back; small waves lap at the boat.",
+      "words": [
+        {
+          "ko": "배",
+          "en": "stomach"
+        }
+      ]
+    },
+    {
+      "caption": "So she said:",
+      "prompt": "Sora lies back in the rowboat with a hand on her stomach, a sheepish embarrassed smile, a few pear cores around her. Kkachi sits on her stomach looking at the camera. Peaceful sunset over the Han River.",
+      "motion": "Sora lets out a long sigh and gives a sheepish smile; Kkachi turns to look at the camera; the sunset glows.",
+      "words": [
+        {
+          "ko": "배에서 배를 먹었더니 배가 아파요",
+          "en": "I ate pears on the boat, and now my stomach hurts."
+        }
+      ]
+    }
+  ]
+}
