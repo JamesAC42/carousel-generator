@@ -91,8 +91,7 @@ video.words.forEach((w, i) => w.pics.forEach((pic, j) => {
 for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(f => f()));
 
 // ---------- timing ----------
-// must match DROP / FLY / MERGE in src/conj/Conj.tsx
-const DROP = 0.4, FLY = 0.38, MERGE = 0.22;
+const ANIM = 1.05; // must match ANIM in src/conj/Conj.tsx
 const sfx = [];
 const dot = s => /[.?!]$/.test(s) ? s : `${s}.`;
 let t = 0.15;
@@ -107,12 +106,11 @@ for (const w of video.words) {
   const e = await tts(dot(w.en), 'en'); w.audio.push({ src: e.src, at }); at += e.len + 0.25;
   for (const s of w.steps) {
     s.start = at;
-    const addAt = s.drop ? DROP * 0.75 : 0;
-    if (s.drop) sfx.push({ src: 'sfx/flip.mp3', at, volume: 0.25 });
-    if (s.add) { sfx.push({ src: 'sfx/whoosh.mp3', at: at + addAt, volume: 0.25 }); sfx.push({ src: 'sfx/pop.mp3', at: at + addAt + FLY, volume: 0.35 }); }
-    at += s.add ? addAt + FLY + MERGE + 0.95 : DROP + 0.65; // time to read the note
+    if (!s.add) sfx.push({ src: 'sfx/flip.mp3', at, volume: 0.25 });
+    else { sfx.push({ src: 'sfx/whoosh.mp3', at, volume: 0.22 }); sfx.push({ src: 'sfx/pop.mp3', at: at + ANIM * 0.48, volume: 0.32 }); }
+    at += ANIM + (s.add ? 0.75 : 0.3); // a rest to read the note
   }
-  w.done = at - 0.6;
+  w.done = w.steps.at(-1).start + ANIM + 0.15;
   sfx.push({ src: 'sfx/ding.mp3', at: w.done, volume: 0.25 });
   at = w.done + 0.25;
   const f = await tts(w.final, 'ko'); w.audio.push({ src: f.src, at }); at += f.len + 0.2;

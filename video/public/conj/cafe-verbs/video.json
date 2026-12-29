@@ -26,7 +26,7 @@
           "label": "+아도",
           "note": "-아도 means \"even if\". The last vowel is ㅏ, so it's 아도, not 어도",
           "en": "even if I sit",
-          "start": 8.040204
+          "start": 8.340204
         },
         {
           "add": " 돼요?",
@@ -34,7 +34,7 @@
           "label": "+돼요?",
           "note": "돼요? means \"is it okay?\" Together: may I...?",
           "en": "Can I sit?",
-          "start": 9.590204
+          "start": 10.140204
         }
       ],
       "pics": [
@@ -61,15 +61,15 @@
         },
         {
           "src": "conj/cafe-verbs/vo-9d64193932.mp3",
-          "at": 10.790204000000001
+          "at": 11.590204000000002
         },
         {
           "src": "conj/cafe-verbs/vo-a65b52d38d.mp3",
-          "at": 11.904490000000001
+          "at": 12.704490000000002
         }
       ],
-      "done": 10.540204000000001,
-      "end": 13.271021000000001
+      "done": 11.340204000000002,
+      "end": 14.071021000000002
     },
     {
       "dict": "마시다",
@@ -83,7 +83,7 @@
           "label": "−다",
           "note": "Drop -다 to get the stem 마시-",
           "en": "drink",
-          "start": 15.405511
+          "start": 16.205511
         },
         {
           "add": "었",
@@ -91,7 +91,7 @@
           "label": "+었",
           "note": "Past tense -었-. 시 + 었 squeeze into 셨",
           "en": "drank",
-          "start": 16.455511
+          "start": 17.555511000000003
         },
         {
           "add": "어요",
@@ -99,7 +99,7 @@
           "label": "+어요",
           "note": "Add the polite ending -어요",
           "en": "I drank (polite)",
-          "start": 18.005511000000002
+          "start": 19.355511000000003
         }
       ],
       "pics": [
@@ -114,27 +114,27 @@
           "image": "conj/cafe-verbs/w2-final.jpg"
         }
       ],
-      "start": 13.271021000000001,
+      "start": 14.071021000000002,
       "audio": [
         {
           "src": "conj/cafe-verbs/vo-356c0b32fe.mp3",
-          "at": 13.621021
+          "at": 14.421021000000001
         },
         {
           "src": "conj/cafe-verbs/vo-09ad12d380.mp3",
-          "at": 14.450205
+          "at": 15.250205000000001
         },
         {
           "src": "conj/cafe-verbs/vo-6212feffa3.mp3",
-          "at": 19.205511
+          "at": 20.805511000000003
         },
         {
           "src": "conj/cafe-verbs/vo-12187c16ac.mp3",
-          "at": 20.319797
+          "at": 21.919797000000003
         }
       ],
-      "done": 18.955511,
-      "end": 21.555715000000003
+      "done": 20.555511000000003,
+      "end": 23.155715000000004
     },
     {
       "dict": "먹다",
@@ -148,7 +148,7 @@
           "label": "−다",
           "note": "Drop -다 to get the stem 먹-",
           "en": "eat",
-          "start": 23.690205000000006
+          "start": 25.290205000000007
         },
         {
           "add": "고 싶다",
@@ -156,7 +156,7 @@
           "label": "+고 싶다",
           "note": "-고 싶다 means \"to want to\"",
           "en": "to want to eat",
-          "start": 24.740205000000007
+          "start": 26.64020500000001
         },
         {
           "drop": "다",
@@ -165,7 +165,7 @@
           "label": "+어요",
           "note": "싶다 conjugates too: drop -다, add -어요",
           "en": "I want to eat",
-          "start": 26.290205000000007
+          "start": 28.44020500000001
         }
       ],
       "pics": [
@@ -180,27 +180,27 @@
           "image": "conj/cafe-verbs/w3-final.jpg"
         }
       ],
-      "start": 21.555715000000003,
+      "start": 23.155715000000004,
       "audio": [
         {
           "src": "conj/cafe-verbs/vo-0c7c1042ca.mp3",
-          "at": 21.905715000000004
+          "at": 23.505715000000006
         },
         {
           "src": "conj/cafe-verbs/vo-1659229087.mp3",
-          "at": 22.734899000000006
+          "at": 24.334899000000007
         },
         {
           "src": "conj/cafe-verbs/vo-74f3143dc5.mp3",
-          "at": 27.790205000000007
+          "at": 29.89020500000001
         },
         {
           "src": "conj/cafe-verbs/vo-0c80bda20c.mp3",
-          "at": 29.035103000000007
+          "at": 31.135103000000008
         }
       ],
-      "done": 27.540205000000007,
-      "end": 30.558368000000005
+      "done": 29.64020500000001,
+      "end": 32.65836800000001
     },
     {
       "dict": "기다리다",
@@ -214,7 +214,7 @@
           "label": "−다",
           "note": "Drop -다 to get the stem 기다리-",
           "en": "wait",
-          "start": 32.797347
+          "start": 34.89734700000001
         },
         {
           "add": "ㄹ",
@@ -222,7 +222,7 @@
           "label": "+ㄹ",
           "note": "ㄹ slides under 리 and becomes 릴",
           "en": "will wait",
-          "start": 33.847347
+          "start": 36.24734700000001
         },
         {
           "add": "게요",
@@ -230,7 +230,7 @@
           "label": "+게요",
           "note": "-(으)ㄹ게요 = \"I'll\", a promise to the listener",
           "en": "I'll wait",
-          "start": 35.397346999999996
+          "start": 38.04734700000001
         }
       ],
       "pics": [
@@ -245,31 +245,31 @@
           "image": "conj/cafe-verbs/w4-final.jpg"
         }
       ],
-      "start": 30.558368000000005,
+      "start": 32.65836800000001,
       "audio": [
         {
           "src": "conj/cafe-verbs/vo-88e7cf0840.mp3",
-          "at": 30.908368000000007
+          "at": 33.00836800000001
         },
         {
           "src": "conj/cafe-verbs/vo-3ad4e7ad78.mp3",
-          "at": 31.842041000000005
+          "at": 33.94204100000001
         },
         {
           "src": "conj/cafe-verbs/vo-4d23bc41b8.mp3",
-          "at": 36.59734699999999
+          "at": 39.497347000000005
         },
         {
           "src": "conj/cafe-verbs/vo-96c2c54986.mp3",
-          "at": 37.71163299999999
+          "at": 40.611633000000005
         },
         {
           "src": "conj/cafe-verbs/vo-32b8c201b8.mp3",
-          "at": 39.312448999999994
+          "at": 42.21244900000001
         }
       ],
-      "done": 36.34734699999999,
-      "end": 38.71244899999999
+      "done": 39.247347000000005,
+      "end": 41.612449000000005
     }
   ],
   "sheet": {
@@ -356,6 +356,7 @@
     "cta": "See how any verb is built at hanbokstudy.com"
   },
   "outro": "Save this sheet. And break down any Korean sentence at hanbok study dot com.",
+  "hookWord": 1,
   "introAudio": [
     {
       "src": "conj/cafe-verbs/vo-389dae6359.mp3",
@@ -363,8 +364,8 @@
     }
   ],
   "hookEnd": 4.907959,
-  "sheetStart": 38.71244899999999,
-  "duration": 46.46755099999999,
+  "sheetStart": 41.612449000000005,
+  "duration": 49.367551000000006,
   "sfx": [
     {
       "src": "sfx/flip.mp3",
@@ -373,122 +374,117 @@
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 8.040204,
-      "volume": 0.25
+      "at": 8.340204,
+      "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 8.420204,
-      "volume": 0.35
+      "at": 8.844204,
+      "volume": 0.32
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 9.590204,
-      "volume": 0.25
+      "at": 10.140204,
+      "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 9.970204,
-      "volume": 0.35
+      "at": 10.644204,
+      "volume": 0.32
     },
     {
       "src": "sfx/ding.mp3",
-      "at": 10.540204000000001,
+      "at": 11.340204000000002,
       "volume": 0.25
     },
     {
       "src": "sfx/flip.mp3",
-      "at": 15.405511,
+      "at": 16.205511,
       "volume": 0.25
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 16.455511,
-      "volume": 0.25
+      "at": 17.555511000000003,
+      "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 16.835511,
-      "volume": 0.35
+      "at": 18.059511000000004,
+      "volume": 0.32
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 18.005511000000002,
-      "volume": 0.25
+      "at": 19.355511000000003,
+      "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 18.385511,
-      "volume": 0.35
+      "at": 19.859511000000005,
+      "volume": 0.32
     },
     {
       "src": "sfx/ding.mp3",
-      "at": 18.955511,
+      "at": 20.555511000000003,
       "volume": 0.25
     },
     {
       "src": "sfx/flip.mp3",
-      "at": 23.690205000000006,
+      "at": 25.290205000000007,
       "volume": 0.25
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 24.740205000000007,
-      "volume": 0.25
+      "at": 26.64020500000001,
+      "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 25.120205000000006,
-      "volume": 0.35
-    },
-    {
-      "src": "sfx/flip.mp3",
-      "at": 26.290205000000007,
-      "volume": 0.25
+      "at": 27.14420500000001,
+      "volume": 0.32
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 26.590205000000008,
-      "volume": 0.25
+      "at": 28.44020500000001,
+      "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 26.970205000000007,
-      "volume": 0.35
+      "at": 28.94420500000001,
+      "volume": 0.32
     },
     {
       "src": "sfx/ding.mp3",
-      "at": 27.540205000000007,
+      "at": 29.64020500000001,
       "volume": 0.25
     },
     {
       "src": "sfx/flip.mp3",
-      "at": 32.797347,
+      "at": 34.89734700000001,
       "volume": 0.25
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 33.847347,
-      "volume": 0.25
+      "at": 36.24734700000001,
+      "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 34.227347,
-      "volume": 0.35
+      "at": 36.75134700000001,
+      "volume": 0.32
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 35.397346999999996,
-      "volume": 0.25
+      "at": 38.04734700000001,
+      "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 35.777347,
-      "volume": 0.35
+      "at": 38.55134700000001,
+      "volume": 0.32
     },
     {
       "src": "sfx/ding.mp3",
-      "at": 36.34734699999999,
+      "at": 39.247347000000005,
       "volume": 0.25
     }
   ]

@@ -4,6 +4,11 @@ import {
   useCurrentFrame, useVideoConfig
 } from 'remotion';
 import type { ConjVideo, ConjWord } from './types';
+// The breakdown page's word build (hanbok app/src/lib, copied): same tiles, strokes and motion as the site.
+// @ts-ignore plain JS
+import { buildWord } from './wb/wordBuild.js';
+// @ts-ignore plain JS
+import { drawBuild, sceneWidth, HEIGHT, TILE } from './wb/wordBuildDraw.js';
 
 // Bright Path colors (hanbok app/src/styles/brightpath.scss)
 const INK = '#1F2433';
@@ -16,6 +21,7 @@ const BLUE = '#3D64E8';
 const KEEP = '#FFB020';
 const REV = '#FF5A5F';
 const W = 1080;
+const STAGE = '#FBF5EE';
 
 const FONTS: [string, string][] = [['TikTokSans', 'fonts/TikTokSans.ttf'], ['Jua', 'fonts/Jua.ttf'], ['LilitaOne', 'fonts/LilitaOne.ttf']];
 function useFonts() {
@@ -33,47 +39,73 @@ const ease = Easing.out(Easing.cubic);
 const prefix = (a: string, b: string) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i; };
 const koSize = (s: string, max: number, width: number) => Math.min(max, Math.floor(width / Math.max(1, s.replace(/ /g, '').length + 0.4 * (s.split(' ').length - 1))));
 
-// timing inside one step, shared with make-conj.mjs
-export const DROP = 0.4, FLY = 0.38, MERGE = 0.22;
+// Seconds for one step's motion (the site uses 1.25 s); make-conj.mjs schedules the rests between steps.
+export const ANIM = 1.05;
 
-type WordView = { base: string; changed: number; falling?: { text: string; p: number }; flying?: { text: string; p: number }; pop: number; meaning: string; k: number; meaningPop: number };
+// Site tones: --tone-N in wordbuild.module.scss (Bright Path colour mixed a little toward the foreground)
+const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixHex = (a: string, b: string, p: number) => '#' + hex(a).map((v, i) => Math.round(v * p + hex(b)[i] * (1 - p)).toString(16).padStart(2, '0')).join('');
+const FG = '#171717';
+const TONES: Record<string, string> = {
+  0: mixHex('#3D64E8', FG, 0.9), 1: mixHex('#13B5A6', FG, 0.74), 2: mixHex('#FF8A00', FG, 0.8),
+  3: mixHex('#8E6CF0', FG, 0.88), 4: mixHex('#F06CB4', FG, 0.78), drop: mixHex('#FF5A5F', FG, 0.86)
+};
+const LINE = mixHex(FG, '#FFFFFF', 0.13);
+const TILE_BG = mixHex(FG, '#FFFFFF', 0.01);
+const toneOf = (t: unknown) => TONES[String(t ?? 0)] ?? TONES[0];
+const blend = (l: any) => (l.toneTo === undefined || l.toneTo === l.tone ? toneOf(l.tone) : mixHex(toneOf(l.toneTo), toneOf(l.tone), l.toneBy || 0));
 
-function wordView(w: ConjWord, t: number): WordView {
-  const steps = w.steps;
+const builds = new Map<string, any>();
+const buildOf = (w: ConjWord) => {
+  if (!builds.has(w.dict)) builds.set(w.dict, buildWord({
+    text: w.final, dictionary_form: w.dict,
+    grammar: { conjugation: { steps: w.steps.map(st => ({ step: st.label, explanation: st.note, form: st.result, piece: st.add ?? '', meaning: st.en })) } }
+  }, 'ko'));
+  return builds.get(w.dict);
+};
+// where the build is (0 = dictionary form, 1.5 = halfway through the second step) at time t
+const buildT = (w: ConjWord, t: number) => {
   let k = -1;
-  steps.forEach((s, i) => { if (t >= (s.start ?? Infinity)) k = i; });
-  if (k < 0) return { base: w.dict, changed: w.dict.length, pop: 0, meaning: w.en, k, meaningPop: 0 };
-  const s = steps[k];
-  const prev = k === 0 ? w.dict : steps[k - 1].result;
-  const p = t - (s.start ?? 0);
-  const stem = s.drop ? prev.slice(0, prev.length - s.drop.length) : prev;
-  const addAt = s.drop ? DROP * 0.75 : 0;
-  const mergeAt = s.add ? addAt + FLY : DROP;
-  if (s.drop && p < DROP && (!s.add || p < addAt)) {
-    return { base: stem, changed: stem.length, falling: { text: s.drop, p: p / DROP }, pop: 0, meaning: k === 0 ? w.en : steps[k - 1].en, k, meaningPop: 0 };
-  }
-  if (s.add && p < mergeAt) {
-    const fall = s.drop && p < DROP ? { text: s.drop, p: p / DROP } : undefined;
-    return { base: stem, changed: stem.length, falling: fall, flying: { text: s.add, p: (p - addAt) / FLY }, pop: 0, meaning: k === 0 ? w.en : steps[k - 1].en, k, meaningPop: 0 };
-  }
-  const since = p - mergeAt;
-  const pop = interpolate(since, [0, MERGE], [1, 0], clamp);
-  const changed = s.add ? prefix(stem, s.result) : s.result.length;
-  return { base: s.result, changed, pop, meaning: s.en, k, meaningPop: pop };
-}
+  w.steps.forEach((st, i) => { if (t >= (st.start ?? Infinity)) k = i; });
+  if (k < 0) return 0;
+  return k + Math.min(1, (t - (w.steps[k].start ?? 0)) / ANIM);
+};
 
-const Ko: React.FC<{ text: string; changed: number; size: number; color?: string }> = ({ text, changed, size, color = INK }) => (
-  <span style={{ fontFamily: 'Jua', fontSize: size, color, whiteSpace: 'pre', lineHeight: 1 }}>
-    {text.slice(0, changed)}<span style={{ color: TEAL }}>{text.slice(changed)}</span>
-  </span>
-);
+const Scene: React.FC<{ build: any; t: number; done: number; maxW: number; maxScale: number }> = ({ build, t, done, maxW, maxScale }) => {
+  const { tiles, letters } = drawBuild(build, t, done);
+  const w = sceneWidth(build);
+  const scale = Math.min(maxScale, maxW / w);
+  return (
+    <svg width={w * scale} height={HEIGHT * scale} viewBox={`${-w / 2} 0 ${w} ${HEIGHT}`} style={{ overflow: 'visible' }}>
+      {tiles.map((tile: any) => {
+        const by = Math.max(tile.tintBy, tile.glow);
+        const color = toneOf(tile.tint ?? 1);
+        return (
+          <g key={tile.key} opacity={tile.opacity} transform={`translate(${tile.x + TILE / 2} ${tile.y + TILE / 2}) rotate(${tile.rotate}) scale(${tile.scale})`}>
+            <rect x="-50" y="-43" width="100" height="100" rx="24" fill={mixHex(color, LINE, by * 0.75)} />
+            <rect x="-50" y="-50" width="100" height="100" rx="24" strokeWidth="3" fill={mixHex(color, TILE_BG, by * 0.16)} stroke={mixHex(color, LINE, by * 0.75)} />
+          </g>
+        );
+      })}
+      {letters.map((l: any) => {
+        const turn = l.rotate ? `rotate(${l.rotate} ${l.about[0]} ${l.about[1]})` : undefined;
+        if (l.text) return <text key={l.key} opacity={l.opacity} fill={blend(l)} textAnchor="middle" dominantBaseline="central" fontFamily="Jua" fontSize={58} transform={`${turn || ''} translate(${l.x} ${l.y}) scale(${l.scale ?? 1} ${(l.scale ?? 1) * (l.squash ?? 1)})`}>{l.text}</text>;
+        return (
+          <g key={l.key} opacity={l.opacity} transform={turn} strokeWidth={l.weight * 1.12} stroke={blend(l)} fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {l.d.map((d: string, i: number) => <path key={i} d={d} />)}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
 
 const Card: React.FC<{ children: React.ReactNode; style?: React.CSSProperties; color?: string; shade?: string }> = ({ children, style, color = 'white', shade = '#D5DAE6' }) => (
   <div style={{ background: color, border: `4px solid ${shade}`, borderBottomWidth: 12, borderRadius: 36, ...style }}>{children}</div>
 );
 
 const Picture: React.FC<{ a?: string; b?: string; mix: number; enter: number; counter?: string }> = ({ a, b, mix, enter, counter }) => (
-  <div style={{ position: 'absolute', top: 215, left: (W - 840) / 2, width: 840, height: 840, transform: `translateX(${(1 - enter) * 700}px) rotate(${(1 - enter) * 8}deg)`, opacity: enter }}>
+  <div style={{ position: 'absolute', top: 200, left: (W - 760) / 2, width: 760, height: 760, transform: `translateX(${(1 - enter) * 700}px) rotate(${(1 - enter) * 8}deg)`, opacity: enter }}>
     <div style={{ position: 'absolute', inset: 0, borderRadius: 44, overflow: 'hidden', border: `8px solid white`, boxShadow: '0 14px 0 #D5DAE6, 0 20px 40px #1F243322', background: 'white' }}>
       {a && <Img src={staticFile(a)} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover' }} />}
       {b && <Img src={staticFile(b)} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', opacity: mix, transform: `scale(${1.08 - 0.08 * mix})` }} />}
@@ -106,99 +138,86 @@ export const Conj: React.FC<{ video: ConjVideo }> = ({ video }) => {
   let body: React.ReactNode = null;
 
   if (wi < 0) {
-    // cold open: the most useful result first
-    const h = words[0];
+    // cold open: the most useful result first, already built
+    const h = words[video.hookWord ?? 0];
+    const b = buildOf(h);
     const p = interpolate(t, [0, 0.35], [0.85, 1], { ...clamp, easing: ease });
-    const arrow = interpolate(t, [0.5, 0.9], [0, 1], clamp);
     body = (<>
       <Picture a={h.pics[1].image} mix={0} enter={1} />
-      <div style={{ position: 'absolute', top: 1110, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${p})` }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 26 }}>
-          <span style={{ fontFamily: 'Jua', fontSize: 92, color: MUTED }}>{h.dict}</span>
-          <span style={{ fontFamily: 'LilitaOne', fontSize: 80, color: TEAL, opacity: arrow, transform: `translateX(${(1 - arrow) * -30}px)` }}>→</span>
-          <Ko text={h.final} changed={prefix(h.dict.slice(0, -1), h.final)} size={koSize(h.final, 140, 600)} />
+      <div style={{ position: 'absolute', top: 990, left: 60, right: 60, height: 440, borderRadius: 40, background: STAGE, border: `4px solid ${LINE}`, overflow: 'hidden' }}>
+        <AbsoluteFill style={{ backgroundImage: `radial-gradient(${LINE} 2.5px, transparent 3px)`, backgroundSize: '30px 30px' }} />
+        <div style={{ position: 'absolute', top: 16, left: 0, right: 0, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 40, color: MUTED }}>
+          <span style={{ fontFamily: 'Jua', color: toneOf(0) }}>{h.dict}</span> {h.en} →
         </div>
-        <div style={{ fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 52, color: INK, marginTop: 18 }}>
-          <span style={{ color: MUTED }}>{h.en}</span> <span style={{ color: TEAL }}>→</span> {h.finalEn}
+        <div style={{ position: 'absolute', top: 28, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${p})` }}>
+          <Scene build={b} t={b.steps.length} done={1} maxW={900} maxScale={1.6} />
         </div>
+        <div style={{ position: 'absolute', bottom: 26, left: 0, right: 0, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 900, fontSize: 60, color: INK }}>{h.finalEn}</div>
       </div>
-      <Card style={{ position: 'absolute', top: 1470, left: 80, right: 80, padding: '34px 40px', textAlign: 'center' }} color={TEAL_SOFT} shade="#A6E2DA">
-        <div style={{ fontFamily: 'TikTokSans', fontWeight: 900, fontSize: 64, color: TEAL_D, lineHeight: 1.15 }}>{video.hook}</div>
-      </Card>
+      <div style={{ position: 'absolute', top: 1500, left: 60, right: 60, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 900, fontSize: 66, color: TEAL_D, lineHeight: 1.15 }}>{video.hook}</div>
     </>);
   } else if (w) {
-    const v = wordView(w, t);
+    const b = buildOf(w);
+    const last = b.steps.length;
+    const tb = buildT(w, t);
     const enter = interpolate(t - (w.start ?? 0), [0, 0.3], [0, 1], { ...clamp, easing: ease });
     const done = w.done ?? Infinity;
+    const lit = interpolate(t, [done, done + 0.3], [0, 1], clamp);
+    const hop = t >= done ? Math.sin(Math.PI * Math.min(1, (t - done) / 0.35)) * 34 : 0;
     const mix = interpolate(t, [done, done + 0.35], [0, 1], clamp);
     const final = t >= done;
-    const n = w.steps.length;
-    const size = koSize(w.final, 150, 860);
-    const ticks = [w.dict, ...w.steps.map(s => s.label)];
-    const kPos = (() => {
-      if (v.k < 0) return 0;
-      const s = w.steps[v.k];
-      return v.k + interpolate(t - (s.start ?? 0), [0, 0.3], [0, 1], { ...clamp, easing: ease });
-    })();
-    const trackL = 120, trackW = 840;
-    const tickX = (i: number) => trackL + (trackW * i) / n;
-    const step = v.k >= 0 ? w.steps[v.k] : undefined;
-    const noteIn = step ? interpolate(t - (step.start ?? 0), [0, 0.25], [0, 1], { ...clamp, easing: ease }) : 1;
+    const now = Math.min(last, Math.floor(tb + 0.7));
+    const frame = b.frames[now];
+    const tone = now === 0 ? 0 : b.steps[now - 1].tone;
+    const meaning = final ? w.finalEn : now === 0 ? w.en : frame.meaning;
+    const noteOf = (i: number) => (i === 0 ? `Dictionary form: ${w.dict}` : w.steps[i - 1]?.note ?? frame.form);
+    const noteIn = interpolate(t - (now === 0 ? (w.start ?? 0) : (w.steps[now - 1].start ?? 0) + ANIM * 0.3), [0, 0.25], [0, 1], { ...clamp, easing: ease });
+    const trackL = 150, trackW = 820;
+    const sign: Record<string, string> = { add: '+', drop: '−', change: '' };
 
     body = (<>
       <Picture a={w.pics[0].image} b={w.pics[1].image} mix={mix} enter={enter} counter={`${wi + 1}/${words.length}`} />
 
-      {/* the word being built */}
-      <div style={{ position: 'absolute', top: 1090, left: 0, right: 0, height: 190, display: 'flex', justifyContent: 'center', alignItems: 'center', opacity: enter }}>
-        <div style={{ position: 'relative', display: 'flex', alignItems: 'center', transform: `scale(${1 + 0.14 * v.pop})` }}>
-          <Ko text={v.base} changed={v.changed} size={size} />
-          {v.falling && (
-            <span style={{ fontFamily: 'Jua', fontSize: size, color: REV, lineHeight: 1, display: 'inline-block', opacity: 1 - v.falling.p,
-              transform: `translateY(${v.falling.p * v.falling.p * 260}px) rotate(${v.falling.p * 40}deg)` }}>{v.falling.text}</span>
-          )}
-          {v.flying && (
-            <span style={{ position: v.falling ? 'absolute' : 'relative', left: v.falling ? '100%' : undefined, display: 'inline-block', marginLeft: 8,
-              fontFamily: 'Jua', fontSize: size * 0.8, lineHeight: 1, color: 'white', background: TEAL, borderRadius: 24, padding: '8px 18px', boxShadow: `0 8px 0 ${TEAL_D}`,
-              whiteSpace: 'pre', opacity: interpolate(v.flying.p, [0, 0.3], [0, 1], clamp),
-              transform: `translateX(${(1 - ease(Math.min(1, v.flying.p))) * 520}px)` }}>{v.flying.text.trim()}</span>
-          )}
+      {/* the stage: the site's word build */}
+      <div style={{ position: 'absolute', top: 990, left: 60, right: 60, height: 440, borderRadius: 40, background: STAGE, border: `4px solid ${LINE}`, overflow: 'hidden', opacity: enter }}>
+        <AbsoluteFill style={{ backgroundImage: `radial-gradient(${LINE} 2.5px, transparent 3px)`, backgroundSize: '30px 30px' }} />
+        <div style={{ position: 'absolute', top: 14, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${-hop}px)` }}>
+          <Scene build={b} t={tb} done={lit} maxW={960} maxScale={1.9} />
+        </div>
+        <div key={now} style={{ position: 'absolute', bottom: 28, left: 20, right: 20, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 900, fontSize: 60, color: INK }}>{meaning}</div>
+      </div>
+
+      {/* the path, Kkachi as the knob */}
+      <div style={{ position: 'absolute', top: 1480, left: 0, width: W, height: 150, opacity: enter }}>
+        {b.steps.map((st: any, i: number) => (
+          <div key={i} style={{ position: 'absolute', top: 36, left: trackL + (trackW * i) / last, width: trackW / last, height: 18, background: LINE }}>
+            <div style={{ width: `${Math.min(1, Math.max(0, tb - i)) * 100}%`, height: '100%', background: toneOf(st.tone) }} />
+          </div>
+        ))}
+        {b.frames.map((f: any, i: number) => {
+          const tn = i ? b.steps[i - 1].tone : 0;
+          const reached = tb >= i - 0.05;
+          return (
+            <React.Fragment key={i}>
+              <div style={{ position: 'absolute', top: 27, left: trackL + (trackW * i) / last - 18, width: 36, height: 36, borderRadius: 18, background: reached ? toneOf(tn) : 'white', border: `5px solid ${reached ? toneOf(tn) : LINE}`, boxSizing: 'border-box' }} />
+              <div style={{ position: 'absolute', top: 96, left: trackL + (trackW * i) / last - 120, width: 240, textAlign: 'center', fontFamily: 'Jua', fontSize: 40, color: toneOf(tn), opacity: i === now ? 1 : 0.75 }}>
+                {i ? `${sign[b.steps[i - 1].kind]}${b.steps[i - 1].label}` : f.form}
+              </div>
+            </React.Fragment>
+          );
+        })}
+        <div style={{ position: 'absolute', top: 3, left: trackL + (trackW * tb) / last - 43, width: 86, height: 86, borderRadius: 43, background: 'white', border: `6px solid ${toneOf(tone)}`, boxShadow: `0 7px 0 ${toneOf(tone)}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' }}>
+          <Img src={staticFile(final ? 'conj/mascot/head-3.png' : 'conj/mascot/head-1.png')} style={{ width: 60 }} />
         </div>
       </div>
 
-      {/* meaning */}
-      <div style={{ position: 'absolute', top: 1290, left: 40, right: 40, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 58, color: final ? TEAL_D : INK, transform: `scale(${1 + 0.08 * v.meaningPop})`, opacity: enter }}>
-        {final ? w.finalEn : v.meaning}
+      {/* the note for this step */}
+      <div style={{ position: 'absolute', top: 1680, left: 80, right: 80, display: 'flex', gap: 22, alignItems: 'flex-start', opacity: enter * noteIn, transform: `translateY(${(1 - noteIn) * 24}px)` }}>
+        {now > 0 && !final && <div style={{ flex: 'none', width: 58, height: 58, borderRadius: 16, background: toneOf(tone), color: 'white', fontFamily: 'LilitaOne', fontSize: 38, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 2 }}>{now}</div>}
+        <div style={{ fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 44, color: INK, lineHeight: 1.22 }}>
+          {final ? <>Final form: <span style={{ fontFamily: 'Jua', color: toneOf(1) }}>{w.final}</span></> : noteOf(now)}
+        </div>
       </div>
-
-      {/* slider */}
-      <div style={{ position: 'absolute', top: 1405, left: 0, width: W, height: 130, opacity: enter }}>
-        <div style={{ position: 'absolute', top: 22, left: trackL, width: trackW, height: 16, borderRadius: 8, background: '#DDE2EE' }} />
-        <div style={{ position: 'absolute', top: 22, left: trackL, width: (trackW * kPos) / n, height: 16, borderRadius: 8, background: TEAL }} />
-        {ticks.map((label, i) => (
-          <React.Fragment key={i}>
-            <div style={{ position: 'absolute', top: 18, left: tickX(i) - 12, width: 24, height: 24, borderRadius: 12, background: kPos >= i - 0.01 ? TEAL : '#C5CCDC' }} />
-            <div style={{ position: 'absolute', top: 62, left: tickX(i) - 110, width: 220, textAlign: 'center', fontFamily: i === 0 ? 'Jua' : 'Jua', fontSize: 36, color: Math.round(kPos) === i ? TEAL_D : MUTED }}>{label}</div>
-          </React.Fragment>
-        ))}
-        <div style={{ position: 'absolute', top: 6, left: trackL + (trackW * kPos) / n - 24, width: 48, height: 48, borderRadius: 24, background: 'white', border: `8px solid ${TEAL}`, boxShadow: '0 6px 0 #0B8C8055' }} />
-      </div>
-
-      {/* explanation */}
-      {final ? (
-        <Card style={{ position: 'absolute', top: 1560, left: 80, right: 80, padding: '26px 36px', textAlign: 'center', transform: `scale(${interpolate(t - done, [0, 0.25], [0.9, 1], clamp)})` }} color={TEAL_SOFT} shade="#A6E2DA">
-          <div style={{ fontFamily: 'Jua', fontSize: koSize(w.final, 96, 760), color: TEAL_D }}>{w.final}</div>
-          <div style={{ fontFamily: 'TikTokSans', fontWeight: 900, fontSize: 34, letterSpacing: 4, color: TEAL_D, marginTop: 6 }}>FINAL FORM</div>
-        </Card>
-      ) : (
-        <Card style={{ position: 'absolute', top: 1560, left: 80, right: 80, padding: '26px 32px', display: 'flex', gap: 24, alignItems: 'flex-start', opacity: noteIn, transform: `translateY(${(1 - noteIn) * 30}px)` }}>
-          <div style={{ flex: 'none', width: 64, height: 64, borderRadius: 18, background: step ? TEAL : BLUE, boxShadow: `0 6px 0 ${step ? TEAL_D : '#2645B8'}`, color: 'white', fontFamily: 'LilitaOne', fontSize: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            {step ? v.k + 1 : 'A'}
-          </div>
-          <div style={{ fontFamily: 'TikTokSans', fontWeight: 700, fontSize: 44, color: INK, lineHeight: 1.25 }}>
-            {step ? step.note : <>Dictionary form: <span style={{ fontFamily: 'Jua' }}>{w.dict}</span> = {w.en}</>}
-          </div>
-        </Card>
-      )}
     </>);
   } else {
     // cheat sheet

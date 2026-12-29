@@ -36,6 +36,7 @@ export type ConjVideo = {
   title: string;         // pill at the top ("4 café verbs")
   hook: string;          // big line on the cold open ("Same verb. New ending. New meaning.")
   intro: string;         // narration over the cold open
+  hookWord?: number;     // which word's finished form the cold open shows (default 0); pick the funniest picture
   words: ConjWord[];
   sheet: { title: string; columns: string[]; rows: SheetRow[]; cta: string };
   outro: string;         // narration over the sheet
