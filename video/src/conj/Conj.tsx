@@ -8,7 +8,7 @@ import type { ConjVideo, ConjWord } from './types';
 // @ts-ignore plain JS
 import { buildWord } from './wb/wordBuild.js';
 // @ts-ignore plain JS
-import { drawBuild, sceneWidth, HEIGHT, TILE } from './wb/wordBuildDraw.js';
+import { drawBuild, sceneWidth, TILE, VIEW_HEIGHT, VIEW_TOP } from './wb/wordBuildDraw.js';
 
 // Bright Path colors (hanbok app/src/styles/brightpath.scss)
 const INK = '#1F2433';
@@ -40,7 +40,8 @@ const prefix = (a: string, b: string) => { let i = 0; while (i < a.length && i <
 const koSize = (s: string, max: number, width: number) => Math.min(max, Math.floor(width / Math.max(1, s.replace(/ /g, '').length + 0.4 * (s.split(' ').length - 1))));
 
 // Seconds for one step's motion (the site uses 1.25 s); make-conj.mjs schedules the rests between steps.
-export const ANIM = 1.5;
+export const ANIM = 1.65;
+export const FINISH = 1.1; // the finish: tiles jump one after another with confetti
 
 // Site tones: --tone-N in wordbuild.module.scss (Bright Path colour mixed a little toward the foreground)
 const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -71,42 +72,26 @@ const buildT = (w: ConjWord, t: number) => {
   return k + Math.min(1, (t - (w.steps[k].start ?? 0)) / ANIM);
 };
 
-// When a step's letters settle: the docking pop (adds) and the merge (all), for the glow, ring and sparkles.
-const landings = (w: ConjWord) => w.steps.flatMap(st => (st.add ? [(st.start ?? 0) + ANIM * 0.45, (st.start ?? 0) + ANIM * 0.85] : [(st.start ?? 0) + ANIM * 0.55]));
-const Aura: React.FC<{ t: number; at: number[]; color: string }> = ({ t, at, color }) => {
-  let last = -10;
-  for (const a of at) if (a <= t) last = a;
-  const s = t - last;
-  const glow = Math.exp(-s * 3.2);
-  const ring = interpolate(s, [0, 0.55], [0, 1], clamp);
-  const sparks = Array.from({ length: 10 }, (_, i) => i);
-  return (
-    <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      <div style={{ position: 'absolute', left: '50%', top: '42%', width: 900, height: 420, marginLeft: -450, marginTop: -210, borderRadius: '50%', background: `radial-gradient(closest-side, ${color}55, transparent)`, opacity: 0.35 + 0.65 * glow, transform: `scale(${0.9 + 0.25 * glow})` }} />
-      {s < 0.6 && (
-        <div style={{ position: 'absolute', left: '50%', top: '42%', width: 520, height: 520, marginLeft: -260, marginTop: -260, borderRadius: '50%', border: `10px solid ${color}`, opacity: (1 - ring) * 0.7, transform: `scale(${0.4 + 1.1 * ring})` }} />
-      )}
-      {s < 0.7 && sparks.map(i => {
-        const a = (i / sparks.length) * Math.PI * 2 + last;
-        const d = 120 + 260 * Easing.out(Easing.cubic)(Math.min(1, s / 0.7));
-        return <div key={i} style={{ position: 'absolute', left: '50%', top: '42%', width: 18, height: 18, marginLeft: -9, marginTop: -9, background: i % 2 ? color : '#FFC93C', borderRadius: 4, opacity: 1 - s / 0.7,
-          transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d * 0.55}px) rotate(${45 + s * 300}deg) scale(${1 - s})` }} />;
-      })}
-    </AbsoluteFill>
-  );
+const thrown = (p?: any) => (p ? `translate(${p.cx + p.dx} ${p.cy + p.dy}) scale(${p.sx} ${p.sy}) translate(${-p.cx} ${-p.cy})` : '');
+const Spark: React.FC<{ s: any }> = ({ s }) => {
+  const color = toneOf(s.tone);
+  if (s.kind === 'line') return <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} strokeWidth={s.width} strokeLinecap="round" opacity={s.opacity} stroke={color} />;
+  if (s.kind === 'ring') return <rect x={s.x} y={s.y} width={s.w} height={s.h} rx={s.r} fill="none" strokeWidth={s.width} opacity={s.opacity} stroke={color} />;
+  return <rect x={s.x - s.w / 2} y={s.y - s.h / 2} width={s.w} height={s.h} rx={s.r} transform={s.rotate ? `rotate(${s.rotate} ${s.x} ${s.y})` : undefined} opacity={s.opacity} fill={color} />;
 };
 
-const Scene: React.FC<{ build: any; t: number; done: number; maxW: number; maxScale: number }> = ({ build, t, done, maxW, maxScale }) => {
-  const { tiles, letters } = drawBuild(build, t, done);
+const Scene: React.FC<{ build: any; picture: any; maxW: number; maxScale: number }> = ({ build, picture, maxW, maxScale }) => {
+  const { tiles, letters, sparks } = picture;
   const w = sceneWidth(build);
   const scale = Math.min(maxScale, maxW / w);
   return (
-    <svg width={w * scale} height={HEIGHT * scale} viewBox={`${-w / 2} 0 ${w} ${HEIGHT}`} style={{ overflow: 'visible' }}>
+    <svg width={w * scale} height={VIEW_HEIGHT * scale} viewBox={`${-w / 2} ${VIEW_TOP} ${w} ${VIEW_HEIGHT}`} style={{ overflow: 'visible' }}>
+      {sparks.map((sp: any) => <Spark key={sp.key} s={sp} />)}
       {tiles.map((tile: any) => {
         const by = Math.max(tile.tintBy, tile.glow);
         const color = toneOf(tile.tint ?? 1);
         return (
-          <g key={tile.key} opacity={tile.opacity} transform={`translate(${tile.x + TILE / 2} ${tile.y + TILE / 2}) rotate(${tile.rotate}) scale(${tile.scale})`}>
+          <g key={tile.key} opacity={tile.opacity} transform={`${thrown(tile.pose)} translate(${tile.x + TILE / 2} ${tile.y + TILE / 2}) rotate(${tile.rotate}) scale(${tile.scale})`}>
             <rect x="-50" y="-43" width="100" height="100" rx="24" fill={mixHex(color, LINE, by * 0.75)} />
             <rect x="-50" y="-50" width="100" height="100" rx="24" strokeWidth="3" fill={mixHex(color, TILE_BG, by * 0.16)} stroke={mixHex(color, LINE, by * 0.75)} />
           </g>
@@ -114,9 +99,9 @@ const Scene: React.FC<{ build: any; t: number; done: number; maxW: number; maxSc
       })}
       {letters.map((l: any) => {
         const turn = l.rotate ? `rotate(${l.rotate} ${l.about[0]} ${l.about[1]})` : undefined;
-        if (l.text) return <text key={l.key} opacity={l.opacity} fill={blend(l)} textAnchor="middle" dominantBaseline="central" fontFamily="Jua" fontSize={58} transform={`${turn || ''} translate(${l.x} ${l.y}) scale(${l.scale ?? 1} ${(l.scale ?? 1) * (l.squash ?? 1)})`}>{l.text}</text>;
+        if (l.text) return <text key={l.key} opacity={l.opacity} fill={blend(l)} textAnchor="middle" dominantBaseline="central" fontFamily="Jua" fontSize={58} transform={`${thrown(l.pose)} ${turn || ''} translate(${l.x} ${l.y}) scale(${l.scale ?? 1} ${(l.scale ?? 1) * (l.squash ?? 1)})`}>{l.text}</text>;
         return (
-          <g key={l.key} opacity={l.opacity} transform={turn} strokeWidth={l.weight * 1.12} stroke={blend(l)} fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <g key={l.key} opacity={l.opacity} transform={turn || thrown(l.pose) || undefined} strokeWidth={l.weight * 1.12} stroke={blend(l)} fill="none" strokeLinecap="round" strokeLinejoin="round">
             {l.d.map((d: string, i: number) => <path key={i} d={d} />)}
           </g>
         );
@@ -174,8 +159,8 @@ export const Conj: React.FC<{ video: ConjVideo }> = ({ video }) => {
         <div style={{ position: 'absolute', top: 16, left: 0, right: 0, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 40, color: MUTED }}>
           <span style={{ fontFamily: 'Jua', color: toneOf(0) }}>{h.dict}</span> {h.en} →
         </div>
-        <div style={{ position: 'absolute', top: 28, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${p})` }}>
-          <Scene build={b} t={b.steps.length} done={1} maxW={900} maxScale={1.6} />
+        <div style={{ position: 'absolute', top: 80, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${p})` }}>
+          <Scene build={b} picture={drawBuild(b, b.steps.length, 1)} maxW={900} maxScale={1.6} />
         </div>
         <div style={{ position: 'absolute', bottom: 26, left: 0, right: 0, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 900, fontSize: 60, color: INK }}>{h.finalEn}</div>
       </div>
@@ -187,18 +172,16 @@ export const Conj: React.FC<{ video: ConjVideo }> = ({ video }) => {
     const tb = buildT(w, t);
     const enter = interpolate(t - (w.start ?? 0), [0, 0.3], [0, 1], { ...clamp, easing: ease });
     const done = w.done ?? Infinity;
-    const lit = interpolate(t, [done, done + 0.3], [0, 1], clamp);
-    const hop = t >= done ? Math.sin(Math.PI * Math.min(1, (t - done) / 0.35)) * 34 : 0;
     const mix = interpolate(t, [done, done + 0.35], [0, 1], clamp);
     const final = t >= done;
-    const sinceLand = Math.min(...[...landings(w), done].map(a => (t >= a ? t - a : 99)));
-    const punch = 1 + 0.07 * Math.exp(-sinceLand * 7) * Math.cos(sinceLand * 18);
-    const now = Math.min(last, Math.floor(tb + 0.7));
+    const picture = drawBuild(b, tb, t >= done ? Math.min(1, (t - done) / FINISH) : 0);
+    const now = tb <= 0 ? 0 : Math.min(last, Math.ceil(tb - 1e-6)); // step under way: colour and note
+    const landed = Math.min(last, Math.floor(tb + 0.42)); // the meaning changes when the letters land
     const frame = b.frames[now];
     const tone = now === 0 ? 0 : b.steps[now - 1].tone;
-    const meaning = final ? w.finalEn : now === 0 ? w.en : frame.meaning;
+    const meaning = final ? w.finalEn : landed === 0 ? w.en : b.frames[landed].meaning;
     const noteOf = (i: number) => (i === 0 ? `Dictionary form: ${w.dict}` : w.steps[i - 1]?.note ?? frame.form);
-    const noteIn = interpolate(t - (now === 0 ? (w.start ?? 0) : (w.steps[now - 1].start ?? 0) + ANIM * 0.3), [0, 0.25], [0, 1], { ...clamp, easing: ease });
+    const noteIn = interpolate(t - (now === 0 ? (w.start ?? 0) : (w.steps[now - 1].start ?? 0)), [0, 0.25], [0, 1], { ...clamp, easing: ease });
     const trackL = 150, trackW = 820;
     const sign: Record<string, string> = { add: '+', drop: '−', change: '' };
 
@@ -208,9 +191,9 @@ export const Conj: React.FC<{ video: ConjVideo }> = ({ video }) => {
       {/* the stage: the site's word build */}
       <div style={{ position: 'absolute', top: 990, left: 60, right: 60, height: 440, borderRadius: 40, background: STAGE, border: `4px solid ${LINE}`, overflow: 'hidden', opacity: enter }}>
         <AbsoluteFill style={{ backgroundImage: `radial-gradient(${LINE} 2.5px, transparent 3px)`, backgroundSize: '30px 30px' }} />
-        <Aura t={t} at={[...landings(w), done]} color={final ? toneOf(1) : toneOf(tone)} />
-        <div style={{ position: 'absolute', top: 14, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${-hop}px) scale(${punch})` }}>
-          <Scene build={b} t={tb} done={lit} maxW={960} maxScale={1.9} />
+        <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, ${toneOf(final ? 1 : tone)}${Math.round(picture.hit * 0.46 * 255).toString(16).padStart(2, '0')}, transparent 68%)` }} />
+        <div style={{ position: 'absolute', top: 60, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+          <Scene build={b} picture={picture} maxW={900} maxScale={1.9} />
         </div>
         <div key={now} style={{ position: 'absolute', bottom: 28, left: 20, right: 20, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 900, fontSize: 60, color: INK }}>{meaning}</div>
       </div>
@@ -229,18 +212,19 @@ export const Conj: React.FC<{ video: ConjVideo }> = ({ video }) => {
             <React.Fragment key={i}>
               <div style={{ position: 'absolute', top: 27, left: trackL + (trackW * i) / last - 18, width: 36, height: 36, borderRadius: 18, background: reached ? toneOf(tn) : 'white', border: `5px solid ${reached ? toneOf(tn) : LINE}`, boxSizing: 'border-box' }} />
               <div style={{ position: 'absolute', top: 96, left: trackL + (trackW * i) / last - 120, width: 240, textAlign: 'center', fontFamily: 'Jua', fontSize: 40, color: toneOf(tn), opacity: i === now ? 1 : 0.75 }}>
-                {i ? `${sign[b.steps[i - 1].kind]}${b.steps[i - 1].label}` : f.form}
+                {i ? (/^[+−-]/.test(b.steps[i - 1].label) ? b.steps[i - 1].label : `${sign[b.steps[i - 1].kind]}${b.steps[i - 1].label}`) : f.form}
               </div>
             </React.Fragment>
           );
         })}
-        <div style={{ position: 'absolute', top: 17, left: trackL + (trackW * tb) / last - 28, width: 56, height: 56, borderRadius: 28, background: 'white', border: `10px solid ${toneOf(tone)}`, boxShadow: `0 5px 0 ${mixHex(toneOf(tone), FG, 0.7)}`, boxSizing: 'border-box', transform: `scale(${1 + 0.15 * Math.exp(-sinceLand * 6)})` }} />
+        <div style={{ position: 'absolute', top: 17, left: trackL + (trackW * tb) / last - 28, width: 56, height: 56, borderRadius: 28, background: 'white', border: `10px solid ${toneOf(tone)}`, boxShadow: `0 5px 0 ${mixHex(toneOf(tone), FG, 0.7)}`, boxSizing: 'border-box', }} />
       </div>
 
       {/* the note for this step, on a sticky note */}
       <div key={`note-${now}-${final}`} style={{ position: 'absolute', top: 1660, left: 110, right: 110, opacity: enter * noteIn, transform: `translateY(${(1 - noteIn) * 30}px) rotate(${now % 2 ? 1.2 : -1.2}deg) scale(${0.94 + 0.06 * noteIn})` }}>
         <div style={{ position: 'absolute', top: -18, left: '50%', width: 150, height: 40, marginLeft: -75, background: '#FFFFFFAA', border: '2px solid #E9E2C8', transform: 'rotate(-3deg)' }} />
-        <div style={{ background: '#FFE98A', borderRadius: 10, padding: '28px 34px 26px', boxShadow: '0 12px 26px #1F243326, 0 3px 0 #E8CF5A' }}>
+        <div style={{ position: 'relative', background: '#FFE98A', borderRadius: '10px 10px 0 10px', padding: '28px 34px 26px', boxShadow: '0 12px 26px #1F243326, 0 3px 0 #E8CF5A', clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%)' }}>
+          <div style={{ position: 'absolute', right: 0, bottom: 0, width: 44, height: 44, background: 'linear-gradient(135deg, #E8CF5A 50%, transparent 50%)' }} />
           <div style={{ fontFamily: 'TikTokSans', fontWeight: 900, fontSize: 32, letterSpacing: 3, color: '#8A6A00', marginBottom: 6 }}>{final ? 'FINAL FORM' : now === 0 ? 'START' : `TIP ${now}`}</div>
           <div style={{ fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 42, color: INK, lineHeight: 1.22 }}>
             {final ? <><span style={{ fontFamily: 'Jua', color: toneOf(1) }}>{w.final}</span> = {w.finalEn}</> : noteOf(now)}

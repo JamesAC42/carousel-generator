@@ -91,7 +91,7 @@ video.words.forEach((w, i) => w.pics.forEach((pic, j) => {
 for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(f => f()));
 
 // ---------- timing ----------
-const ANIM = 1.5; // must match ANIM in src/conj/Conj.tsx
+const ANIM = 1.65; // must match ANIM in src/conj/Conj.tsx
 const sfx = [];
 const dot = s => /[.?!]$/.test(s) ? s : `${s}.`;
 let t = 0.15;
@@ -107,7 +107,7 @@ for (const w of video.words) {
   for (const s of w.steps) {
     s.start = at;
     if (!s.add) sfx.push({ src: 'sfx/flip.mp3', at: at + ANIM * 0.1, volume: 0.25 });
-    else { sfx.push({ src: 'sfx/whoosh.mp3', at, volume: 0.22 }); sfx.push({ src: 'sfx/pop.mp3', at: at + ANIM * 0.45, volume: 0.32 }); sfx.push({ src: 'sfx/chime.mp3', at: at + ANIM * 0.8, volume: 0.12 }); }
+    else { sfx.push({ src: 'sfx/whoosh.mp3', at, volume: 0.22 }); sfx.push({ src: 'sfx/pop.mp3', at: at + ANIM * 0.35, volume: 0.32 }); sfx.push({ src: 'sfx/chime.mp3', at: at + ANIM * 0.58, volume: 0.14 }); }
     // the narrator reads the step while it moves: "먹 is the stem", "Add 고 싶다 to mean want to"
     let say = at + 0.15;
     for (const seg of s.say ?? []) {
@@ -116,7 +116,7 @@ for (const w of video.words) {
       w.audio.push({ src: a.src, at: say });
       say += a.len + 0.08;
     }
-    at = Math.max(at + ANIM + 0.45, say + 0.35);
+    at = Math.max(at + ANIM + 0.5, say + 0.35);
   }
   w.done = w.steps.at(-1).start + ANIM + 0.15;
   sfx.push({ src: 'sfx/ding.mp3', at: w.done, volume: 0.25 });

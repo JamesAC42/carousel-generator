@@ -19,7 +19,7 @@
           "note": "Drop -다 to get the stem 앉-",
           "en": "sit",
           "say": [
-            "ko:앉",
+            "ko:안",
             "en:is the stem."
           ],
           "start": 6.990203999999999
@@ -35,7 +35,7 @@
             "ko:아도",
             "en:for “even if I sit.”"
           ],
-          "start": 9.165306
+          "start": 9.140203999999999
         },
         {
           "add": " 돼요?",
@@ -48,7 +48,7 @@
             "ko:돼요",
             "en:“is it okay?” So: “Can I sit here?”"
           ],
-          "start": 12.857142999999999
+          "start": 12.832040999999998
         }
       ],
       "pics": [
@@ -74,44 +74,44 @@
           "at": 6.061019999999999
         },
         {
-          "src": "conj/cafe-verbs/vo-86aeda7846.mp3",
+          "src": "conj/cafe-verbs/vo-0d1eb2c01f.mp3",
           "at": 7.140204
         },
         {
           "src": "conj/cafe-verbs/vo-a26a223df5.mp3",
-          "at": 7.768775
+          "at": 7.638163
         },
         {
           "src": "conj/cafe-verbs/vo-8985806bed.mp3",
-          "at": 9.315306
+          "at": 9.290204
         },
         {
           "src": "conj/cafe-verbs/vo-0e1e8264d4.mp3",
-          "at": 9.86551
+          "at": 9.840408
         },
         {
           "src": "conj/cafe-verbs/vo-b512df4aa3.mp3",
-          "at": 10.520204
+          "at": 10.495102
         },
         {
           "src": "conj/cafe-verbs/vo-8985806bed.mp3",
-          "at": 13.007143
+          "at": 12.982040999999999
         },
         {
           "src": "conj/cafe-verbs/vo-6154d2153f.mp3",
-          "at": 13.557347
+          "at": 13.532245
         },
         {
           "src": "conj/cafe-verbs/vo-9149302823.mp3",
-          "at": 14.264286
+          "at": 14.239184
         },
         {
           "src": "conj/cafe-verbs/vo-9d64193932.mp3",
-          "at": 17.750613
+          "at": 17.725511
         }
       ],
-      "done": 14.507143,
-      "end": 19.364899
+      "done": 14.632041,
+      "end": 19.339797
     },
     {
       "dict": "마시다",
@@ -129,7 +129,7 @@
             "ko:마시",
             "en:is the stem."
           ],
-          "start": 21.499389000000004
+          "start": 21.474287000000004
         },
         {
           "add": "었",
@@ -143,7 +143,7 @@
             "en:for the past tense. They squeeze into",
             "ko:셨"
           ],
-          "start": 23.778981000000005
+          "start": 23.753879000000005
         },
         {
           "add": "어요",
@@ -156,7 +156,7 @@
             "ko:어요",
             "en:to make it polite. “I drank it.”"
           ],
-          "start": 29.196532000000005
+          "start": 29.171430000000004
         }
       ],
       "pics": [
@@ -171,59 +171,59 @@
           "image": "conj/cafe-verbs/w2-final.jpg"
         }
       ],
-      "start": 19.364899,
+      "start": 19.339797,
       "audio": [
         {
           "src": "conj/cafe-verbs/vo-356c0b32fe.mp3",
-          "at": 19.714899000000003
+          "at": 19.689797000000002
         },
         {
           "src": "conj/cafe-verbs/vo-09ad12d380.mp3",
-          "at": 20.544083000000004
+          "at": 20.518981000000004
         },
         {
           "src": "conj/cafe-verbs/vo-0b8d6e39d0.mp3",
-          "at": 21.649389000000003
+          "at": 21.624287000000002
         },
         {
           "src": "conj/cafe-verbs/vo-a26a223df5.mp3",
-          "at": 22.382450000000002
+          "at": 22.357348
         },
         {
           "src": "conj/cafe-verbs/vo-8985806bed.mp3",
-          "at": 23.928981000000004
+          "at": 23.903879000000003
         },
         {
           "src": "conj/cafe-verbs/vo-6f4ca46b6a.mp3",
-          "at": 24.479185000000005
+          "at": 24.454083000000004
         },
         {
           "src": "conj/cafe-verbs/vo-78e6630e19.mp3",
-          "at": 25.029389000000005
+          "at": 25.004287000000005
         },
         {
           "src": "conj/cafe-verbs/vo-f76f09c3f5.mp3",
-          "at": 28.270205000000004
+          "at": 28.245103000000004
         },
         {
           "src": "conj/cafe-verbs/vo-8985806bed.mp3",
-          "at": 29.346532000000003
+          "at": 29.321430000000003
         },
         {
           "src": "conj/cafe-verbs/vo-ab7c33837c.mp3",
-          "at": 29.896736000000004
+          "at": 29.871634000000004
         },
         {
           "src": "conj/cafe-verbs/vo-6a9747c045.mp3",
-          "at": 30.499185000000004
+          "at": 30.474083000000004
         },
         {
           "src": "conj/cafe-verbs/vo-6212feffa3.mp3",
-          "at": 33.489185000000006
+          "at": 33.464083
         }
       ],
-      "done": 30.846532000000003,
-      "end": 35.103471000000006
+      "done": 30.97143,
+      "end": 35.078369
     },
     {
       "dict": "먹다",
@@ -241,7 +241,7 @@
             "ko:먹",
             "en:is the stem."
           ],
-          "start": 37.237961000000006
+          "start": 37.212859
         },
         {
           "add": "고 싶다",
@@ -254,7 +254,7 @@
             "ko:고 싶다",
             "en:to mean “want to.”"
           ],
-          "start": 39.38694100000001
+          "start": 39.362859
         },
         {
           "drop": "다",
@@ -270,7 +270,7 @@
             "ko:어요",
             "en:“I want to eat.”"
           ],
-          "start": 42.974287000000004
+          "start": 42.950205
         }
       ],
       "pics": [
@@ -285,63 +285,63 @@
           "image": "conj/cafe-verbs/w3-final.jpg"
         }
       ],
-      "start": 35.103471000000006,
+      "start": 35.078369,
       "audio": [
         {
           "src": "conj/cafe-verbs/vo-0c7c1042ca.mp3",
-          "at": 35.45347100000001
+          "at": 35.428369
         },
         {
           "src": "conj/cafe-verbs/vo-1659229087.mp3",
-          "at": 36.282655000000005
+          "at": 36.257553
         },
         {
           "src": "conj/cafe-verbs/vo-33b87f5e7f.mp3",
-          "at": 37.387961000000004
+          "at": 37.362859
         },
         {
           "src": "conj/cafe-verbs/vo-a26a223df5.mp3",
-          "at": 37.990410000000004
+          "at": 37.965308
         },
         {
           "src": "conj/cafe-verbs/vo-8985806bed.mp3",
-          "at": 39.536941000000006
+          "at": 39.512859
         },
         {
           "src": "conj/cafe-verbs/vo-5a6b45e0b8.mp3",
-          "at": 40.08714500000001
+          "at": 40.063063
         },
         {
           "src": "conj/cafe-verbs/vo-da7202449d.mp3",
-          "at": 41.003063000000004
+          "at": 40.978981
         },
         {
           "src": "conj/cafe-verbs/vo-34dcf3b897.mp3",
-          "at": 43.124287
+          "at": 43.100204999999995
         },
         {
           "src": "conj/cafe-verbs/vo-9969b88e89.mp3",
-          "at": 43.805103
+          "at": 43.781020999999996
         },
         {
           "src": "conj/cafe-verbs/vo-d487432a04.mp3",
-          "at": 44.355307
+          "at": 44.331224999999996
         },
         {
           "src": "conj/cafe-verbs/vo-ab7c33837c.mp3",
-          "at": 44.983878000000004
+          "at": 44.959796
         },
         {
           "src": "conj/cafe-verbs/vo-6a6bbe0c0b.mp3",
-          "at": 45.586327000000004
+          "at": 45.562245
         },
         {
           "src": "conj/cafe-verbs/vo-74f3143dc5.mp3",
-          "at": 47.165715000000006
+          "at": 47.141633
         }
       ],
-      "done": 44.624287,
-      "end": 48.910613000000005
+      "done": 44.750204999999994,
+      "end": 48.886531
     },
     {
       "dict": "기다리다",
@@ -359,7 +359,7 @@
             "ko:기다리",
             "en:is the stem."
           ],
-          "start": 51.149592000000005
+          "start": 51.12551
         },
         {
           "add": "ㄹ",
@@ -370,7 +370,7 @@
           "say": [
             "en:Add an L sound under the last syllable."
           ],
-          "start": 53.481429000000006
+          "start": 53.457347
         },
         {
           "add": "게요",
@@ -383,7 +383,7 @@
             "ko:게요",
             "en:“I'll wait.”"
           ],
-          "start": 56.856531000000004
+          "start": 56.832449
         }
       ],
       "pics": [
@@ -398,51 +398,51 @@
           "image": "conj/cafe-verbs/w4-final.jpg"
         }
       ],
-      "start": 48.910613000000005,
+      "start": 48.886531,
       "audio": [
         {
           "src": "conj/cafe-verbs/vo-88e7cf0840.mp3",
-          "at": 49.260613000000006
+          "at": 49.236531
         },
         {
           "src": "conj/cafe-verbs/vo-3ad4e7ad78.mp3",
-          "at": 50.194286000000005
+          "at": 50.170204
         },
         {
           "src": "conj/cafe-verbs/vo-95103a68da.mp3",
-          "at": 51.299592000000004
+          "at": 51.27551
         },
         {
           "src": "conj/cafe-verbs/vo-a26a223df5.mp3",
-          "at": 52.084898
+          "at": 52.060815999999996
         },
         {
           "src": "conj/cafe-verbs/vo-41af6d5b50.mp3",
-          "at": 53.631429000000004
+          "at": 53.607347
         },
         {
           "src": "conj/cafe-verbs/vo-82b2cd7b45.mp3",
-          "at": 57.006531
+          "at": 56.982448999999995
         },
         {
           "src": "conj/cafe-verbs/vo-9a008cb506.mp3",
-          "at": 57.60898
+          "at": 57.584897999999995
         },
         {
           "src": "conj/cafe-verbs/vo-610a2f8089.mp3",
-          "at": 58.211429
+          "at": 58.187346999999995
         },
         {
           "src": "conj/cafe-verbs/vo-4d23bc41b8.mp3",
-          "at": 59.29449
+          "at": 59.270407999999996
         },
         {
           "src": "conj/cafe-verbs/vo-32b8c201b8.mp3",
-          "at": 61.508776000000005
+          "at": 61.484694
         }
       ],
-      "done": 58.506531,
-      "end": 60.908776
+      "done": 58.632448999999994,
+      "end": 60.884693999999996
     }
   ],
   "sheet": {
@@ -537,167 +537,167 @@
     }
   ],
   "hookEnd": 4.907959,
-  "sheetStart": 60.908776,
-  "duration": 68.663878,
+  "sheetStart": 60.884693999999996,
+  "duration": 68.63979599999999,
   "sfx": [
     {
       "src": "sfx/flip.mp3",
-      "at": 7.140204,
+      "at": 7.1552039999999995,
       "volume": 0.25
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 9.165306,
+      "at": 9.140203999999999,
       "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 9.840306,
+      "at": 9.717704,
       "volume": 0.32
     },
     {
       "src": "sfx/chime.mp3",
-      "at": 10.365306,
-      "volume": 0.12
+      "at": 10.097203999999998,
+      "volume": 0.14
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 12.857142999999999,
+      "at": 12.832040999999998,
       "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 13.532143,
+      "at": 13.409540999999999,
       "volume": 0.32
     },
     {
       "src": "sfx/chime.mp3",
-      "at": 14.057143,
-      "volume": 0.12
+      "at": 13.789040999999997,
+      "volume": 0.14
     },
     {
       "src": "sfx/ding.mp3",
-      "at": 14.507143,
+      "at": 14.632041,
       "volume": 0.25
     },
     {
       "src": "sfx/flip.mp3",
-      "at": 21.649389000000003,
+      "at": 21.639287000000003,
       "volume": 0.25
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 23.778981000000005,
+      "at": 23.753879000000005,
       "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 24.453981000000006,
+      "at": 24.331379000000005,
       "volume": 0.32
     },
     {
       "src": "sfx/chime.mp3",
-      "at": 24.978981000000005,
-      "volume": 0.12
+      "at": 24.710879000000006,
+      "volume": 0.14
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 29.196532000000005,
+      "at": 29.171430000000004,
       "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 29.871532000000006,
+      "at": 29.748930000000005,
       "volume": 0.32
     },
     {
       "src": "sfx/chime.mp3",
-      "at": 30.396532000000004,
-      "volume": 0.12
+      "at": 30.128430000000005,
+      "volume": 0.14
     },
     {
       "src": "sfx/ding.mp3",
-      "at": 30.846532000000003,
+      "at": 30.97143,
       "volume": 0.25
     },
     {
       "src": "sfx/flip.mp3",
-      "at": 37.387961000000004,
+      "at": 37.377859,
       "volume": 0.25
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 39.38694100000001,
+      "at": 39.362859,
       "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 40.061941000000004,
+      "at": 39.940359,
       "volume": 0.32
     },
     {
       "src": "sfx/chime.mp3",
-      "at": 40.58694100000001,
-      "volume": 0.12
+      "at": 40.319859,
+      "volume": 0.14
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 42.974287000000004,
+      "at": 42.950205,
       "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 43.649287,
+      "at": 43.527705,
       "volume": 0.32
     },
     {
       "src": "sfx/chime.mp3",
-      "at": 44.17428700000001,
-      "volume": 0.12
+      "at": 43.907205,
+      "volume": 0.14
     },
     {
       "src": "sfx/ding.mp3",
-      "at": 44.624287,
+      "at": 44.750204999999994,
       "volume": 0.25
     },
     {
       "src": "sfx/flip.mp3",
-      "at": 51.299592000000004,
+      "at": 51.29051,
       "volume": 0.25
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 53.481429000000006,
+      "at": 53.457347,
       "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 54.156429,
+      "at": 54.034847,
       "volume": 0.32
     },
     {
       "src": "sfx/chime.mp3",
-      "at": 54.68142900000001,
-      "volume": 0.12
+      "at": 54.414347,
+      "volume": 0.14
     },
     {
       "src": "sfx/whoosh.mp3",
-      "at": 56.856531000000004,
+      "at": 56.832449,
       "volume": 0.22
     },
     {
       "src": "sfx/pop.mp3",
-      "at": 57.531531,
+      "at": 57.409949,
       "volume": 0.32
     },
     {
       "src": "sfx/chime.mp3",
-      "at": 58.05653100000001,
-      "volume": 0.12
+      "at": 57.789449,
+      "volume": 0.14
     },
     {
       "src": "sfx/ding.mp3",
-      "at": 58.506531,
+      "at": 58.632448999999994,
       "volume": 0.25
     }
   ]
