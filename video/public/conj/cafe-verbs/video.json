@@ -1,0 +1,495 @@
+{
+  "slug": "cafe-verbs",
+  "title": "4 café verbs",
+  "hook": "Change the ending, change the meaning.",
+  "intro": "Change the ending, change the meaning. Four café verbs.",
+  "music": "music/caper-1.mp3",
+  "musicVolume": 0.1,
+  "words": [
+    {
+      "dict": "앉다",
+      "en": "to sit",
+      "final": "앉아도 돼요?",
+      "finalEn": "Can I sit here?",
+      "steps": [
+        {
+          "drop": "다",
+          "result": "앉",
+          "label": "−다",
+          "note": "Drop -다 to get the stem 앉-",
+          "en": "sit",
+          "start": 6.990203999999999
+        },
+        {
+          "add": "아도",
+          "result": "앉아도",
+          "label": "+아도",
+          "note": "-아도 means \"even if\". The last vowel is ㅏ, so it's 아도, not 어도",
+          "en": "even if I sit",
+          "start": 8.040204
+        },
+        {
+          "add": " 돼요?",
+          "result": "앉아도 돼요?",
+          "label": "+돼요?",
+          "note": "돼요? means \"is it okay?\" Together: may I...?",
+          "en": "Can I sit?",
+          "start": 9.590204
+        }
+      ],
+      "pics": [
+        {
+          "sora": "neutral",
+          "prompt": "The girl, in her usual hanbok, plops down onto a big comfy armchair in a cozy café with a sigh of relief, legs swinging.",
+          "image": "conj/cafe-verbs/w1-dict.jpg"
+        },
+        {
+          "sora": "worried",
+          "prompt": "The girl, in her usual hanbok, holding a coffee tray, shyly pointing at an empty seat next to a young man with curly brown hair and glasses who is reading a book at a crowded café table.",
+          "image": "conj/cafe-verbs/w1-final.jpg"
+        }
+      ],
+      "start": 4.907959,
+      "audio": [
+        {
+          "src": "conj/cafe-verbs/vo-23781900c9.mp3",
+          "at": 5.257959
+        },
+        {
+          "src": "conj/cafe-verbs/vo-70ea0da10b.mp3",
+          "at": 6.061019999999999
+        },
+        {
+          "src": "conj/cafe-verbs/vo-9d64193932.mp3",
+          "at": 10.790204000000001
+        },
+        {
+          "src": "conj/cafe-verbs/vo-a65b52d38d.mp3",
+          "at": 11.904490000000001
+        }
+      ],
+      "done": 10.540204000000001,
+      "end": 13.271021000000001
+    },
+    {
+      "dict": "마시다",
+      "en": "to drink",
+      "final": "마셨어요",
+      "finalEn": "I drank it",
+      "steps": [
+        {
+          "drop": "다",
+          "result": "마시",
+          "label": "−다",
+          "note": "Drop -다 to get the stem 마시-",
+          "en": "drink",
+          "start": 15.405511
+        },
+        {
+          "add": "었",
+          "result": "마셨",
+          "label": "+었",
+          "note": "Past tense -었-. 시 + 었 squeeze into 셨",
+          "en": "drank",
+          "start": 16.455511
+        },
+        {
+          "add": "어요",
+          "result": "마셨어요",
+          "label": "+어요",
+          "note": "Add the polite ending -어요",
+          "en": "I drank (polite)",
+          "start": 18.005511000000002
+        }
+      ],
+      "pics": [
+        {
+          "sora": "happy",
+          "prompt": "The girl, in her usual hanbok, sipping an iced latte through a straw at a café counter, eyes closed in bliss.",
+          "image": "conj/cafe-verbs/w2-dict.jpg"
+        },
+        {
+          "sora": "surprised",
+          "prompt": "The girl, in her usual hanbok, sitting behind a comically tall tower of six empty coffee cups on a café table, eyes wide and shaking from too much caffeine, comedic.",
+          "image": "conj/cafe-verbs/w2-final.jpg"
+        }
+      ],
+      "start": 13.271021000000001,
+      "audio": [
+        {
+          "src": "conj/cafe-verbs/vo-356c0b32fe.mp3",
+          "at": 13.621021
+        },
+        {
+          "src": "conj/cafe-verbs/vo-09ad12d380.mp3",
+          "at": 14.450205
+        },
+        {
+          "src": "conj/cafe-verbs/vo-6212feffa3.mp3",
+          "at": 19.205511
+        },
+        {
+          "src": "conj/cafe-verbs/vo-12187c16ac.mp3",
+          "at": 20.319797
+        }
+      ],
+      "done": 18.955511,
+      "end": 21.555715000000003
+    },
+    {
+      "dict": "먹다",
+      "en": "to eat",
+      "final": "먹고 싶어요",
+      "finalEn": "I want to eat",
+      "steps": [
+        {
+          "drop": "다",
+          "result": "먹",
+          "label": "−다",
+          "note": "Drop -다 to get the stem 먹-",
+          "en": "eat",
+          "start": 23.690205000000006
+        },
+        {
+          "add": "고 싶다",
+          "result": "먹고 싶다",
+          "label": "+고 싶다",
+          "note": "-고 싶다 means \"to want to\"",
+          "en": "to want to eat",
+          "start": 24.740205000000007
+        },
+        {
+          "drop": "다",
+          "add": "어요",
+          "result": "먹고 싶어요",
+          "label": "+어요",
+          "note": "싶다 conjugates too: drop -다, add -어요",
+          "en": "I want to eat",
+          "start": 26.290205000000007
+        }
+      ],
+      "pics": [
+        {
+          "sora": "happy",
+          "prompt": "The girl, in her usual hanbok, taking a big bite of a strawberry cake slice with a fork at a café table, cheeks puffed.",
+          "image": "conj/cafe-verbs/w3-dict.jpg"
+        },
+        {
+          "sora": "determined",
+          "prompt": "The girl, in her usual hanbok, pressed against a café glass display case full of cakes and pastries, drooling with sparkly eyes, comedic.",
+          "image": "conj/cafe-verbs/w3-final.jpg"
+        }
+      ],
+      "start": 21.555715000000003,
+      "audio": [
+        {
+          "src": "conj/cafe-verbs/vo-0c7c1042ca.mp3",
+          "at": 21.905715000000004
+        },
+        {
+          "src": "conj/cafe-verbs/vo-1659229087.mp3",
+          "at": 22.734899000000006
+        },
+        {
+          "src": "conj/cafe-verbs/vo-74f3143dc5.mp3",
+          "at": 27.790205000000007
+        },
+        {
+          "src": "conj/cafe-verbs/vo-0c80bda20c.mp3",
+          "at": 29.035103000000007
+        }
+      ],
+      "done": 27.540205000000007,
+      "end": 30.558368000000005
+    },
+    {
+      "dict": "기다리다",
+      "en": "to wait",
+      "final": "기다릴게요",
+      "finalEn": "I'll wait",
+      "steps": [
+        {
+          "drop": "다",
+          "result": "기다리",
+          "label": "−다",
+          "note": "Drop -다 to get the stem 기다리-",
+          "en": "wait",
+          "start": 32.797347
+        },
+        {
+          "add": "ㄹ",
+          "result": "기다릴",
+          "label": "+ㄹ",
+          "note": "ㄹ slides under 리 and becomes 릴",
+          "en": "will wait",
+          "start": 33.847347
+        },
+        {
+          "add": "게요",
+          "result": "기다릴게요",
+          "label": "+게요",
+          "note": "-(으)ㄹ게요 = \"I'll\", a promise to the listener",
+          "en": "I'll wait",
+          "start": 35.397346999999996
+        }
+      ],
+      "pics": [
+        {
+          "sora": "neutral",
+          "prompt": "The girl, in her usual hanbok, standing in a long line at a café counter, tapping her foot, looking at the menu board with no words on it.",
+          "image": "conj/cafe-verbs/w4-dict.jpg"
+        },
+        {
+          "sora": "happy",
+          "prompt": "The girl, in her usual hanbok, giving a cheerful thumbs up to a busy barista with a short brown ponytail and green apron who is making drinks, a buzzer pager in the girl's other hand.",
+          "image": "conj/cafe-verbs/w4-final.jpg"
+        }
+      ],
+      "start": 30.558368000000005,
+      "audio": [
+        {
+          "src": "conj/cafe-verbs/vo-88e7cf0840.mp3",
+          "at": 30.908368000000007
+        },
+        {
+          "src": "conj/cafe-verbs/vo-3ad4e7ad78.mp3",
+          "at": 31.842041000000005
+        },
+        {
+          "src": "conj/cafe-verbs/vo-4d23bc41b8.mp3",
+          "at": 36.59734699999999
+        },
+        {
+          "src": "conj/cafe-verbs/vo-96c2c54986.mp3",
+          "at": 37.71163299999999
+        },
+        {
+          "src": "conj/cafe-verbs/vo-32b8c201b8.mp3",
+          "at": 39.312448999999994
+        }
+      ],
+      "done": 36.34734699999999,
+      "end": 38.71244899999999
+    }
+  ],
+  "sheet": {
+    "title": "Café verbs cheat sheet",
+    "columns": [
+      "Now",
+      "Past",
+      "I'll"
+    ],
+    "rows": [
+      {
+        "dict": "마시다",
+        "en": "drink",
+        "forms": [
+          "마셔요",
+          "마셨어요",
+          "마실게요"
+        ]
+      },
+      {
+        "dict": "먹다",
+        "en": "eat",
+        "forms": [
+          "먹어요",
+          "먹었어요",
+          "먹을게요"
+        ]
+      },
+      {
+        "dict": "앉다",
+        "en": "sit",
+        "forms": [
+          "앉아요",
+          "앉았어요",
+          "앉을게요"
+        ]
+      },
+      {
+        "dict": "기다리다",
+        "en": "wait",
+        "forms": [
+          "기다려요",
+          "기다렸어요",
+          "기다릴게요"
+        ]
+      },
+      {
+        "dict": "주문하다",
+        "en": "order",
+        "forms": [
+          "주문해요",
+          "주문했어요",
+          "주문할게요"
+        ]
+      },
+      {
+        "dict": "주다",
+        "en": "give",
+        "forms": [
+          "줘요",
+          "줬어요",
+          "줄게요"
+        ]
+      },
+      {
+        "dict": "가져가다",
+        "en": "take out",
+        "forms": [
+          "가져가요",
+          "가져갔어요",
+          "가져갈게요"
+        ]
+      },
+      {
+        "dict": "계산하다",
+        "en": "pay",
+        "forms": [
+          "계산해요",
+          "계산했어요",
+          "계산할게요"
+        ]
+      }
+    ],
+    "cta": "See how any verb is built at hanbokstudy.com"
+  },
+  "outro": "Save this sheet. And break down any Korean sentence at hanbok study dot com.",
+  "introAudio": [
+    {
+      "src": "conj/cafe-verbs/vo-389dae6359.mp3",
+      "at": 0.15
+    }
+  ],
+  "hookEnd": 4.907959,
+  "sheetStart": 38.71244899999999,
+  "duration": 46.46755099999999,
+  "sfx": [
+    {
+      "src": "sfx/flip.mp3",
+      "at": 6.990203999999999,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/whoosh.mp3",
+      "at": 8.040204,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/pop.mp3",
+      "at": 8.420204,
+      "volume": 0.35
+    },
+    {
+      "src": "sfx/whoosh.mp3",
+      "at": 9.590204,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/pop.mp3",
+      "at": 9.970204,
+      "volume": 0.35
+    },
+    {
+      "src": "sfx/ding.mp3",
+      "at": 10.540204000000001,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/flip.mp3",
+      "at": 15.405511,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/whoosh.mp3",
+      "at": 16.455511,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/pop.mp3",
+      "at": 16.835511,
+      "volume": 0.35
+    },
+    {
+      "src": "sfx/whoosh.mp3",
+      "at": 18.005511000000002,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/pop.mp3",
+      "at": 18.385511,
+      "volume": 0.35
+    },
+    {
+      "src": "sfx/ding.mp3",
+      "at": 18.955511,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/flip.mp3",
+      "at": 23.690205000000006,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/whoosh.mp3",
+      "at": 24.740205000000007,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/pop.mp3",
+      "at": 25.120205000000006,
+      "volume": 0.35
+    },
+    {
+      "src": "sfx/flip.mp3",
+      "at": 26.290205000000007,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/whoosh.mp3",
+      "at": 26.590205000000008,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/pop.mp3",
+      "at": 26.970205000000007,
+      "volume": 0.35
+    },
+    {
+      "src": "sfx/ding.mp3",
+      "at": 27.540205000000007,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/flip.mp3",
+      "at": 32.797347,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/whoosh.mp3",
+      "at": 33.847347,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/pop.mp3",
+      "at": 34.227347,
+      "volume": 0.35
+    },
+    {
+      "src": "sfx/whoosh.mp3",
+      "at": 35.397346999999996,
+      "volume": 0.25
+    },
+    {
+      "src": "sfx/pop.mp3",
+      "at": 35.777347,
+      "volume": 0.35
+    },
+    {
+      "src": "sfx/ding.mp3",
+      "at": 36.34734699999999,
+      "volume": 0.25
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import type { BuildVideo } from './build/types';
 import buildSample from '../build/seagull.json';
 import { Flash } from './flash/Flash';
 import type { FlashVideo } from './flash/types';
+import { Conj } from './conj/Conj';
+import type { ConjVideo } from './conj/types';
 
 const FPS = 30;
 
@@ -50,6 +52,16 @@ export const Root: React.FC = () => (<>
     fps={FPS}
     durationInFrames={FPS * 10}
     defaultProps={{ video: { slug: 'sample', mode: 'list', title: 'Sample', items: [{ ko: '안녕', en: 'hi' }] } as FlashVideo }}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props.video.duration ?? 10) * FPS) })}
+  />
+  <Composition
+    id="Conj"
+    component={Conj}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={FPS * 10}
+    defaultProps={{ video: { slug: 'sample', title: 'Sample', hook: '', intro: '', outro: '', words: [], sheet: { title: '', columns: [], rows: [], cta: '' } } as ConjVideo }}
     calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props.video.duration ?? 10) * FPS) })}
   />
 </>);

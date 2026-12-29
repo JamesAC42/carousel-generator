@@ -106,3 +106,8 @@ These are short list videos, written as `flash/<slug>.json` (see `src/flash/type
 - `mode: "list"`: one list, with the character in a new outfit for each item, paced by the narration (an English `label`, then the Korean).
 
 Both open on a grid of every picture and end on a recap card. Run `node scripts/make-flash.mjs flash/meokda.json` to make one.
+
+## Conjugate videos
+
+`node scripts/make-conj.mjs conj/<slug>.json [--no-render] [--redraw w1-dict,w2-final]` renders the Conj composition (src/conj/) to out/conj/<slug>.mp4.
+A themed set of verbs, each built from its dictionary form one piece at a time. Dropped syllables fall away, new pieces fly in and merge (마시 + 었 → 마셨), the English meaning changes as each piece lands, and a slider and note card follow the steps. It opens on the first verb's finished form (cold open) and ends on a cheat sheet of the theme's verbs. Each verb gets two pictures, one for the dictionary meaning and one for the finished form, drawn with the cheap model. Lyan's voice, caper-1 music. Colors are Bright Path from the Hanbok app.
