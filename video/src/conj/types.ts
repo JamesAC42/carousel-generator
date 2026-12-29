@@ -12,7 +12,7 @@ export type ConjStep = {
   label: string;         // short tick label under the slider ("−다", "+었")
   note: string;          // one-line explanation shown in the step card
   en: string;            // meaning after this step
-  say?: string[];        // narration read during the step, in takes: "ko:먹", "en:is the stem."
+  say?: string;          // narration read during the step as one take, Korean in Hangul: "Add 고 싶다 to mean want to."
   start?: number;        // set by make-conj.mjs
 };
 

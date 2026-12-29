@@ -60,22 +60,51 @@ async function draw(key, it) {
 
 const dur = f => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
 
+// lang 'mix': one take with no language code, so English and Korean flow as one sentence
+// ("Add 어요 to make it polite"). Separate takes per language sounded spliced ("Add. 어요.").
+// A mixed take can anglicize a Korean word, so Gemini transcribes it and the take is redone (new seed)
+// until every Korean piece comes back in Hangul.
+const KO_RUN = /[가-힣]+(?:\s+[가-힣]+)*/g;
+async function heard(file) {
+  const body = { contents: [{ role: 'user', parts: [
+    { inline_data: { mime_type: 'audio/mp3', data: fs.readFileSync(file).toString('base64') } },
+    { text: 'Transcribe this clip exactly. It mixes English and Korean: write every Korean word in Hangul as it is pronounced, and English in English. Only the transcript.' }] }] };
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
+    method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY || 'proxy' }, body: JSON.stringify(body) });
+  return (await r.json()).candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+}
 async function tts(text, lang) {
-  const settings = { stability: 0.5, similarity_boost: 0.75, style: 0.3, speed: lang === 'ko' ? 0.95 : 1.1, ...(video.voiceSettings ?? {}) };
+  const settings = { stability: 0.5, similarity_boost: 0.75, style: 0.3, speed: lang === 'ko' ? 0.95 : lang === 'mix' ? 1.0 : 1.1, ...(video.voiceSettings ?? {}) };
   const hash = crypto.createHash('sha1').update(`${VOICE}|${lang}|${JSON.stringify(settings)}|${text}`).digest('hex').slice(0, 10);
   const out = path.join(dir, `vo-${hash}.mp3`);
   if (!fs.existsSync(out)) {
-    console.log(`Voicing (${lang}): ${text}`);
-    const res = await ok(await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}?output_format=mp3_44100_128`, {
-      method: 'POST', headers: { ...ELEVEN, 'content-type': 'application/json' },
-      body: JSON.stringify({ text, model_id: 'eleven_v4', language_code: lang, voice_settings: settings })
-    }));
-    const raw = out.replace('.mp3', '.raw.mp3');
-    fs.writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
-    // trim the silence the voice leaves at both ends, so the word lands on the beat
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-af',
-      'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-b:a', '160k', out]);
-    fs.rmSync(raw);
+    const want = lang === 'mix' ? [...text.matchAll(KO_RUN)].map(m => m[0].replace(/\s/g, '')) : [];
+    for (let attempt = 0; ; attempt++) {
+      console.log(`Voicing (${lang}${attempt ? `, try ${attempt + 1}` : ''}): ${text}`);
+      const res = await ok(await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}?output_format=mp3_44100_128`, {
+        method: 'POST', headers: { ...ELEVEN, 'content-type': 'application/json' },
+        body: JSON.stringify({ text, model_id: 'eleven_v4', ...(lang === 'mix' ? { seed: 1000 + attempt } : { language_code: lang }), voice_settings: settings })
+      }));
+      const raw = out.replace('.mp3', '.raw.mp3');
+      fs.writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
+      // trim the silence the voice leaves at both ends, so the word lands on the beat
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-af',
+        'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-b:a', '160k', out]);
+      fs.rmSync(raw);
+      if (!want.length) break;
+      const got = (await heard(out)).replace(/\s/g, '');
+      const missing = want.filter(k => !got.includes(k));
+      if (!missing.length) break;
+      console.log(`  heard "${got}", missing ${missing.join(', ')}`);
+      if (attempt >= 4) { console.log('  keeping the last take; check it by ear'); break; }
+    }
+  }
+  if (lang === 'mix') {
+    // the voice leaves 0.15-0.2 s gaps around each Korean word even in one take; cap gaps at about 0.07 s so it runs on
+    const tight = out.replace('.mp3', '-t.mp3');
+    if (!fs.existsSync(tight)) execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, '-af',
+      'silenceremove=stop_periods=-1:stop_duration=0.07:stop_silence=0.07:stop_threshold=-34dB', '-b:a', '160k', tight]);
+    return { src: path.relative(PUB, tight), len: dur(tight) };
   }
   return { src: path.relative(PUB, out), len: dur(out) };
 }
@@ -102,19 +131,17 @@ for (const w of video.words) {
   w.start = t;
   w.audio = [];
   let at = t + 0.35;
-  const d = await tts(w.dict, 'ko'); w.audio.push({ src: d.src, at }); at += d.len + 0.15;
-  const e = await tts(dot(w.en), 'en'); w.audio.push({ src: e.src, at }); at += e.len + 0.25;
+  const d = await tts(`${w.dict}, ${dot(w.en)}`, 'mix'); w.audio.push({ src: d.src, at }); at += d.len + 0.25;
   for (const s of w.steps) {
     s.start = at;
     if (!s.add) sfx.push({ src: 'sfx/flip.mp3', at: at + ANIM * 0.1, volume: 0.25 });
     else { sfx.push({ src: 'sfx/whoosh.mp3', at, volume: 0.22 }); sfx.push({ src: 'sfx/pop.mp3', at: at + ANIM * 0.35, volume: 0.32 }); sfx.push({ src: 'sfx/chime.mp3', at: at + ANIM * 0.58, volume: 0.14 }); }
     // the narrator reads the step while it moves: "먹 is the stem", "Add 고 싶다 to mean want to"
     let say = at + 0.15;
-    for (const seg of s.say ?? []) {
-      const [lang, ...rest] = seg.split(':');
-      const a = await tts(rest.join(':'), lang);
+    if (s.say) {
+      const a = await tts(s.say, 'mix');
       w.audio.push({ src: a.src, at: say });
-      say += a.len + 0.08;
+      say += a.len;
     }
     at = Math.max(at + ANIM + 0.5, say + 0.35);
   }
