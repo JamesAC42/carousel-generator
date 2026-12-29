@@ -91,7 +91,7 @@ video.words.forEach((w, i) => w.pics.forEach((pic, j) => {
 for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(f => f()));
 
 // ---------- timing ----------
-const ANIM = 1.05; // must match ANIM in src/conj/Conj.tsx
+const ANIM = 1.5; // must match ANIM in src/conj/Conj.tsx
 const sfx = [];
 const dot = s => /[.?!]$/.test(s) ? s : `${s}.`;
 let t = 0.15;
@@ -106,15 +106,22 @@ for (const w of video.words) {
   const e = await tts(dot(w.en), 'en'); w.audio.push({ src: e.src, at }); at += e.len + 0.25;
   for (const s of w.steps) {
     s.start = at;
-    if (!s.add) sfx.push({ src: 'sfx/flip.mp3', at, volume: 0.25 });
-    else { sfx.push({ src: 'sfx/whoosh.mp3', at, volume: 0.22 }); sfx.push({ src: 'sfx/pop.mp3', at: at + ANIM * 0.48, volume: 0.32 }); }
-    at += ANIM + (s.add ? 0.75 : 0.3); // a rest to read the note
+    if (!s.add) sfx.push({ src: 'sfx/flip.mp3', at: at + ANIM * 0.1, volume: 0.25 });
+    else { sfx.push({ src: 'sfx/whoosh.mp3', at, volume: 0.22 }); sfx.push({ src: 'sfx/pop.mp3', at: at + ANIM * 0.45, volume: 0.32 }); sfx.push({ src: 'sfx/chime.mp3', at: at + ANIM * 0.8, volume: 0.12 }); }
+    // the narrator reads the step while it moves: "먹 is the stem", "Add 고 싶다 to mean want to"
+    let say = at + 0.15;
+    for (const seg of s.say ?? []) {
+      const [lang, ...rest] = seg.split(':');
+      const a = await tts(rest.join(':'), lang);
+      w.audio.push({ src: a.src, at: say });
+      say += a.len + 0.08;
+    }
+    at = Math.max(at + ANIM + 0.45, say + 0.35);
   }
   w.done = w.steps.at(-1).start + ANIM + 0.15;
   sfx.push({ src: 'sfx/ding.mp3', at: w.done, volume: 0.25 });
-  at = w.done + 0.25;
-  const f = await tts(w.final, 'ko'); w.audio.push({ src: f.src, at }); at += f.len + 0.2;
-  const fe = await tts(dot(w.finalEn), 'en'); w.audio.push({ src: fe.src, at }); at += fe.len + 0.4;
+  at = Math.max(at, w.done + 0.3);
+  const f = await tts(w.final, 'ko'); w.audio.push({ src: f.src, at }); at += f.len + 0.7;
   t = w.end = at;
 }
 video.sheetStart = t;

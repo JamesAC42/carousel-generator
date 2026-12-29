@@ -17,21 +17,35 @@
           "result": "앉",
           "label": "−다",
           "note": "Drop -다 to get the stem 앉-",
-          "en": "sit"
+          "en": "sit",
+          "say": [
+            "ko:앉",
+            "en:is the stem."
+          ]
         },
         {
           "add": "아도",
           "result": "앉아도",
           "label": "+아도",
           "note": "-아도 means \"even if\". The last vowel is ㅏ, so it's 아도, not 어도",
-          "en": "even if I sit"
+          "en": "even if I sit",
+          "say": [
+            "en:Add",
+            "ko:아도",
+            "en:for “even if I sit.”"
+          ]
         },
         {
           "add": " 돼요?",
           "result": "앉아도 돼요?",
           "label": "+돼요?",
           "note": "돼요? means \"is it okay?\" Together: may I...?",
-          "en": "Can I sit?"
+          "en": "Can I sit?",
+          "say": [
+            "en:Add",
+            "ko:돼요",
+            "en:“is it okay?” So: “Can I sit here?”"
+          ]
         }
       ],
       "pics": [
@@ -56,21 +70,36 @@
           "result": "마시",
           "label": "−다",
           "note": "Drop -다 to get the stem 마시-",
-          "en": "drink"
+          "en": "drink",
+          "say": [
+            "ko:마시",
+            "en:is the stem."
+          ]
         },
         {
           "add": "었",
           "result": "마셨",
           "label": "+었",
           "note": "Past tense -었-. 시 + 었 squeeze into 셨",
-          "en": "drank"
+          "en": "drank",
+          "say": [
+            "en:Add",
+            "ko:었",
+            "en:for the past tense. They squeeze into",
+            "ko:셨"
+          ]
         },
         {
           "add": "어요",
           "result": "마셨어요",
           "label": "+어요",
           "note": "Add the polite ending -어요",
-          "en": "I drank (polite)"
+          "en": "I drank (polite)",
+          "say": [
+            "en:Add",
+            "ko:어요",
+            "en:to make it polite. “I drank it.”"
+          ]
         }
       ],
       "pics": [
@@ -95,14 +124,23 @@
           "result": "먹",
           "label": "−다",
           "note": "Drop -다 to get the stem 먹-",
-          "en": "eat"
+          "en": "eat",
+          "say": [
+            "ko:먹",
+            "en:is the stem."
+          ]
         },
         {
           "add": "고 싶다",
           "result": "먹고 싶다",
           "label": "+고 싶다",
           "note": "-고 싶다 means \"to want to\"",
-          "en": "to want to eat"
+          "en": "to want to eat",
+          "say": [
+            "en:Add",
+            "ko:고 싶다",
+            "en:to mean “want to.”"
+          ]
         },
         {
           "drop": "다",
@@ -110,7 +148,14 @@
           "result": "먹고 싶어요",
           "label": "+어요",
           "note": "싶다 conjugates too: drop -다, add -어요",
-          "en": "I want to eat"
+          "en": "I want to eat",
+          "say": [
+            "en:Swap",
+            "ko:다",
+            "en:for",
+            "ko:어요",
+            "en:“I want to eat.”"
+          ]
         }
       ],
       "pics": [
@@ -135,21 +180,33 @@
           "result": "기다리",
           "label": "−다",
           "note": "Drop -다 to get the stem 기다리-",
-          "en": "wait"
+          "en": "wait",
+          "say": [
+            "ko:기다리",
+            "en:is the stem."
+          ]
         },
         {
           "add": "ㄹ",
           "result": "기다릴",
           "label": "+ㄹ",
           "note": "ㄹ slides under 리 and becomes 릴",
-          "en": "will wait"
+          "en": "will wait",
+          "say": [
+            "en:Add an L sound under the last syllable."
+          ]
         },
         {
           "add": "게요",
           "result": "기다릴게요",
           "label": "+게요",
           "note": "-(으)ㄹ게요 = \"I'll\", a promise to the listener",
-          "en": "I'll wait"
+          "en": "I'll wait",
+          "say": [
+            "en:Then",
+            "ko:게요",
+            "en:“I'll wait.”"
+          ]
         }
       ],
       "pics": [

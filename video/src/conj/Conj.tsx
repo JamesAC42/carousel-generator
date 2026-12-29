@@ -40,7 +40,7 @@ const prefix = (a: string, b: string) => { let i = 0; while (i < a.length && i <
 const koSize = (s: string, max: number, width: number) => Math.min(max, Math.floor(width / Math.max(1, s.replace(/ /g, '').length + 0.4 * (s.split(' ').length - 1))));
 
 // Seconds for one step's motion (the site uses 1.25 s); make-conj.mjs schedules the rests between steps.
-export const ANIM = 1.05;
+export const ANIM = 1.5;
 
 // Site tones: --tone-N in wordbuild.module.scss (Bright Path colour mixed a little toward the foreground)
 const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -69,6 +69,31 @@ const buildT = (w: ConjWord, t: number) => {
   w.steps.forEach((st, i) => { if (t >= (st.start ?? Infinity)) k = i; });
   if (k < 0) return 0;
   return k + Math.min(1, (t - (w.steps[k].start ?? 0)) / ANIM);
+};
+
+// When a step's letters settle: the docking pop (adds) and the merge (all), for the glow, ring and sparkles.
+const landings = (w: ConjWord) => w.steps.flatMap(st => (st.add ? [(st.start ?? 0) + ANIM * 0.45, (st.start ?? 0) + ANIM * 0.85] : [(st.start ?? 0) + ANIM * 0.55]));
+const Aura: React.FC<{ t: number; at: number[]; color: string }> = ({ t, at, color }) => {
+  let last = -10;
+  for (const a of at) if (a <= t) last = a;
+  const s = t - last;
+  const glow = Math.exp(-s * 3.2);
+  const ring = interpolate(s, [0, 0.55], [0, 1], clamp);
+  const sparks = Array.from({ length: 10 }, (_, i) => i);
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      <div style={{ position: 'absolute', left: '50%', top: '42%', width: 900, height: 420, marginLeft: -450, marginTop: -210, borderRadius: '50%', background: `radial-gradient(closest-side, ${color}55, transparent)`, opacity: 0.35 + 0.65 * glow, transform: `scale(${0.9 + 0.25 * glow})` }} />
+      {s < 0.6 && (
+        <div style={{ position: 'absolute', left: '50%', top: '42%', width: 520, height: 520, marginLeft: -260, marginTop: -260, borderRadius: '50%', border: `10px solid ${color}`, opacity: (1 - ring) * 0.7, transform: `scale(${0.4 + 1.1 * ring})` }} />
+      )}
+      {s < 0.7 && sparks.map(i => {
+        const a = (i / sparks.length) * Math.PI * 2 + last;
+        const d = 120 + 260 * Easing.out(Easing.cubic)(Math.min(1, s / 0.7));
+        return <div key={i} style={{ position: 'absolute', left: '50%', top: '42%', width: 18, height: 18, marginLeft: -9, marginTop: -9, background: i % 2 ? color : '#FFC93C', borderRadius: 4, opacity: 1 - s / 0.7,
+          transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d * 0.55}px) rotate(${45 + s * 300}deg) scale(${1 - s})` }} />;
+      })}
+    </AbsoluteFill>
+  );
 };
 
 const Scene: React.FC<{ build: any; t: number; done: number; maxW: number; maxScale: number }> = ({ build, t, done, maxW, maxScale }) => {
@@ -166,6 +191,8 @@ export const Conj: React.FC<{ video: ConjVideo }> = ({ video }) => {
     const hop = t >= done ? Math.sin(Math.PI * Math.min(1, (t - done) / 0.35)) * 34 : 0;
     const mix = interpolate(t, [done, done + 0.35], [0, 1], clamp);
     const final = t >= done;
+    const sinceLand = Math.min(...[...landings(w), done].map(a => (t >= a ? t - a : 99)));
+    const punch = 1 + 0.07 * Math.exp(-sinceLand * 7) * Math.cos(sinceLand * 18);
     const now = Math.min(last, Math.floor(tb + 0.7));
     const frame = b.frames[now];
     const tone = now === 0 ? 0 : b.steps[now - 1].tone;
@@ -181,7 +208,8 @@ export const Conj: React.FC<{ video: ConjVideo }> = ({ video }) => {
       {/* the stage: the site's word build */}
       <div style={{ position: 'absolute', top: 990, left: 60, right: 60, height: 440, borderRadius: 40, background: STAGE, border: `4px solid ${LINE}`, overflow: 'hidden', opacity: enter }}>
         <AbsoluteFill style={{ backgroundImage: `radial-gradient(${LINE} 2.5px, transparent 3px)`, backgroundSize: '30px 30px' }} />
-        <div style={{ position: 'absolute', top: 14, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${-hop}px)` }}>
+        <Aura t={t} at={[...landings(w), done]} color={final ? toneOf(1) : toneOf(tone)} />
+        <div style={{ position: 'absolute', top: 14, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${-hop}px) scale(${punch})` }}>
           <Scene build={b} t={tb} done={lit} maxW={960} maxScale={1.9} />
         </div>
         <div key={now} style={{ position: 'absolute', bottom: 28, left: 20, right: 20, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 900, fontSize: 60, color: INK }}>{meaning}</div>
@@ -206,16 +234,17 @@ export const Conj: React.FC<{ video: ConjVideo }> = ({ video }) => {
             </React.Fragment>
           );
         })}
-        <div style={{ position: 'absolute', top: 3, left: trackL + (trackW * tb) / last - 43, width: 86, height: 86, borderRadius: 43, background: 'white', border: `6px solid ${toneOf(tone)}`, boxShadow: `0 7px 0 ${toneOf(tone)}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' }}>
-          <Img src={staticFile(final ? 'conj/mascot/head-3.png' : 'conj/mascot/head-1.png')} style={{ width: 60 }} />
-        </div>
+        <div style={{ position: 'absolute', top: 17, left: trackL + (trackW * tb) / last - 28, width: 56, height: 56, borderRadius: 28, background: 'white', border: `10px solid ${toneOf(tone)}`, boxShadow: `0 5px 0 ${mixHex(toneOf(tone), FG, 0.7)}`, boxSizing: 'border-box', transform: `scale(${1 + 0.15 * Math.exp(-sinceLand * 6)})` }} />
       </div>
 
-      {/* the note for this step */}
-      <div style={{ position: 'absolute', top: 1680, left: 80, right: 80, display: 'flex', gap: 22, alignItems: 'flex-start', opacity: enter * noteIn, transform: `translateY(${(1 - noteIn) * 24}px)` }}>
-        {now > 0 && !final && <div style={{ flex: 'none', width: 58, height: 58, borderRadius: 16, background: toneOf(tone), color: 'white', fontFamily: 'LilitaOne', fontSize: 38, display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: 2 }}>{now}</div>}
-        <div style={{ fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 44, color: INK, lineHeight: 1.22 }}>
-          {final ? <>Final form: <span style={{ fontFamily: 'Jua', color: toneOf(1) }}>{w.final}</span></> : noteOf(now)}
+      {/* the note for this step, on a sticky note */}
+      <div key={`note-${now}-${final}`} style={{ position: 'absolute', top: 1660, left: 110, right: 110, opacity: enter * noteIn, transform: `translateY(${(1 - noteIn) * 30}px) rotate(${now % 2 ? 1.2 : -1.2}deg) scale(${0.94 + 0.06 * noteIn})` }}>
+        <div style={{ position: 'absolute', top: -18, left: '50%', width: 150, height: 40, marginLeft: -75, background: '#FFFFFFAA', border: '2px solid #E9E2C8', transform: 'rotate(-3deg)' }} />
+        <div style={{ background: '#FFE98A', borderRadius: 10, padding: '28px 34px 26px', boxShadow: '0 12px 26px #1F243326, 0 3px 0 #E8CF5A' }}>
+          <div style={{ fontFamily: 'TikTokSans', fontWeight: 900, fontSize: 32, letterSpacing: 3, color: '#8A6A00', marginBottom: 6 }}>{final ? 'FINAL FORM' : now === 0 ? 'START' : `TIP ${now}`}</div>
+          <div style={{ fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 42, color: INK, lineHeight: 1.22 }}>
+            {final ? <><span style={{ fontFamily: 'Jua', color: toneOf(1) }}>{w.final}</span> = {w.finalEn}</> : noteOf(now)}
+          </div>
         </div>
       </div>
     </>);
@@ -260,7 +289,7 @@ export const Conj: React.FC<{ video: ConjVideo }> = ({ video }) => {
       <AbsoluteFill style={{ backgroundImage: 'radial-gradient(#1F243314 2px, transparent 2.5px)', backgroundSize: '30px 30px' }} />
       {titlePill}
       {body}
-      <div style={{ position: 'absolute', bottom: 62, left: 0, right: 0, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 36, color: MUTED }}>hanbokstudy.com</div>
+      {!w && <div style={{ position: 'absolute', bottom: 62, left: 0, right: 0, textAlign: 'center', fontFamily: 'TikTokSans', fontWeight: 800, fontSize: 36, color: MUTED }}>hanbokstudy.com</div>}
       {audio.map((a, i) => <Sequence key={`a${i}`} from={Math.round(a.at * fps)}><Audio src={staticFile(a.src)} /></Sequence>)}
       {(video.sfx ?? []).map((a, i) => <Sequence key={`s${i}`} from={Math.round(a.at * fps)}><Audio src={staticFile(a.src)} volume={a.volume ?? 0.3} /></Sequence>)}
       {video.music && <Audio src={staticFile(video.music)} volume={video.musicVolume ?? 0.1} />}
